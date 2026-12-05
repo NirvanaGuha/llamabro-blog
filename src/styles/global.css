@@ -1,28 +1,52 @@
+/*
+ * The palette, type and glass follow the Llama Bro demo app's design system
+ * (demo/designsystem in the llama-bro repo): a monochrome cool grey in light, a
+ * dimmed near-black in dark, Figtree for the interface and Source Serif 4 for
+ * reading. The only colour is the logo's violet-to-orange line.
+ */
 :root {
-	--bg: #fbfaf7;
-	--surface: #ffffff;
-	--fg: #1b1b19;
-	--muted: #6a6a64;
-	--line: #e6e3dc;
-	--accent: #c2410c;
-	--accent-soft: #fdeee4;
-	--bar: #1b1b19;
-	--bar-2: #c9c5ba;
-	--sans: var(--font-geist), system-ui, sans-serif;
+	--bg: #ebebee;
+	--surface: #f4f4f6;
+	--fg: #1d1d1f;
+	--reply: #2c2c2e;
+	--muted: #606065;
+	--line: #dcdce1;
+	--accent: #5b2bd6;
+	--accent-soft: #e1e1e6;
+	--primary: #3a3a3d;
+	--on-primary: #f4f4f6;
+	--brand-violet: #7b44f6;
+	--brand-orange: #f7883f;
+	--brand-amber: #fdb969;
+	--bar: linear-gradient(90deg, var(--brand-violet), var(--brand-orange));
+	--bar-2: #b9b9c0;
+	--glow: 0.2;
+	--rim: 0.75;
+	--glass-edge: rgb(29 29 31 / 0.1);
+	--glass-shadow: rgb(29 29 31 / 0.16);
+	--sans: var(--font-figtree), system-ui, sans-serif;
+	--serif: var(--font-source-serif), Georgia, serif;
 	--mono: var(--font-geist-mono), ui-monospace, monospace;
 	--measure: 44rem;
+	--bar-height: 4.5rem;
 	color-scheme: light;
 }
 :root[data-theme='dark'] {
-	--bg: #121211;
-	--surface: #1a1a18;
-	--fg: #ecebe6;
-	--muted: #9c9a92;
-	--line: #2b2b28;
-	--accent: #ff9257;
-	--accent-soft: #2a1c13;
-	--bar: #ecebe6;
-	--bar-2: #55534d;
+	--bg: #0b0b0c;
+	--surface: #161618;
+	--fg: #d5d5d9;
+	--reply: #c2c2c7;
+	--muted: #98989d;
+	--line: #242426;
+	--accent: #b49cff;
+	--accent-soft: #28282b;
+	--primary: #bbbbc0;
+	--on-primary: #161618;
+	--bar-2: #4a4a50;
+	--glow: 0.28;
+	--rim: 0.22;
+	--glass-edge: rgb(255 255 255 / 0.1);
+	--glass-shadow: rgb(0 0 0 / 0.5);
 	color-scheme: dark;
 }
 
@@ -34,6 +58,7 @@
 html {
 	-webkit-text-size-adjust: 100%;
 	scroll-behavior: smooth;
+	scroll-padding-top: calc(var(--bar-height) + 1rem);
 }
 body {
 	margin: 0;
@@ -41,9 +66,22 @@ body {
 	color: var(--fg);
 	font-family: var(--sans);
 	font-size: 1.0625rem;
-	line-height: 1.65;
+	line-height: 1.6;
 	-webkit-font-smoothing: antialiased;
 	text-rendering: optimizeLegibility;
+}
+/* The logo's light behind the top of every page: glass needs colour under it to show. */
+body::before {
+	content: '';
+	position: absolute;
+	inset: 0 0 auto;
+	height: 34rem;
+	z-index: -1;
+	pointer-events: none;
+	opacity: var(--glow);
+	background:
+		radial-gradient(38rem 20rem at 12% -4%, var(--brand-violet), transparent 70%),
+		radial-gradient(34rem 18rem at 88% -6%, var(--brand-orange), transparent 70%);
 }
 img,
 svg {
@@ -52,10 +90,12 @@ svg {
 }
 a {
 	color: inherit;
-	text-decoration-color: var(--line);
+	text-decoration-color: color-mix(in srgb, var(--fg) 30%, transparent);
 	text-decoration-thickness: 1px;
 	text-underline-offset: 0.2em;
-	transition: text-decoration-color 0.15s, color 0.15s;
+	transition:
+		text-decoration-color 0.15s,
+		color 0.15s;
 }
 a:hover {
 	color: var(--accent);
@@ -64,18 +104,21 @@ a:hover {
 :focus-visible {
 	outline: 2px solid var(--accent);
 	outline-offset: 3px;
-	border-radius: 3px;
+	border-radius: 4px;
 }
 h1,
 h2,
 h3 {
 	line-height: 1.2;
-	letter-spacing: -0.02em;
+	letter-spacing: -0.01em;
 	font-weight: 600;
 	text-wrap: balance;
 }
 h1 {
-	font-size: clamp(1.9rem, 5vw, 2.6rem);
+	font-family: var(--serif);
+	font-weight: 500;
+	font-size: clamp(2rem, 5vw, 2.7rem);
+	letter-spacing: -0.02em;
 	margin: 0 0 0.6em;
 }
 h2 {
@@ -104,7 +147,7 @@ hr {
 	--measure: 60rem;
 }
 main {
-	padding-block: 3.5rem 5rem;
+	padding-block: 2.5rem 5rem;
 }
 .skip {
 	position: absolute;
@@ -115,20 +158,113 @@ main {
 	top: 1rem;
 	background: var(--surface);
 	padding: 0.5rem 0.75rem;
-	z-index: 10;
+	z-index: 40;
+}
+
+/*
+ * Glass, after the app's GlassStyle (DemoGlass.kt). Every browser gets the
+ * "Light" tier: a light blur, richer colour, a veil of the surface, and a rim
+ * lit from above. Chromium also gets the lens (src/lib/glass.ts): the page
+ * bent at the rim and its colours split, as the app's LENS shader does.
+ */
+.glass {
+	--g-radius: 999px;
+	--g-blur: 3px;
+	/* the app's veil is 15%; a web page can put a bright button under a chip, so it is denser here */
+	--g-veil: 30%;
+	--g-bare: 78%;
+	position: relative;
+	border-radius: var(--g-radius);
+	background: color-mix(in srgb, var(--surface) var(--g-bare), transparent);
+	box-shadow:
+		0 0 0 1px var(--glass-edge),
+		0 10px 28px -14px var(--glass-shadow);
+	transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+	.glass {
+		background: color-mix(in srgb, var(--surface) var(--g-veil), transparent);
+		-webkit-backdrop-filter: blur(var(--g-blur)) saturate(1.48) brightness(1.06);
+		backdrop-filter: blur(var(--g-blur)) saturate(1.48) brightness(1.06);
+	}
+}
+/* The light along the upper rim. */
+.glass::before,
+.glass::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	padding: 1px;
+	pointer-events: none;
+	-webkit-mask:
+		linear-gradient(#000 0 0) content-box,
+		linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask:
+		linear-gradient(#000 0 0) content-box,
+		linear-gradient(#000 0 0);
+	mask-composite: exclude;
+}
+.glass::before {
+	background: linear-gradient(
+		180deg,
+		rgb(255 255 255 / var(--rim)) 0%,
+		rgb(255 255 255 / 0.03) 55%,
+		rgb(255 255 255 / calc(var(--rim) * 0.35)) 100%
+	);
+}
+/* The light that gathers on the rim around the pointer (GlassPress: reach 64, light 0.6). */
+.glass::after {
+	padding: 1.5px;
+	background: radial-gradient(
+		circle 64px at var(--mx, 50%) var(--my, 0%),
+		rgb(255 255 255 / 0.9),
+		transparent
+	);
+	opacity: 0;
+	transition: opacity 0.25s;
+}
+.glass.press:hover::after {
+	opacity: 0.45;
+}
+.glass.press:active::after {
+	opacity: 0.6;
+}
+.glass.press {
+	cursor: pointer;
+}
+.glass.press:active {
+	transform: scale(1.05);
+}
+/* A panel with text on it: a touch more blur. A sheet: the densest veil, read at length. */
+.glass.panel {
+	--g-blur: 6px;
+	--g-veil: 68%;
+}
+.glass.sheet {
+	--g-radius: 20px;
+	--g-blur: 20px;
+	--g-veil: 60%;
+}
+@media (prefers-reduced-transparency: reduce) {
+	.glass {
+		background: var(--surface);
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+	}
 }
 
 /* Small utilities used across pages */
-.mono,
-.eyebrow {
+.mono {
 	font-family: var(--mono);
 	font-size: 0.78rem;
-	letter-spacing: 0.02em;
+	letter-spacing: 0.01em;
 }
 .eyebrow {
+	font-size: 0.85rem;
+	font-weight: 500;
 	color: var(--muted);
-	text-transform: uppercase;
-	letter-spacing: 0.08em;
 	margin: 0 0 0.9rem;
 }
 .muted {
@@ -151,11 +287,9 @@ main {
 }
 .section-head h2 {
 	margin: 0;
-	font-size: 0.78rem;
-	font-family: var(--mono);
+	font-size: 0.85rem;
 	font-weight: 500;
-	text-transform: uppercase;
-	letter-spacing: 0.08em;
+	letter-spacing: 0;
 	color: var(--muted);
 }
 .section-head a {
@@ -170,26 +304,31 @@ main {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.4rem;
-	padding: 0.55rem 1rem;
-	border: 1px solid var(--line);
+	padding: 0.6rem 1.1rem;
+	border: 0;
 	border-radius: 999px;
-	background: var(--surface);
+	background: var(--accent-soft);
 	font-size: 0.95rem;
 	font-weight: 500;
 	text-decoration: none;
+	transition:
+		background 0.15s,
+		transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
 .btn:hover {
-	border-color: var(--accent);
+	color: inherit;
+	background: color-mix(in srgb, var(--accent-soft) 80%, var(--fg));
+}
+.btn:active {
+	transform: scale(1.04);
 }
 .btn.primary {
-	background: var(--fg);
-	border-color: var(--fg);
-	color: var(--bg);
+	background: var(--primary);
+	color: var(--on-primary);
 }
 .btn.primary:hover {
-	background: var(--accent);
-	border-color: var(--accent);
-	color: #fff;
+	background: color-mix(in srgb, var(--primary) 85%, var(--fg));
+	color: var(--on-primary);
 }
 .btn-row {
 	display: flex;
@@ -199,28 +338,25 @@ main {
 }
 .pill {
 	display: inline-block;
-	font-family: var(--mono);
-	font-size: 0.72rem;
-	padding: 0.15rem 0.55rem;
-	border: 1px solid var(--line);
-	border-radius: 999px;
+	font-size: 0.78rem;
+	font-weight: 500;
+	padding: 0.15rem 0.6rem;
+	border-radius: 8px;
+	background: var(--accent-soft);
 	color: var(--muted);
 	text-decoration: none;
 	white-space: nowrap;
 }
 a.pill:hover {
-	border-color: var(--accent);
+	color: var(--fg);
 }
 .pill.accent {
-	background: var(--accent-soft);
-	border-color: transparent;
+	background: color-mix(in srgb, var(--brand-violet) 16%, transparent);
 	color: var(--accent);
 }
 .notice {
-	border: 1px solid var(--line);
-	border-left: 3px solid var(--accent);
 	background: var(--surface);
-	border-radius: 6px;
+	border-radius: 12px;
 	padding: 0.85rem 1rem;
 	font-size: 0.95rem;
 	margin: 1.5rem 0;
@@ -231,15 +367,17 @@ a.pill:hover {
 	grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
 	margin-top: 1.5rem;
 }
+/* A card is its fill alone, with no edge, and 12 px corners. */
 .card {
 	background: var(--surface);
-	border: 1px solid var(--line);
-	border-radius: 10px;
+	border-radius: 12px;
 	padding: 1.2rem 1.25rem;
 }
 .card h3 {
 	margin: 0 0 0.35rem;
-	font-size: 1rem;
+	font-family: var(--serif);
+	font-weight: 500;
+	font-size: 1.15rem;
 }
 .card p {
 	margin: 0;
@@ -250,21 +388,36 @@ a.pill:hover {
 a.card {
 	text-decoration: none;
 	display: block;
-	transition: border-color 0.15s, transform 0.15s;
+	transition:
+		background 0.15s,
+		transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
 a.card:hover {
 	color: inherit;
-	border-color: var(--accent);
-	transform: translateY(-1px);
+	background: color-mix(in srgb, var(--surface) 92%, var(--fg));
+}
+a.card:active {
+	transform: scale(1.01);
 }
 
-/* Long-form content */
+/* Long-form content: the serif the app reads replies in. */
 .prose {
-	font-size: 1.09rem;
-	line-height: 1.75;
+	font-family: var(--serif);
+	font-size: 1.16rem;
+	line-height: 1.7;
+	color: var(--reply);
 }
 .prose > :first-child {
 	margin-top: 0;
+}
+.prose h2,
+.prose h3,
+.prose strong {
+	color: var(--fg);
+}
+.prose h2,
+.prose h3 {
+	font-family: var(--serif);
 }
 .prose a {
 	text-decoration-color: var(--accent);
@@ -283,34 +436,32 @@ a.card:hover {
 .prose blockquote {
 	margin: 1.6em 0;
 	padding-left: 1.1rem;
-	border-left: 2px solid var(--accent);
+	border-left: 2px solid var(--brand-violet);
 	color: var(--muted);
 }
 .prose :not(pre) > code {
 	font-family: var(--mono);
-	font-size: 0.86em;
-	background: var(--surface);
-	border: 1px solid var(--line);
+	font-size: 0.8em;
+	background: var(--accent-soft);
 	border-radius: 4px;
-	padding: 0.1em 0.35em;
+	padding: 0.12em 0.35em;
 }
 .prose pre {
 	font-family: var(--mono);
 	font-size: 0.85rem;
 	line-height: 1.6;
 	padding: 1rem 1.1rem;
-	border: 1px solid var(--line);
 	border-radius: 8px;
 	overflow-x: auto;
 	margin: 1.6em 0;
 }
 .prose img {
-	border-radius: 8px;
-	border: 1px solid var(--line);
+	border-radius: 12px;
 }
 .prose table {
 	width: 100%;
 	border-collapse: collapse;
+	font-family: var(--sans);
 	font-size: 0.92rem;
 	margin: 1.6em 0;
 	display: block;
@@ -323,12 +474,9 @@ a.card:hover {
 	border-bottom: 1px solid var(--line);
 }
 .prose th {
-	font-family: var(--mono);
-	font-size: 0.75rem;
+	font-size: 0.8rem;
 	font-weight: 500;
 	color: var(--muted);
-	text-transform: uppercase;
-	letter-spacing: 0.05em;
 }
 
 /* Syntax highlighting: two Shiki themes, switched by the page theme. */
@@ -348,5 +496,10 @@ a.card:hover {
 	* {
 		transition: none !important;
 		scroll-behavior: auto !important;
+	}
+	.glass.press:active,
+	.btn:active,
+	a.card:active {
+		transform: none;
 	}
 }

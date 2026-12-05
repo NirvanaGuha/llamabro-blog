@@ -37,18 +37,20 @@ const reportStats = latestReport ? headline(rows(latestReport.data, latestReport
 					<h2>Latest benchmark</h2>
 					<a href={href('/benchmarks/')}>All reports →</a>
 				</div>
-				<a class="card report" href={href(`/benchmarks/${latestReport.id}/`)}>
-					<h3>{latestReport.data.title}</h3>
-					<p>{latestReport.data.description}</p>
-					<dl>
-						{reportStats.map((s) => (
-							<div>
-								<dt class="mono">{s.label}</dt>
-								<dd>{s.value}</dd>
-							</div>
-						))}
-					</dl>
-				</a>
+				<div class="report-stage">
+					<a class="glass sheet press report" href={href(`/benchmarks/${latestReport.id}/`)}>
+						<h3>{latestReport.data.title}</h3>
+						<p>{latestReport.data.description}</p>
+						<dl>
+							{reportStats.map((s) => (
+								<div>
+									<dt>{s.label}</dt>
+									<dd>{s.value}</dd>
+								</div>
+							))}
+						</dl>
+					</a>
+				</div>
 			</>
 		)
 	}
@@ -78,18 +80,54 @@ const reportStats = latestReport ? headline(rows(latestReport.data, latestReport
 
 <style>
 	.intro {
-		padding-block: 1.5rem 0.5rem;
+		padding-block: 2rem 0.5rem;
 	}
 	.intro h1 {
-		font-size: clamp(2.2rem, 6.5vw, 3.3rem);
-		letter-spacing: -0.035em;
-		line-height: 1.08;
+		font-size: clamp(2.3rem, 6.5vw, 3.4rem);
+		letter-spacing: -0.025em;
+		line-height: 1.1;
+	}
+	/* A sheet of glass over the logo's two colours, as the app's Glass page shows its sample. */
+	.report-stage {
+		position: relative;
+		margin-top: 1.5rem;
+		padding: 1.1rem;
+		border-radius: 28px;
+		overflow: hidden;
+		isolation: isolate;
+	}
+	.report-stage::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background:
+			radial-gradient(60% 120% at 8% 0%, var(--brand-violet), transparent 65%),
+			radial-gradient(60% 120% at 96% 100%, var(--brand-orange), transparent 65%), var(--surface);
+		opacity: 0.85;
 	}
 	.report {
-		margin-top: 1.5rem;
+		display: block;
+		padding: 1.4rem 1.5rem;
+		text-decoration: none;
+	}
+	.report:hover {
+		color: inherit;
+	}
+	.report:active {
+		transform: scale(1.01);
 	}
 	.report h3 {
-		font-size: 1.2rem;
+		margin: 0 0 0.35rem;
+		font-family: var(--serif);
+		font-weight: 500;
+		font-size: 1.35rem;
+	}
+	.report p {
+		margin: 0;
+		color: var(--muted);
+		font-size: 0.98rem;
+		line-height: 1.55;
 	}
 	.report dl {
 		display: flex;
@@ -97,22 +135,21 @@ const reportStats = latestReport ? headline(rows(latestReport.data, latestReport
 		gap: 1rem 2.5rem;
 		margin: 1.2rem 0 0;
 		padding-top: 1rem;
-		border-top: 1px solid var(--line);
+		border-top: 1px solid color-mix(in srgb, var(--fg) 12%, transparent);
 	}
 	.report dt {
 		color: var(--muted);
-		font-size: 0.72rem;
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
+		font-size: 0.82rem;
+		font-weight: 500;
 	}
 	.report dd {
 		margin: 0;
-		font-size: 1.25rem;
+		font-size: 1.3rem;
 		font-weight: 600;
 		letter-spacing: -0.02em;
 	}
 	.app-name {
 		margin-top: 0.8rem;
-		font-size: 1.2rem;
+		font-size: 1.25rem;
 	}
 </style>

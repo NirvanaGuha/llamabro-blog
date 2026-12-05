@@ -1,4 +1,5 @@
 ---
+import Mark from './Mark.astro';
 import { site } from '../site.config';
 import { href } from '../lib/url';
 
@@ -6,25 +7,57 @@ const path = Astro.url.pathname;
 const isCurrent = (target: string) => path.startsWith(href(target));
 ---
 
-<header class="wrap wide">
-	<a class="brand" href={href('/')}>{site.author}</a>
-	<nav aria-label="Main">
-		{
-			site.nav.map((item) => (
-				<a href={href(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-					{item.label}
-				</a>
-			))
-		}
-		{site.hire.available && <a class="hire" href={href('/work-with-me/')}>Work with me</a>}
-		<button id="theme-toggle" type="button" aria-label="Switch between light and dark theme">
-			<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-				<circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
-				<path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"></path>
-			</svg>
-		</button>
-	</nav>
+<!--
+	The app's floating bar: the page blurs progressively as it scrolls under the
+	bar, and the chips on it are glass. On a phone the links move to a bar at the
+	bottom, where the app keeps its tabs.
+-->
+<header class="site-bar">
+	<div class="bar-blur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+	<div class="wrap wide row">
+		<a class="glass press brand" data-lens href={href('/')}>
+			<Mark size={24} />
+			<span>{site.author}</span>
+		</a>
+		<nav class="glass panel links" data-lens aria-label="Main">
+			{
+				site.nav.map((item) => (
+					<a href={href(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+						{item.label}
+					</a>
+				))
+			}
+		</nav>
+		<div class="actions">
+			{
+				site.hire.available && (
+					<a class="hire" href={href('/work-with-me/')}>
+						Work with me
+					</a>
+				)
+			}
+			<button
+				class="glass press icon"
+				data-lens
+				id="theme-toggle"
+				type="button"
+				aria-label="Switch between light and dark theme"
+			>
+				<svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true">
+					<circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+					<path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"></path>
+				</svg>
+			</button>
+		</div>
+	</div>
 </header>
+<div class="bar-blur bottom" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+<a class="glass press icon jump" data-lens href="#top" aria-label="Back to the top" hidden>
+	<svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true">
+		<path d="M3.5 9.5 8 5l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+	</svg>
+</a>
 
 <script is:inline>
 	document.getElementById('theme-toggle')?.addEventListener('click', () => {
@@ -33,54 +66,212 @@ const isCurrent = (target: string) => path.startsWith(href(target));
 		root.dataset.theme = next;
 		localStorage.setItem('theme', next);
 	});
+	// the jump button, as the chat's: there once the page has scrolled away from its top
+	(() => {
+		const jump = document.querySelector('.jump');
+		if (!jump) return;
+		const update = () => (jump.hidden = window.scrollY < 700);
+		addEventListener('scroll', update, { passive: true });
+		update();
+	})();
 </script>
 
 <style>
-	header {
+	.site-bar {
+		position: sticky;
+		top: 0;
+		z-index: 20;
+		height: var(--bar-height);
+	}
+	.row {
+		position: relative;
+		height: 100%;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		flex-wrap: wrap;
-		gap: 0.5rem 1.5rem;
-		padding-block: 1.4rem;
+		gap: 0.6rem;
 	}
+
+	/*
+	 * BarGlass: blur 24, held full over the first 55% of the layer, easing to
+	 * none 16 px past the bar, under a veil of the page's own colour.
+	 */
+	.bar-blur {
+		position: absolute;
+		inset: 0 0 -16px;
+		pointer-events: none;
+	}
+	.bar-blur::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			to bottom,
+			color-mix(in srgb, var(--bg) 62%, transparent) 0%,
+			color-mix(in srgb, var(--bg) 40%, transparent) 55%,
+			transparent 100%
+		);
+	}
+	.bar-blur i {
+		position: absolute;
+		inset: 0;
+	}
+	.bar-blur i:nth-child(1) {
+		--b: 1.5px;
+		--hold: 86%;
+		--end: 100%;
+	}
+	.bar-blur i:nth-child(2) {
+		--b: 3px;
+		--hold: 76%;
+		--end: 94%;
+	}
+	.bar-blur i:nth-child(3) {
+		--b: 6px;
+		--hold: 66%;
+		--end: 86%;
+	}
+	.bar-blur i:nth-child(4) {
+		--b: 12px;
+		--hold: 58%;
+		--end: 78%;
+	}
+	.bar-blur i:nth-child(5) {
+		--b: 24px;
+		--hold: 50%;
+		--end: 70%;
+	}
+	.bar-blur i {
+		-webkit-backdrop-filter: blur(var(--b));
+		backdrop-filter: blur(var(--b));
+		-webkit-mask: linear-gradient(to bottom, #000 0, #000 var(--hold), transparent var(--end));
+		mask: linear-gradient(to bottom, #000 0, #000 var(--hold), transparent var(--end));
+	}
+	.bar-blur.bottom {
+		display: none;
+	}
+
 	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		height: 2.75rem;
+		padding: 0 1rem 0 0.7rem;
 		font-weight: 600;
-		letter-spacing: -0.01em;
 		text-decoration: none;
+		white-space: nowrap;
 	}
-	nav {
+	.brand:hover {
+		color: inherit;
+	}
+	.links {
 		display: flex;
 		align-items: center;
-		flex-wrap: wrap;
-		gap: 0.25rem 1.25rem;
+		height: 2.75rem;
+		padding: 0 0.4rem;
 		font-size: 0.95rem;
-	}
-	nav a {
-		color: var(--muted);
-		text-decoration: none;
-		padding-block: 0.25rem;
-	}
-	nav a:hover,
-	nav a[aria-current='page'] {
-		color: var(--fg);
-	}
-	nav a.hire {
-		color: var(--accent);
 		font-weight: 500;
 	}
-	button {
+	.links a {
+		color: color-mix(in srgb, var(--fg) 72%, transparent);
+		text-decoration: none;
+		padding: 0.35rem 0.8rem;
+		border-radius: 999px;
+		transition:
+			color 0.15s,
+			background 0.15s;
+	}
+	.links a:hover,
+	.links a[aria-current='page'] {
+		color: var(--fg);
+	}
+	.links a[aria-current='page'] {
+		background: color-mix(in srgb, var(--fg) 10%, transparent);
+	}
+	.actions {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+	}
+	.hire {
+		display: inline-flex;
+		align-items: center;
+		height: 2.75rem;
+		padding: 0 1.1rem;
+		border-radius: 999px;
+		background: var(--primary);
+		color: var(--on-primary);
+		font-size: 0.95rem;
+		font-weight: 500;
+		text-decoration: none;
+		white-space: nowrap;
+		transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+	}
+	.hire:hover {
+		color: var(--on-primary);
+	}
+	.hire:active {
+		transform: scale(1.04);
+	}
+	.icon {
 		display: grid;
 		place-items: center;
-		width: 2rem;
-		height: 2rem;
+		width: 2.75rem;
+		height: 2.75rem;
+		padding: 0;
 		border: 0;
-		border-radius: 999px;
-		background: none;
-		color: var(--muted);
-		cursor: pointer;
-	}
-	button:hover {
 		color: var(--fg);
+		font: inherit;
+	}
+	.jump {
+		position: fixed;
+		right: max(1.25rem, calc((100vw - 60rem) / 2 - 4rem));
+		bottom: 1.5rem;
+		z-index: 20;
+	}
+	.jump[hidden] {
+		display: none;
+	}
+
+	@media (max-width: 46rem) {
+		.links {
+			position: fixed;
+			left: 0;
+			right: 0;
+			bottom: max(0.9rem, env(safe-area-inset-bottom));
+			z-index: 21;
+			width: fit-content;
+			max-width: calc(100% - 1.5rem);
+			margin-inline: auto;
+			height: 3.25rem;
+			padding: 0 0.5rem;
+			font-size: 0.9rem;
+		}
+		.links a {
+			padding: 0.5rem 0.7rem;
+		}
+		.bar-blur.bottom {
+			display: block;
+			position: fixed;
+			inset: auto 0 0;
+			height: 6rem;
+			z-index: 19;
+			transform: scaleY(-1);
+		}
+		.jump {
+			right: 1rem;
+			bottom: 5.25rem;
+		}
+	}
+	@media (max-width: 24rem) {
+		.hire {
+			padding: 0 0.8rem;
+			font-size: 0.88rem;
+		}
+		.brand span {
+			max-width: 8.5rem;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
 	}
 </style>

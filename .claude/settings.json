@@ -1,0 +1,23 @@
+{
+	"permissions": {
+		"allow": [
+			"Bash(npm run *)",
+			"Bash(npm ci)",
+			"Bash(git status)",
+			"Bash(git status *)",
+			"Bash(git diff *)",
+			"Bash(git log *)",
+			"Bash(git add *)",
+			"Bash(git commit *)",
+			"Bash(git pull --rebase *)",
+			"Bash(git push)",
+			"Bash(git push origin *)",
+			"Bash(npx hyperframes *)",
+			"Edit(/src/content/**)",
+			"Edit(/public/videos/**)",
+			"Edit(/media-house/**)",
+			"Edit(/.cache/**)"
+		],
+		"deny": ["Read(./.env)", "Read(./.env.*)", "Bash(git push --force *)", "Bash(git push -f *)"]
+	}
+}

@@ -6,6 +6,8 @@ import ItemList from '../../components/ItemList.astro';
 import HireCta from '../../components/HireCta.astro';
 import { getPosts, postToItem, readingTime } from '../../lib/content';
 import { postTypes, type PostType } from '../../site.config';
+import { href } from '../../lib/url';
+import house from '../../../media-house/config.json';
 
 export async function getStaticPaths() {
 	const posts = await getPosts();
@@ -32,6 +34,13 @@ const { post, more } = Astro.props;
 const { data } = post;
 const type = postTypes[data.type as PostType];
 const { Content } = await render(post);
+
+// Where the post's facts come from: links into the project's repo.
+const repo = house.source.repo.replace(/\.git$/, '');
+const sources = data.sources.map((ref) => {
+	const [path, anchor] = ref.split('#');
+	return { label: anchor ? `${path} · ${anchor.toUpperCase()}` : path, href: `${repo}/blob/${house.source.branch}/${ref}` };
+});
 ---
 
 <Base
@@ -51,9 +60,36 @@ const { Content } = await render(post);
 			tags={data.tags}
 			extra={readingTime(post.body)}
 		/>
+		{
+			data.video && (
+				<video
+					class="clip"
+					controls
+					playsinline
+					preload="metadata"
+					src={href(data.video)}
+					poster={href(data.video.replace(/\.mp4$/, '.jpg'))}
+				/>
+			)
+		}
 		<div class="prose">
 			<Content />
 		</div>
+		{
+			sources.length > 0 && (
+				<aside class="sources">
+					<h2>Sources</h2>
+					<p class="muted">Every measurement in this post is from the project's own records.</p>
+					<ul>
+						{sources.map((s) => (
+							<li>
+								<a href={s.href}>{s.label}</a>
+							</li>
+						))}
+					</ul>
+				</aside>
+			)
+		}
 	</article>
 
 	<HireCta />
@@ -69,3 +105,42 @@ const { Content } = await render(post);
 		)
 	}
 </Base>
+
+<style>
+	.clip {
+		display: block;
+		width: min(100%, 20rem);
+		aspect-ratio: 9 / 16;
+		margin: 0 0 2.5rem;
+		border-radius: 20px;
+		background: var(--surface);
+	}
+	.sources {
+		margin-top: 3rem;
+		padding: 1.2rem 1.4rem 1.3rem;
+		background: var(--surface);
+		border-radius: 12px;
+		font-size: 0.92rem;
+	}
+	.sources h2 {
+		margin: 0 0 0.3rem;
+		font-size: 0.85rem;
+		font-weight: 500;
+		color: var(--muted);
+	}
+	.sources p {
+		margin: 0 0 0.7rem;
+	}
+	.sources ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		gap: 0.3rem;
+	}
+	.sources a {
+		font-family: var(--mono);
+		font-size: 0.8rem;
+		overflow-wrap: anywhere;
+	}
+</style>

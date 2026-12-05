@@ -49,19 +49,19 @@ export const GET: APIRoute = async ({ props }) => {
 				flexDirection: 'column',
 				justifyContent: 'space-between',
 				padding: '72px 80px',
-				background: '#fbfaf7',
-				color: '#1b1b19',
+				background: 'linear-gradient(135deg, #1a1030 0%, #0b0b0c 45%, #0b0b0c 60%, #2a170c 100%)',
+				color: '#ecebef',
 				fontFamily: 'Atkinson',
 			},
 			[
-				el('div', { display: 'flex', fontSize: 26, color: '#c2410c', letterSpacing: 3 }, label.toUpperCase()),
+				el('div', { display: 'flex', fontSize: 26, color: '#f7883f', letterSpacing: 3 }, label.toUpperCase()),
 				el(
 					'div',
 					{ display: 'flex', fontSize: title.length > 70 ? 56 : 68, fontWeight: 700, lineHeight: 1.15, letterSpacing: -1.5 },
 					title,
 				),
-				el('div', { display: 'flex', justifyContent: 'space-between', fontSize: 28, color: '#6a6a64' }, [
-					el('div', { display: 'flex', color: '#1b1b19', fontWeight: 700 }, site.author),
+				el('div', { display: 'flex', justifyContent: 'space-between', fontSize: 28, color: '#98989d' }, [
+					el('div', { display: 'flex', color: '#ecebef', fontWeight: 700 }, site.author),
 					el('div', { display: 'flex' }, site.tagline),
 				]),
 			],

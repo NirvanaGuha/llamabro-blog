@@ -7,6 +7,7 @@ platforms: [Android 10+, arm64]
 builtOn: [llama.cpp]
 order: 1
 tag: Llama Bro
+screenshot: ../../assets/demo-chat.webp
 links:
   - label: View on GitHub
     href: https://github.com/whyisitworking/llama-bro

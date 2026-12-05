@@ -1,0 +1,29 @@
+{
+	"source": {
+		"repo": "https://github.com/whyisitworking/llama-bro",
+		"branch": "main",
+		"feeds": [
+			{ "name": "findings", "file": "docs/research/findings.md", "pattern": "^### (F\\d+)\\. (.+)$" },
+			{ "name": "decisions", "file": "docs/decisions.md", "pattern": "^### (D\\d+)\\. (.+)$" },
+			{ "name": "releases", "file": "docs/release-notes.md", "pattern": "^## (\\d[\\w.-]*)()$" }
+		]
+	},
+	"site": { "url": "" },
+	"cadence": {
+		"publishDays": ["tue", "fri"],
+		"postsAhead": 2,
+		"backlogTarget": 12
+	},
+	"publish": { "mode": "auto" },
+	"video": { "enabled": true, "maxSeconds": 40 },
+	"channels": {
+		"bluesky": "auto",
+		"mastodon": "auto",
+		"devto": "auto",
+		"linkedin": "connector",
+		"x": "connector",
+		"youtube": "connector",
+		"reddit": "manual",
+		"hackernews": "manual"
+	}
+}

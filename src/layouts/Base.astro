@@ -45,7 +45,8 @@ const ogImage = new URL(href(`/og/${og}.png`), Astro.site);
 		{article && <meta property="article:published_time" content={article.pubDate.toISOString()} />}
 		{article?.updatedDate && <meta property="article:modified_time" content={article.updatedDate.toISOString()} />}
 
-		<Font cssVariable="--font-geist" preload />
+		<Font cssVariable="--font-figtree" preload />
+		<Font cssVariable="--font-source-serif" />
 		<Font cssVariable="--font-geist-mono" />
 
 		<script is:inline>
@@ -57,12 +58,16 @@ const ogImage = new URL(href(`/og/${og}.png`), Astro.site);
 			})();
 		</script>
 	</head>
-	<body>
+	<body id="top">
 		<a class="skip" href="#main">Skip to content</a>
 		<SiteHeader />
 		<main id="main" class:list={['wrap', { wide }]}>
 			<slot />
 		</main>
 		<SiteFooter />
+		<script>
+			import { initGlass } from '../lib/glass';
+			initGlass();
+		</script>
 	</body>
 </html>

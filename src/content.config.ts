@@ -16,6 +16,17 @@ const posts = defineCollection({
 		type: z.enum(typeKeys).default('note'),
 		tags: z.array(z.string()).default([]),
 		draft: z.boolean().default(false),
+		/** A short video for the post, under public/ (e.g. /videos/my-post.mp4). */
+		video: z.string().optional(),
+		/**
+		 * Where the post's facts come from, as paths in the project's repo (media-house/config.json):
+		 * "docs/research/findings.md#f75". Listed under the post, and checked by `npm run mh:facts`.
+		 */
+		sources: z.array(z.string()).default([]),
+		/** Numbers worked out from sourced ones, for the same check. */
+		derived: z.array(z.object({ value: z.coerce.string(), from: z.string() })).default([]),
+		/** Numbers in the prose that claim nothing, for the same check. */
+		asides: z.array(z.coerce.string()).default([]),
 	}),
 });
 
@@ -87,6 +98,12 @@ const benchmarks = defineCollection({
 /** Optional written analysis for a benchmark report, matched by file name. */
 const benchmarkNotes = defineCollection({
 	loader: glob({ base: './src/content/benchmark-notes', pattern: '**/*.{md,mdx}' }),
+	schema: z.object({
+		video: z.string().optional(),
+		sources: z.array(z.string()).default([]),
+		derived: z.array(z.object({ value: z.coerce.string(), from: z.string() })).default([]),
+		asides: z.array(z.coerce.string()).default([]),
+	}),
 });
 
 /** App landing pages: Markdown files in src/content/apps/. */

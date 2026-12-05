@@ -24,4 +24,13 @@ pnpm-debug.log*
 .idea/
 
 # local tooling
-.claude/
+.claude/settings.local.json
+.claude/worktrees/
+
+# the media house's copy of the source repo, and its scratch files
+.cache/
+
+# HyperFrames working files (the video projects themselves are kept)
+media-house/videos/*/.hyperframes/
+media-house/videos/*/node_modules/
+media-house/videos/*/renders/

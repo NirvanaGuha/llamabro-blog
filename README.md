@@ -7,7 +7,11 @@ A fast, minimal, blog-first personal site built with [Astro](https://astro.build
 - **App pages**: a landing page per project (Llama Bro is included)
 - **About** and **Work with me** pages aimed at people who might hire you
 
-Once it is set up, it runs itself. You only touch it to publish something.
+It also comes with a **media house**: a set of Claude Code agents that read the [Llama Bro](https://github.com/whyisitworking/llama-bro) repo, find things worth writing about, write and fact-check the posts, make a short video for each, and send them out. Run `/media-house` in Claude Code, or put it on a schedule. [How it works and how to set it up](media-house/README.md).
+
+The look follows the Llama Bro demo app: its palette, its type, and its glass.
+
+Once it is set up, it runs itself. You only touch it when you want to.
 
 ## Set it up (about five minutes)
 
@@ -24,7 +28,13 @@ Import the repo there and accept the defaults (build command `npm run build`, ou
 
 </details>
 
-## Publishing
+## Let it write itself
+
+Open the repo in [Claude Code](https://code.claude.com/docs) and type `/media-house`. One run mines ideas, writes the posts that are due, checks every number in them against the Llama Bro repo, makes their videos, publishes, and sends the posts that have gone live to your social channels. To have it run without you, see [Make it run by itself](media-house/README.md#make-it-run-by-itself).
+
+To ask for a post, add a line to [`media-house/inbox.md`](media-house/inbox.md). To read posts before they go public, set `publish.mode` to `review` in [`media-house/config.json`](media-house/config.json).
+
+## Publishing by hand
 
 Everything is a file. Add or edit one, commit to `main`, and the site rebuilds. You can do all of this from the GitHub website.
 
@@ -89,6 +99,7 @@ npm run new -- app "My Next App"
 | Dependency updates | Dependabot opens one pull request a week. If the site still builds, it is merged and deployed. Major version updates wait for you. |
 | Safety net | Posts and benchmark files are validated on every build. A broken one fails the build and leaves the live site untouched. |
 | Light and dark themes | Follows the reader's system setting, with a toggle. |
+| Ideas, posts, videos, social | The media house, when you run or schedule it. See [media-house/README.md](media-house/README.md). |
 
 One thing to know: GitHub pauses scheduled workflows in a repository with no activity for 60 days. The weekly dependency updates count as activity, so this should not come up. If it ever does, GitHub emails you a link that turns it back on.
 
@@ -118,11 +129,15 @@ src/
     apps/               one Markdown file per app
   pages/                the routes
   components/           header, footer, lists, benchmark chart and table
-  styles/global.css     colours, type and spacing
+  styles/global.css     colours, type, spacing and the glass
+  lib/glass.ts          the glass's lens, ported from the app's shader
+media-house/            the agents' voice guide, backlog, config and output
+.claude/                the agents and the /media-house command
+scripts/media-house/    the source feed, backlog, facts check and sender
 ```
 
 To change the colours, edit the variables at the top of `src/styles/global.css`. To add a new kind of post, add it to `postTypes` in `src/site.config.ts` and it gets its own listing page.
 
 ## About the starter content
 
-The three posts and the benchmark report are there so the site is not empty on day one. The report uses figures published in the Llama Bro repository's `BENCHMARKS.md`. Read them, then edit, replace or delete them. They are ordinary files in `src/content/`.
+The posts and the benchmark report are there so the site is not empty on day one. The report uses figures published in the Llama Bro repository's `BENCHMARKS.md`. Posts that list `sources` in their front matter were written by the media house and passed its facts check; the three older ones were written by hand before it existed and were not. Read them, then edit, replace or delete them. They are ordinary files in `src/content/`.
