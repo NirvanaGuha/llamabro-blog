@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import ItemList from '../../components/ItemList.astro';
+import { getAllItems, tagSlug, type Item } from '../../lib/content';
+
+export async function getStaticPaths() {
+	const byTag = new Map<string, { name: string; items: Item[] }>();
+	for (const item of await getAllItems()) {
+		for (const tag of item.tags) {
+			const slug = tagSlug(tag);
+			const entry = byTag.get(slug) ?? { name: tag, items: [] };
+			entry.items.push(item);
+			byTag.set(slug, entry);
+		}
+	}
+	return [...byTag].map(([tag, props]) => ({ params: { tag }, props }));
+}
+
+interface Props {
+	name: string;
+	items: Item[];
+}
+const { name, items } = Astro.props;
+---
+
+<Base title={`Tagged “${name}”`} description={`Posts and benchmark reports tagged ${name}.`}>
+	<p class="eyebrow">Tag</p>
+	<h1>{name}</h1>
+	<div class="section-head"><h2>{items.length} {items.length === 1 ? 'piece' : 'pieces'}</h2></div>
+	<ItemList items={items} />
+</Base>

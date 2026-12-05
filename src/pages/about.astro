@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import HireCta from '../components/HireCta.astro';
+import { site } from '../site.config';
+import { href } from '../lib/url';
+
+const elsewhere = [
+	site.links.github && { label: 'GitHub', href: site.links.github },
+	site.links.x && { label: 'X', href: site.links.x },
+	site.links.linkedin && { label: 'LinkedIn', href: site.links.linkedin },
+	site.email && { label: site.email, href: `mailto:${site.email}` },
+].filter(Boolean) as { label: string; href: string }[];
+---
+
+<Base title="About" description={site.intro}>
+	<p class="eyebrow">About</p>
+	<h1>Hi, I'm {site.author}.</h1>
+	<div class="prose">
+		<p>{site.intro}</p>
+		<p>
+			My main project is <a href={href('/apps/llama-bro/')}>Llama Bro</a>, an open-source Kotlin SDK and demo app for
+			running open models inside Android apps. Think of what desktop tools have done for local models, rebuilt around
+			the constraints of a device with a few gigabytes of usable memory and no fan.
+		</p>
+
+		<h2>What this site is for</h2>
+		<p>
+			Good information about on-device inference on mobile is thin. Most benchmarks stop at one speed figure, and most
+			write-ups assume a desktop. I publish three kinds of thing here to help with that:
+		</p>
+		<ul>
+			<li>
+				<a href={href('/benchmarks/')}>Benchmark reports</a>: models measured on real phones, with the raw data
+				attached.
+			</li>
+			<li>
+				<a href={href('/breakdowns/')}>Technical breakdowns</a>: how the pieces work, in enough detail to act on.
+			</li>
+			<li>
+				<a href={href('/opinions/')}>Opinions</a>: where I think the field is getting something wrong, and why.
+			</li>
+		</ul>
+
+		<h2>What I care about</h2>
+		<p>
+			Numbers you can reproduce. Software that respects the device it runs on. Explaining things plainly enough that
+			someone new to this can follow, without leaving out the parts an expert would look for.
+		</p>
+
+		{
+			elsewhere.length > 0 && (
+				<>
+					<h2>Elsewhere</h2>
+					<ul>
+						{elsewhere.map((l) => (
+							<li>
+								<a href={l.href}>{l.label}</a>
+							</li>
+						))}
+					</ul>
+				</>
+			)
+		}
+	</div>
+	<HireCta />
+</Base>

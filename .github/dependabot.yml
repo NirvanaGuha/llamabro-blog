@@ -1,0 +1,13 @@
+version: 2
+updates:
+  # One pull request a week with every minor and patch update. If it builds,
+  # the Check workflow merges it. Major updates arrive separately and wait.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      routine:
+        update-types: [minor, patch]

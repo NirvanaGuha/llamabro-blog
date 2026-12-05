@@ -1,0 +1,123 @@
+---
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ItemList from '../../components/ItemList.astro';
+import HireCta from '../../components/HireCta.astro';
+import { getAllItems, getApps } from '../../lib/content';
+import { href } from '../../lib/url';
+
+export async function getStaticPaths() {
+	return (await getApps()).map((app) => ({ params: { slug: app.id }, props: { app } }));
+}
+
+interface Props {
+	app: CollectionEntry<'apps'>;
+}
+const { app } = Astro.props;
+const { data } = app;
+const { Content } = await render(app);
+
+// Writing about this app: anything carrying the app's tag.
+const related = data.tag ? (await getAllItems()).filter((i) => i.tags.includes(data.tag!)).slice(0, 5) : [];
+---
+
+<Base title={`${data.name}: ${data.tagline}`} description={data.description} og={`apps/${app.id}`} wide>
+	<section class="hero">
+		<p class="eyebrow">
+			<a href={href('/apps/')}>Apps</a>
+			<span aria-hidden="true">·</span>
+			{data.status}
+		</p>
+		<h1>{data.name}</h1>
+		<p class="lede">{data.tagline}</p>
+		<p class="meta">
+			{data.platforms.map((p) => <span class="pill">{p}</span>)}
+			{data.builtOn.map((b) => <span class="pill">Built on {b}</span>)}
+		</p>
+		{
+			data.links.length > 0 && (
+				<div class="btn-row">
+					{data.links.map((l) => (
+						<a class:list={['btn', { primary: l.primary }]} href={href(l.href)}>
+							{l.label}
+						</a>
+					))}
+				</div>
+			)
+		}
+	</section>
+
+	{data.screenshot && <Image class="shot" src={data.screenshot} alt={`${data.name} screenshot`} width={1200} />}
+
+	{
+		data.features.length > 0 && (
+			<div class="cards">
+				{data.features.map((f) => (
+					<div class="card">
+						<h3>{f.title}</h3>
+						<p>{f.body}</p>
+					</div>
+				))}
+			</div>
+		)
+	}
+
+	<section class="prose body">
+		<Content />
+	</section>
+
+	{
+		related.length > 0 && (
+			<section class="related">
+				<div class="section-head">
+					<h2>Writing about {data.name}</h2>
+				</div>
+				<ItemList items={related} />
+			</section>
+		)
+	}
+
+	<div class="narrow"><HireCta /></div>
+</Base>
+
+<style>
+	.hero {
+		padding-bottom: 1rem;
+	}
+	.hero h1 {
+		font-size: clamp(2.6rem, 8vw, 4.2rem);
+		letter-spacing: -0.04em;
+		margin-bottom: 0.3em;
+	}
+	.eyebrow {
+		display: flex;
+		gap: 0.5rem;
+	}
+	.eyebrow a {
+		color: var(--accent);
+		text-decoration: none;
+	}
+	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin: 1.4rem 0 0;
+	}
+	.shot {
+		margin-top: 2.5rem;
+		border: 1px solid var(--line);
+		border-radius: 12px;
+	}
+	.cards {
+		margin-top: 2.5rem;
+	}
+	.body,
+	.related,
+	.narrow {
+		max-width: 44rem;
+	}
+	.body {
+		margin-top: 3.5rem;
+	}
+</style>

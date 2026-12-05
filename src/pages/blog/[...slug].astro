@@ -1,0 +1,71 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArticleHeader from '../../components/ArticleHeader.astro';
+import ItemList from '../../components/ItemList.astro';
+import HireCta from '../../components/HireCta.astro';
+import { getPosts, postToItem, readingTime } from '../../lib/content';
+import { postTypes, type PostType } from '../../site.config';
+
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	return posts.map((post) => ({
+		params: { slug: post.id },
+		props: {
+			post,
+			// Up to three other posts, those sharing a tag first.
+			more: posts
+				.filter((p) => p.id !== post.id)
+				.map((p) => ({ p, shared: p.data.tags.filter((t) => post.data.tags.includes(t)).length }))
+				.sort((a, b) => b.shared - a.shared)
+				.slice(0, 3)
+				.map(({ p }) => postToItem(p)),
+		},
+	}));
+}
+
+interface Props {
+	post: CollectionEntry<'posts'>;
+	more: ReturnType<typeof postToItem>[];
+}
+const { post, more } = Astro.props;
+const { data } = post;
+const type = postTypes[data.type as PostType];
+const { Content } = await render(post);
+---
+
+<Base
+	title={data.title}
+	description={data.description}
+	og={`blog/${post.id}`}
+	article={{ pubDate: data.pubDate, updatedDate: data.updatedDate }}
+>
+	<article>
+		<ArticleHeader
+			title={data.title}
+			description={data.description}
+			label={type.label}
+			labelHref={`/${type.slug}/`}
+			pubDate={data.pubDate}
+			updatedDate={data.updatedDate}
+			tags={data.tags}
+			extra={readingTime(post.body)}
+		/>
+		<div class="prose">
+			<Content />
+		</div>
+	</article>
+
+	<HireCta />
+
+	{
+		more.length > 0 && (
+			<>
+				<div class="section-head">
+					<h2>Keep reading</h2>
+				</div>
+				<ItemList items={more} />
+			</>
+		)
+	}
+</Base>

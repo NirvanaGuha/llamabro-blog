@@ -1,0 +1,204 @@
+{
+  "title": "Six models, 230M to 4B, on a phone's NPU, GPU and CPU",
+  "description": "Reading speed, writing speed and load time for six open models on a OnePlus 13, on each of its three chips, measured through the Llama Bro SDK.",
+  "pubDate": "2026-12-05",
+  "tags": [
+    "Llama Bro",
+    "benchmarking",
+    "NPU"
+  ],
+  "harness": {
+    "app": "Llama Bro SDK",
+    "runtime": "llama.cpp",
+    "promptTokens": 512,
+    "generatedTokens": 64,
+    "runsPerConfig": 1,
+    "notes": "A 512-token prompt and a reply of up to 64 tokens, every figure taken through the SDK's public API and timed once. These are the six-model figures from BENCHMARKS.md in the Llama Bro repository, which also covers search, drafting and voice."
+  },
+  "devices": [
+    {
+      "id": "oneplus13",
+      "name": "OnePlus 13",
+      "soc": "Snapdragon 8 Elite (Hexagon v79 NPU, Adreno 830 GPU)",
+      "os": "Android"
+    }
+  ],
+  "models": [
+    {
+      "id": "lfm230m",
+      "name": "LFM2.5 230M",
+      "params": "230M parameters"
+    },
+    {
+      "id": "qwen08b",
+      "name": "Qwen3.5 0.8B",
+      "params": "0.8B parameters"
+    },
+    {
+      "id": "lfm17b",
+      "name": "LFM3 1.7B",
+      "params": "1.7B parameters"
+    },
+    {
+      "id": "llama3b",
+      "name": "Llama 3.2 3B",
+      "params": "3B parameters"
+    },
+    {
+      "id": "gemma4b",
+      "name": "Gemma 3 4B (QAT)",
+      "params": "4B parameters"
+    },
+    {
+      "id": "qwen4b",
+      "name": "Qwen3.5 4B",
+      "params": "4B parameters"
+    }
+  ],
+  "results": [
+    {
+      "device": "oneplus13",
+      "model": "lfm230m",
+      "backend": "npu",
+      "genTps": 231.0,
+      "promptTps": 11828.0,
+      "loadTimeS": 0.45
+    },
+    {
+      "device": "oneplus13",
+      "model": "lfm230m",
+      "backend": "gpu",
+      "genTps": 180.0,
+      "promptTps": 2838.0,
+      "loadTimeS": 4.6
+    },
+    {
+      "device": "oneplus13",
+      "model": "lfm230m",
+      "backend": "cpu",
+      "genTps": 193.0,
+      "promptTps": 1248.0,
+      "loadTimeS": 0.65
+    },
+    {
+      "device": "oneplus13",
+      "model": "qwen08b",
+      "backend": "npu",
+      "genTps": 78.9,
+      "promptTps": 3895.0,
+      "loadTimeS": 1.6
+    },
+    {
+      "device": "oneplus13",
+      "model": "qwen08b",
+      "backend": "gpu",
+      "genTps": 50.1,
+      "promptTps": 677.0,
+      "loadTimeS": 7.7
+    },
+    {
+      "device": "oneplus13",
+      "model": "qwen08b",
+      "backend": "cpu",
+      "genTps": 54.9,
+      "promptTps": 310.0,
+      "loadTimeS": 1.9
+    },
+    {
+      "device": "oneplus13",
+      "model": "lfm17b",
+      "backend": "npu",
+      "genTps": 43.5,
+      "promptTps": 2323.0,
+      "loadTimeS": 1.6
+    },
+    {
+      "device": "oneplus13",
+      "model": "lfm17b",
+      "backend": "gpu",
+      "genTps": 35.1,
+      "promptTps": 452.0,
+      "loadTimeS": 9.9
+    },
+    {
+      "device": "oneplus13",
+      "model": "lfm17b",
+      "backend": "cpu",
+      "genTps": 35.4,
+      "promptTps": 170.0,
+      "loadTimeS": 2.9
+    },
+    {
+      "device": "oneplus13",
+      "model": "llama3b",
+      "backend": "npu",
+      "genTps": 24.1,
+      "promptTps": 2273.0,
+      "loadTimeS": 3.8
+    },
+    {
+      "device": "oneplus13",
+      "model": "llama3b",
+      "backend": "gpu",
+      "genTps": 19.3,
+      "promptTps": 264.0,
+      "loadTimeS": 14.7
+    },
+    {
+      "device": "oneplus13",
+      "model": "llama3b",
+      "backend": "cpu",
+      "genTps": 18.5,
+      "promptTps": 80.9,
+      "loadTimeS": 6.3
+    },
+    {
+      "device": "oneplus13",
+      "model": "gemma4b",
+      "backend": "npu",
+      "genTps": 16.1,
+      "promptTps": 204.0,
+      "loadTimeS": 4.9
+    },
+    {
+      "device": "oneplus13",
+      "model": "gemma4b",
+      "backend": "gpu",
+      "genTps": 14.9,
+      "promptTps": 201.0,
+      "loadTimeS": 17.8
+    },
+    {
+      "device": "oneplus13",
+      "model": "gemma4b",
+      "backend": "cpu",
+      "genTps": 9.9,
+      "promptTps": 54.7,
+      "loadTimeS": 7.7
+    },
+    {
+      "device": "oneplus13",
+      "model": "qwen4b",
+      "backend": "npu",
+      "genTps": 17.8,
+      "promptTps": 985.0,
+      "loadTimeS": 5.2
+    },
+    {
+      "device": "oneplus13",
+      "model": "qwen4b",
+      "backend": "gpu",
+      "genTps": 16.1,
+      "promptTps": 168.0,
+      "loadTimeS": 17.8
+    },
+    {
+      "device": "oneplus13",
+      "model": "qwen4b",
+      "backend": "cpu",
+      "genTps": 14.8,
+      "promptTps": 61.0,
+      "loadTimeS": 8.0
+    }
+  ]
+}

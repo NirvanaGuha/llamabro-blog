@@ -1,0 +1,62 @@
+---
+import { formatDate, tagSlug } from '../lib/content';
+import { href } from '../lib/url';
+
+interface Props {
+	title: string;
+	description: string;
+	label: string;
+	labelHref: string;
+	pubDate: Date;
+	updatedDate?: Date;
+	tags?: readonly string[];
+	extra?: string;
+}
+const { title, description, label, labelHref, pubDate, updatedDate, tags = [], extra } = Astro.props;
+---
+
+<header>
+	<p class="eyebrow">
+		<a href={href(labelHref)}>{label}</a>
+		<span aria-hidden="true">·</span>
+		<time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+		{extra && <><span aria-hidden="true">·</span> {extra}</>}
+	</p>
+	<h1>{title}</h1>
+	<p class="lede">{description}</p>
+	{updatedDate && <p class="mono muted">Updated {formatDate(updatedDate)}</p>}
+	{
+		tags.length > 0 && (
+			<p class="tags">
+				{tags.map((t) => (
+					<a class="pill" href={href(`/tags/${tagSlug(t)}/`)}>
+						{t}
+					</a>
+				))}
+			</p>
+		)
+	}
+</header>
+
+<style>
+	header {
+		margin-bottom: 2.75rem;
+		padding-bottom: 2rem;
+		border-bottom: 1px solid var(--line);
+	}
+	.eyebrow {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+	.eyebrow a {
+		color: var(--accent);
+		text-decoration: none;
+	}
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin: 1.2rem 0 0;
+	}
+</style>

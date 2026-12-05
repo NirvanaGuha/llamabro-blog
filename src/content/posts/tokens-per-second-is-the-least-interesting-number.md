@@ -1,0 +1,55 @@
+---
+title: Tokens per second is the least interesting number in a mobile benchmark
+description: Generation speed is easy to measure and easy to brag about. On a phone it can hide a sixfold difference in how long the user actually waits.
+pubDate: 2026-11-24
+type: opinion
+tags: [benchmarking, methodology, NPU]
+---
+
+Every local-LLM benchmark leads with tokens per second, meaning how fast the model writes. I understand why: it is one number, bigger is better, and it fits in a post.
+
+It is also the number that moves least when you change the thing that matters most on a phone.
+
+## Same model, same phone, two chips
+
+Here is Qwen3.5 4B on a OnePlus 13, measured with Llama Bro, on the CPU and on the NPU:
+
+| | CPU | NPU |
+| --- | --: | --: |
+| Writing, tokens per second | 12.0 | 17.4 |
+| Reading, tokens per second | 47.4 | 1,701 |
+
+If you only report writing speed, the NPU is 45% faster. Nice, not dramatic.
+
+Now ask what the user experiences. Give the model a 2,000-token prompt (a document, or a long chat history) and ask for a 128-token answer. Working it out from those speeds:
+
+| | CPU | NPU |
+| --- | --: | --: |
+| Reading the prompt | 42.2 s | 1.2 s |
+| Writing the reply | 10.7 s | 7.4 s |
+| **Total wait** | **52.9 s** | **8.5 s** |
+
+That is a sixfold difference in the wait, from a benchmark whose headline number says 45%. On the CPU, four fifths of the time goes on reading. The figure everyone quotes describes the other fifth.
+
+## Reading speed is the product
+
+People do not experience throughput. They experience the gap between sending a message and seeing something happen, and that gap is prompt processing.
+
+It matters more as apps get more capable. Tool definitions, retrieved documents, conversation history and system prompts are all input. A feature that "just adds some context" is a feature that adds reading time, and on the wrong chip that is the difference between usable and abandoned.
+
+## What a report should carry
+
+At minimum, a benchmark row I would trust has:
+
+- **reading speed and writing speed, separately**, with the prompt length stated
+- **load time**, because the first launch is part of the experience
+- **which chip it ran on**, since "on this phone" is three different answers
+- enough about the setup that someone else could repeat it
+
+There are numbers I think belong there that most reports, mine included, do not have yet: speed after ten minutes of sustained use, peak memory, and energy per token. A phone has no fan, and a figure taken on a cool device is the flattering one.
+
+## The honest version of "fast"
+
+Writing speed is the start of the question. "This model does N tokens per second on this phone" should prompt at least three more: reading how fast, on which chip, and for how long?
+
+That is why the [benchmark reports](/benchmarks/) here put reading and writing side by side for every chip, and why the raw data is published with each one. A benchmark you cannot check is an advert.

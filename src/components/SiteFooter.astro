@@ -1,0 +1,40 @@
+---
+import { site } from '../site.config';
+import { href } from '../lib/url';
+
+const links = [
+	site.links.github && { label: 'GitHub', href: site.links.github },
+	site.links.x && { label: 'X', href: site.links.x },
+	site.links.linkedin && { label: 'LinkedIn', href: site.links.linkedin },
+	site.email && { label: 'Email', href: `mailto:${site.email}` },
+	{ label: 'RSS', href: href('/rss.xml') },
+].filter(Boolean) as { label: string; href: string }[];
+---
+
+<footer class="wrap wide">
+	<span>© {new Date().getFullYear()} {site.author}</span>
+	<nav aria-label="Elsewhere">
+		{links.map((l) => <a href={l.href}>{l.label}</a>)}
+	</nav>
+</footer>
+
+<style>
+	footer {
+		display: flex;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.5rem;
+		padding-block: 2rem 3rem;
+		border-top: 1px solid var(--line);
+		color: var(--muted);
+		font-size: 0.9rem;
+	}
+	nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.25rem;
+	}
+	a {
+		text-decoration: none;
+	}
+</style>

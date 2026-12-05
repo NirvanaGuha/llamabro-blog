@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import ItemList from '../../components/ItemList.astro';
+import { getPosts, postToItem } from '../../lib/content';
+import { postTypes, type PostType } from '../../site.config';
+
+/** One listing page per kind of post: /breakdowns/, /opinions/, /notes/. */
+export function getStaticPaths() {
+	return (Object.keys(postTypes) as PostType[]).map((type) => ({
+		params: { section: postTypes[type].slug },
+		props: { type },
+	}));
+}
+
+interface Props {
+	type: PostType;
+}
+const { type } = Astro.props;
+const meta = postTypes[type];
+const items = (await getPosts()).filter((p) => p.data.type === type).map(postToItem);
+---
+
+<Base title={meta.plural} description={meta.blurb}>
+	<p class="eyebrow">Blog</p>
+	<h1>{meta.plural}</h1>
+	<p class="lede">{meta.blurb}</p>
+	<div class="section-head"><h2>{items.length} {items.length === 1 ? 'post' : 'posts'}</h2></div>
+	<ItemList items={items} showLabel={false} />
+</Base>

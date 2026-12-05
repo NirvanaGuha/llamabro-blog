@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import ItemList from '../components/ItemList.astro';
+import HireCta from '../components/HireCta.astro';
+import { getAllItems, getApps, getBenchmarks } from '../lib/content';
+import { headline, rows } from '../lib/bench';
+import { site } from '../site.config';
+import { href } from '../lib/url';
+
+const items = (await getAllItems()).slice(0, 6);
+const apps = await getApps();
+const [latestReport] = await getBenchmarks();
+const reportStats = latestReport ? headline(rows(latestReport.data, latestReport.id)).slice(0, 3) : [];
+---
+
+<Base>
+	<section class="intro">
+		<p class="eyebrow">{site.author}</p>
+		<h1>{site.tagline}</h1>
+		<p class="lede">{site.intro}</p>
+		<div class="btn-row">
+			<a class="btn primary" href={href('/blog/')}>Read the blog</a>
+			{site.hire.available && <a class="btn" href={href('/work-with-me/')}>Work with me</a>}
+		</div>
+	</section>
+
+	<div class="section-head">
+		<h2>Latest writing</h2>
+		<a href={href('/blog/')}>All posts →</a>
+	</div>
+	<ItemList items={items} />
+
+	{
+		latestReport && (
+			<>
+				<div class="section-head">
+					<h2>Latest benchmark</h2>
+					<a href={href('/benchmarks/')}>All reports →</a>
+				</div>
+				<a class="card report" href={href(`/benchmarks/${latestReport.id}/`)}>
+					<h3>{latestReport.data.title}</h3>
+					<p>{latestReport.data.description}</p>
+					<dl>
+						{reportStats.map((s) => (
+							<div>
+								<dt class="mono">{s.label}</dt>
+								<dd>{s.value}</dd>
+							</div>
+						))}
+					</dl>
+				</a>
+			</>
+		)
+	}
+
+	{
+		apps.length > 0 && (
+			<>
+				<div class="section-head">
+					<h2>Apps</h2>
+					<a href={href('/apps/')}>All apps →</a>
+				</div>
+				<div class="cards">
+					{apps.map((app) => (
+						<a class="card" href={href(`/apps/${app.id}/`)}>
+							<span class="pill accent">{app.data.status}</span>
+							<h3 class="app-name">{app.data.name}</h3>
+							<p>{app.data.tagline}</p>
+						</a>
+					))}
+				</div>
+			</>
+		)
+	}
+
+	<HireCta />
+</Base>
+
+<style>
+	.intro {
+		padding-block: 1.5rem 0.5rem;
+	}
+	.intro h1 {
+		font-size: clamp(2.2rem, 6.5vw, 3.3rem);
+		letter-spacing: -0.035em;
+		line-height: 1.08;
+	}
+	.report {
+		margin-top: 1.5rem;
+	}
+	.report h3 {
+		font-size: 1.2rem;
+	}
+	.report dl {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem 2.5rem;
+		margin: 1.2rem 0 0;
+		padding-top: 1rem;
+		border-top: 1px solid var(--line);
+	}
+	.report dt {
+		color: var(--muted);
+		font-size: 0.72rem;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+	}
+	.report dd {
+		margin: 0;
+		font-size: 1.25rem;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+	}
+	.app-name {
+		margin-top: 0.8rem;
+		font-size: 1.2rem;
+	}
+</style>

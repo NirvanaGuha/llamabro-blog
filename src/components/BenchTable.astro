@@ -1,0 +1,137 @@
+---
+import { formatNumber, type Row } from '../lib/bench';
+
+interface Props {
+	rows: Row[];
+}
+const { rows } = Astro.props;
+
+// Only show a column when at least one result has that measurement.
+const has = (key: keyof Row) => rows.some((r) => r[key] !== undefined);
+const columns = [
+	{ key: 'genTps', label: 'Gen tok/s', show: true },
+	{ key: 'sustainedGenTps', label: 'Sustained tok/s', show: has('sustainedGenTps') },
+	{ key: 'promptTps', label: 'Prompt tok/s', show: has('promptTps') },
+	{ key: 'ttftMs', label: 'First token (ms)', show: has('ttftMs') },
+	{ key: 'loadTimeS', label: 'Load (s)', show: has('loadTimeS') },
+	{ key: 'peakRamMB', label: 'Peak RAM (MB)', show: has('peakRamMB') },
+].filter((c) => c.show) as { key: keyof Row; label: string }[];
+const hasThreads = has('threads');
+const cell = (v: unknown) => (typeof v === 'number' ? formatNumber(v) : '–');
+---
+
+<div class="scroll" tabindex="0" role="region" aria-label="Full benchmark results">
+	<table data-sortable>
+		<thead>
+			<tr>
+				<th scope="col"><button type="button">Device</button></th>
+				<th scope="col"><button type="button">Model</button></th>
+				<th scope="col"><button type="button">Backend</button></th>
+				{hasThreads && <th scope="col" class="num"><button type="button">Threads</button></th>}
+				{columns.map((c) => <th scope="col" class="num"><button type="button">{c.label}</button></th>)}
+			</tr>
+		</thead>
+		<tbody>
+			{
+				rows.map((r) => (
+					<tr>
+						<td>{r.deviceName}</td>
+						<td>{r.modelName}</td>
+						<td class="mono">{r.backend}</td>
+						{hasThreads && <td class="num mono">{r.threads ?? '–'}</td>}
+						{columns.map((c) => (
+							<td class="num mono" data-value={typeof r[c.key] === 'number' ? String(r[c.key]) : ''}>
+								{cell(r[c.key])}
+							</td>
+						))}
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+</div>
+<p class="hint muted">Select a column heading to sort.</p>
+
+<script>
+	// Click-to-sort for benchmark tables. The page works without it.
+	document.querySelectorAll<HTMLTableElement>('table[data-sortable]').forEach((table) => {
+		const body = table.tBodies[0];
+		const heads = [...table.tHead!.rows[0].cells];
+		heads.forEach((th, index) => {
+			th.querySelector('button')?.addEventListener('click', () => {
+				const descending = th.getAttribute('aria-sort') !== 'descending';
+				heads.forEach((h) => h.removeAttribute('aria-sort'));
+				th.setAttribute('aria-sort', descending ? 'descending' : 'ascending');
+				const key = (row: HTMLTableRowElement) => {
+					const cell = row.cells[index];
+					const raw = cell.dataset.value ?? cell.textContent!.trim();
+					const n = Number(raw);
+					return raw !== '' && !Number.isNaN(n) ? n : raw.toLowerCase();
+				};
+				const sorted = [...body.rows].sort((a, b) => {
+					const [x, y] = [key(a), key(b)];
+					const order = typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y));
+					return descending ? -order : order;
+				});
+				body.append(...sorted);
+			});
+		});
+	});
+</script>
+
+<style>
+	.scroll {
+		overflow-x: auto;
+		border: 1px solid var(--line);
+		border-radius: 10px;
+		background: var(--surface);
+	}
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 0.88rem;
+		white-space: nowrap;
+	}
+	th,
+	td {
+		padding: 0.6rem 0.9rem;
+		text-align: left;
+		border-bottom: 1px solid var(--line);
+	}
+	tbody tr:last-child td {
+		border-bottom: 0;
+	}
+	.num {
+		text-align: right;
+	}
+	td.mono {
+		font-size: 0.8rem;
+	}
+	th button {
+		all: unset;
+		cursor: pointer;
+		font-family: var(--mono);
+		font-size: 0.7rem;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: var(--muted);
+	}
+	th button:hover,
+	th[aria-sort] button {
+		color: var(--fg);
+	}
+	th button:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 3px;
+	}
+	th[aria-sort='descending'] button::after {
+		content: ' ↓';
+	}
+	th[aria-sort='ascending'] button::after {
+		content: ' ↑';
+	}
+	.hint {
+		font-size: 0.8rem;
+		margin-top: 0.5rem;
+	}
+</style>

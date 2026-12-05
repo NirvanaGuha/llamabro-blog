@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import ItemList from '../../components/ItemList.astro';
+import { getAllItems, getPosts } from '../../lib/content';
+import { postTypes, type PostType } from '../../site.config';
+import { href } from '../../lib/url';
+
+const items = await getAllItems();
+const posts = await getPosts();
+// Only link to a kind of post once there is something in it.
+const sections = (Object.keys(postTypes) as PostType[])
+	.filter((type) => posts.some((p) => p.data.type === type))
+	.map((type) => postTypes[type]);
+---
+
+<Base
+	title="Blog"
+	description="Technical breakdowns, opinions and benchmark reports on running language models locally on mobile devices."
+>
+	<p class="eyebrow">Blog</p>
+	<h1>Writing</h1>
+	<p class="lede">How on-device inference works, what I think about it, and what the measurements say.</p>
+
+	<nav class="filters" aria-label="Kinds of post">
+		<a class="pill accent" href={href('/blog/')} aria-current="page">Everything</a>
+		{sections.map((s) => <a class="pill" href={href(`/${s.slug}/`)}>{s.plural}</a>)}
+		<a class="pill" href={href('/benchmarks/')}>Benchmark reports</a>
+	</nav>
+
+	<ItemList items={items} />
+</Base>
+
+<style>
+	.filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin: 2rem 0 0.5rem;
+		padding-bottom: 1.2rem;
+		border-bottom: 1px solid var(--line);
+	}
+</style>

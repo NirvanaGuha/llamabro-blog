@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getApps } from '../../lib/content';
+import { href } from '../../lib/url';
+
+const apps = await getApps();
+---
+
+<Base title="Apps" description="Apps for running language models locally on phones, including Llama Bro.">
+	<p class="eyebrow">Apps</p>
+	<h1>Things I build</h1>
+	<p class="lede">Software for running language models on the device in your hand, with no server in the loop.</p>
+
+	<div class="cards">
+		{
+			apps.map((app) => (
+				<a class="card" href={href(`/apps/${app.id}/`)}>
+					<span class="pill accent">{app.data.status}</span>
+					<h3>{app.data.name}</h3>
+					<p>{app.data.tagline}</p>
+				</a>
+			))
+		}
+	</div>
+</Base>
+
+<style>
+	.card h3 {
+		margin-top: 0.8rem;
+		font-size: 1.2rem;
+	}
+</style>

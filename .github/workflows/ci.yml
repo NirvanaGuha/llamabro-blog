@@ -1,0 +1,47 @@
+name: Check
+
+# Every pull request is type-checked and built, which also validates posts'
+# front matter and benchmark JSON against the schema. Routine dependency
+# updates that pass are merged and deployed without anyone having to look.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+
+  automerge:
+    name: Merge routine dependency updates
+    needs: build
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - uses: dependabot/fetch-metadata@v3
+        id: meta
+
+      # Major versions can change behaviour, so those wait for a human.
+      - name: Merge minor and patch updates
+        if: steps.meta.outputs.update-type != 'version-update:semver-major'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: |
+          gh pr merge "$PR_URL" --squash
+          # A merge made by a workflow does not start other workflows, so ask for the deploy.
+          gh workflow run deploy.yml --repo "${{ github.repository }}" --ref main

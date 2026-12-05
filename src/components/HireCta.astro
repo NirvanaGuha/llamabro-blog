@@ -1,0 +1,32 @@
+---
+import { site } from '../site.config';
+import { href } from '../lib/url';
+---
+
+{
+	site.hire.available && (
+		<aside>
+			<p class="eyebrow">Work with me</p>
+			<p>
+				Shipping a model inside a mobile app, or trying to work out which one will actually run on your users' phones?
+				That is the work I do. {site.hire.availability}
+			</p>
+			<a class="btn primary" href={href('/work-with-me/')}>
+				See how I can help
+			</a>
+		</aside>
+	)
+}
+
+<style>
+	aside {
+		margin-top: 4rem;
+		padding: 1.5rem 1.6rem 1.7rem;
+		background: var(--surface);
+		border: 1px solid var(--line);
+		border-radius: 12px;
+	}
+	p:not(.eyebrow) {
+		max-width: 34rem;
+	}
+</style>

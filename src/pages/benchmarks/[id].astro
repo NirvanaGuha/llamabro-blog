@@ -1,0 +1,232 @@
+---
+import { getEntry, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArticleHeader from '../../components/ArticleHeader.astro';
+import BenchChart from '../../components/BenchChart.astro';
+import BenchTable from '../../components/BenchTable.astro';
+import HireCta from '../../components/HireCta.astro';
+import { getBenchmarks } from '../../lib/content';
+import { headline, rows as joinRows } from '../../lib/bench';
+import { href } from '../../lib/url';
+
+export async function getStaticPaths() {
+	return (await getBenchmarks()).map((report) => ({ params: { id: report.id }, props: { report } }));
+}
+
+interface Props {
+	report: CollectionEntry<'benchmarks'>;
+}
+const { report } = Astro.props;
+const { data } = report;
+const rows = joinRows(data, report.id);
+const stats = headline(rows);
+
+// Optional written analysis: src/content/benchmark-notes/<same file name>.md
+const notes = await getEntry('benchmarkNotes', report.id);
+const Notes = notes ? (await render(notes)).Content : null;
+
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+const h = data.harness;
+const setup = [
+	['Harness', [h.app, h.appVersion].filter(Boolean).join(' ')],
+	['Runtime', [h.runtime, h.runtimeCommit && `@ ${h.runtimeCommit}`].filter(Boolean).join(' ')],
+	['Context size', h.contextSize && `${h.contextSize.toLocaleString('en-GB')} tokens`],
+	['Prompt', h.promptTokens && `${h.promptTokens.toLocaleString('en-GB')} tokens`],
+	['Generated', h.generatedTokens && `${h.generatedTokens.toLocaleString('en-GB')} tokens`],
+	['Runs per configuration', h.runsPerConfig],
+].filter(([, value]) => value) as [string, string | number][];
+---
+
+<Base
+	title={data.title}
+	description={data.description}
+	og={`benchmarks/${report.id}`}
+	article={{ pubDate: data.pubDate, updatedDate: data.updatedDate }}
+	wide
+>
+	<article>
+		<ArticleHeader
+			title={data.title}
+			description={data.description}
+			label="Benchmark report"
+			labelHref="/benchmarks/"
+			pubDate={data.pubDate}
+			updatedDate={data.updatedDate}
+			tags={data.tags}
+			extra={`${plural(data.devices.length, 'device')} · ${plural(data.models.length, 'model')}`}
+		/>
+
+		{
+			data.sample && (
+				<p class="notice">
+					<strong>Sample data.</strong> These numbers are illustrative and show the report format. They are not
+					measurements of any real device or model.
+				</p>
+			)
+		}
+
+		<dl class="stats">
+			{
+				stats.map((s) => (
+					<div>
+						<dt class="eyebrow">{s.label}</dt>
+						<dd>
+							<span class="value">{s.value}</span>
+							<span class="detail">{s.detail}</span>
+						</dd>
+					</div>
+				))
+			}
+		</dl>
+
+		<BenchChart rows={rows} />
+
+		{
+			Notes && (
+				<section class="prose notes">
+					<Notes />
+				</section>
+			)
+		}
+
+		<h2>Full results</h2>
+		<BenchTable rows={rows} />
+
+		<h2>Test setup</h2>
+		<div class="setup">
+			<dl class="kv">
+				{
+					setup.map(([key, value]) => (
+						<div>
+							<dt>{key}</dt>
+							<dd>{value}</dd>
+						</div>
+					))
+				}
+			</dl>
+			{h.notes && <p class="muted">{h.notes}</p>}
+		</div>
+
+		<div class="cols">
+			<section>
+				<h3>Devices</h3>
+				<ul class="plain">
+					{
+						data.devices.map((d) => (
+							<li>
+								<strong>{d.name}</strong>
+								<span class="muted">
+									{[d.soc, d.ramGB && `${d.ramGB} GB RAM`, d.os].filter(Boolean).join(' · ')}
+								</span>
+							</li>
+						))
+					}
+				</ul>
+			</section>
+			<section>
+				<h3>Models</h3>
+				<ul class="plain">
+					{
+						data.models.map((m) => (
+							<li>
+								<strong>{m.name}</strong>
+								<span class="muted">
+									{[m.params, m.quant, m.sizeGB && `${m.sizeGB} GB on disk`].filter(Boolean).join(' · ')}
+								</span>
+							</li>
+						))
+					}
+				</ul>
+			</section>
+		</div>
+
+		<p class="raw">
+			<a class="btn" href={href(`/benchmarks/${report.id}.json`)} download>Download the raw data (JSON)</a>
+		</p>
+
+		<HireCta />
+	</article>
+</Base>
+
+<style>
+	.stats {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+		gap: 1px;
+		margin: 0 0 2rem;
+		background: var(--line);
+		border: 1px solid var(--line);
+		border-radius: 12px;
+		overflow: hidden;
+	}
+	.stats > div {
+		background: var(--surface);
+		padding: 1.1rem 1.25rem 1.2rem;
+	}
+	.stats dt {
+		margin-bottom: 0.5rem;
+	}
+	.stats dd {
+		margin: 0;
+		display: grid;
+	}
+	.value {
+		font-size: 1.7rem;
+		font-weight: 600;
+		letter-spacing: -0.03em;
+		line-height: 1.2;
+	}
+	.detail {
+		font-size: 0.85rem;
+		color: var(--muted);
+	}
+	.notes {
+		max-width: 44rem;
+		margin-block: 3rem;
+	}
+	.setup {
+		max-width: 44rem;
+	}
+	.kv {
+		margin: 0 0 1rem;
+	}
+	.kv > div {
+		display: grid;
+		grid-template-columns: 13rem 1fr;
+		gap: 1rem;
+		padding: 0.5rem 0;
+		border-bottom: 1px solid var(--line);
+		font-size: 0.95rem;
+	}
+	.kv dt {
+		color: var(--muted);
+	}
+	.kv dd {
+		margin: 0;
+	}
+	.cols {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+		gap: 0 3rem;
+	}
+	.plain {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.plain li {
+		display: grid;
+		padding: 0.55rem 0;
+		border-bottom: 1px solid var(--line);
+		font-size: 0.95rem;
+	}
+	.plain strong {
+		font-weight: 500;
+	}
+	.plain .muted {
+		font-size: 0.85rem;
+	}
+	.raw {
+		margin-top: 2.5rem;
+	}
+</style>

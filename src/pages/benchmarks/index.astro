@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import ItemList from '../../components/ItemList.astro';
+import { benchmarkToItem, getBenchmarks } from '../../lib/content';
+
+const reports = (await getBenchmarks()).map(benchmarkToItem);
+---
+
+<Base
+	title="Benchmarks"
+	description="Benchmark reports for local LLMs on mobile devices: generation speed, time to first token, memory and thermal behaviour, measured on real hardware."
+>
+	<p class="eyebrow">Benchmarks</p>
+	<h1>How models actually run on phones</h1>
+	<p class="lede">
+		Each report measures a set of models on a set of devices and publishes the raw data alongside the charts. Speed is
+		one column. Time to first token, memory and what happens once the phone warms up are the others.
+	</p>
+	<div class="section-head"><h2>Reports</h2></div>
+	<ItemList items={reports} showLabel={false} empty="The first report is on its way." />
+</Base>

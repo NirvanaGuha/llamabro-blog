@@ -1,0 +1,86 @@
+---
+import { site } from '../site.config';
+import { href } from '../lib/url';
+
+const path = Astro.url.pathname;
+const isCurrent = (target: string) => path.startsWith(href(target));
+---
+
+<header class="wrap wide">
+	<a class="brand" href={href('/')}>{site.author}</a>
+	<nav aria-label="Main">
+		{
+			site.nav.map((item) => (
+				<a href={href(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+					{item.label}
+				</a>
+			))
+		}
+		{site.hire.available && <a class="hire" href={href('/work-with-me/')}>Work with me</a>}
+		<button id="theme-toggle" type="button" aria-label="Switch between light and dark theme">
+			<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+				<circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+				<path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"></path>
+			</svg>
+		</button>
+	</nav>
+</header>
+
+<script is:inline>
+	document.getElementById('theme-toggle')?.addEventListener('click', () => {
+		const root = document.documentElement;
+		const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+		root.dataset.theme = next;
+		localStorage.setItem('theme', next);
+	});
+</script>
+
+<style>
+	header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.5rem;
+		padding-block: 1.4rem;
+	}
+	.brand {
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		text-decoration: none;
+	}
+	nav {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.25rem 1.25rem;
+		font-size: 0.95rem;
+	}
+	nav a {
+		color: var(--muted);
+		text-decoration: none;
+		padding-block: 0.25rem;
+	}
+	nav a:hover,
+	nav a[aria-current='page'] {
+		color: var(--fg);
+	}
+	nav a.hire {
+		color: var(--accent);
+		font-weight: 500;
+	}
+	button {
+		display: grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		border: 0;
+		border-radius: 999px;
+		background: none;
+		color: var(--muted);
+		cursor: pointer;
+	}
+	button:hover {
+		color: var(--fg);
+	}
+</style>

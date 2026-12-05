@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/url';
+---
+
+<Base title="Page not found">
+	<p class="eyebrow">404</p>
+	<h1>That page is not here</h1>
+	<p class="lede">It may have moved, or the link may be wrong.</p>
+	<div class="btn-row">
+		<a class="btn primary" href={href('/blog/')}>Read the blog</a>
+		<a class="btn" href={href('/')}>Go home</a>
+	</div>
+</Base>
