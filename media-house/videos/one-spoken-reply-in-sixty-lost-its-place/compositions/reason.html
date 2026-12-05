@@ -1,0 +1,50 @@
+<template>
+  <style>
+    @font-face { font-family: "Source Serif 4"; font-weight: 500; font-style: normal; src: url("assets/fonts/source-serif-4-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Figtree"; font-weight: 500; font-style: normal; src: url("assets/fonts/figtree-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Figtree"; font-weight: 600; font-style: normal; src: url("assets/fonts/figtree-latin-600-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; color: var(--text, #d5d5d9); font-family: "Figtree", sans-serif; font-weight: 500; }
+    #root * { box-sizing: border-box; margin: 0; padding: 0; }
+    /* The column every word sits in: the vertical safe area (x 120 to 888, y 288 to 1248). */
+    .reason-col { position: absolute; left: 120px; top: 288px; width: 768px; height: 960px; }
+    .reason-col > * { position: absolute; left: 0; }
+    .reason-serif { font-family: "Source Serif 4", serif; font-weight: 500; letter-spacing: -0.015em; }
+    .reason-quiet { color: var(--quiet, #98989d); }
+    .reason-num { font-family: "Figtree", sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .reason-line { background: linear-gradient(100deg, var(--violet, #7b44f6), var(--orange, #f7883f)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    /* Glass: a surface fill at 30%, a 1 px rim brightest along the top. Drawn with gradients, no blur. */
+    .reason-glass { border: 1px solid transparent; border-radius: 28px;
+      background: linear-gradient(rgba(22, 22, 24, 0.3), rgba(22, 22, 24, 0.3)) padding-box,
+                  linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.05)) border-box; }
+
+    #reason-claim { top: 110px; width: 768px; font-size: 76px; line-height: 1.1; }
+    #reason-turn { top: 372px; font-size: 76px; line-height: 1.1; white-space: nowrap; padding-bottom: 8px; }
+    #reason-lead { top: 566px; width: 660px; font-size: 32px; line-height: 1.3; }
+    .reason-rule { width: 660px; padding: 26px 36px; font-size: 38px; line-height: 1.24; font-weight: 600; }
+    #reason-rule-one { top: 672px; }
+    #reason-rule-two { top: 790px; }
+  </style>
+  <div id="root" data-composition-id="reason" data-width="1080" data-height="1920"
+    data-composition-variables='[{"id": "claim", "type": "string", "label": "Reason", "default": "The model&#39;s confidence gave no warning."}, {"id": "turn", "type": "string", "label": "Turn", "default": "The audio did."}, {"id": "lead", "type": "string", "label": "Lead-in", "default": "After the text ends, the guard stops the speech at"}, {"id": "ruleOne", "type": "string", "label": "Rule 1", "default": "3 s of near-silence"}, {"id": "ruleTwo", "type": "string", "label": "Rule 2", "default": "or more than 5 frames per text token, plus 13"}]'>
+    <div id="reason-wrap" class="reason-col">
+      <p id="reason-claim" class="reason-serif" data-var-text="claim">The model's confidence gave no warning.</p>
+      <p id="reason-turn" class="reason-serif reason-line" data-var-text="turn">The audio did.</p>
+      <p id="reason-lead" class="reason-quiet" data-var-text="lead">After the text ends, the guard stops the speech at</p>
+      <p id="reason-rule-one" class="reason-rule reason-glass" data-var-text="ruleOne">3 s of near-silence</p>
+      <p id="reason-rule-two" class="reason-rule reason-glass" data-var-text="ruleTwo">or more than 5 frames per text token, plus 13</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const rise = (sel, at) => tl.fromTo(sel, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, at);
+      tl.fromTo("#reason-wrap", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.inOut" }, 0);
+      rise("#reason-turn", 0.9);
+      rise("#reason-lead", 1.6);
+      rise("#reason-rule-one", 1.9);
+      rise("#reason-rule-two", 2.2);
+      tl.fromTo("#reason-wrap", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power2.inOut", immediateRender: false }, 5.7);
+      window.__timelines["reason"] = tl;
+    })();
+  </script>
+</template>

@@ -3,6 +3,7 @@
 // so an item can't lose a field or take a status that doesn't exist.
 //
 //   npm run mh:backlog -- list [--status idea]
+//   npm run mh:backlog -- show <id>                one item in full: angle, sources, status
 //   npm run mh:backlog -- add < idea.json          one idea, or an array of them
 //   npm run mh:backlog -- next <write|video|distribute>
 //   npm run mh:backlog -- set <id> key=value [key=value ...]
@@ -40,7 +41,8 @@ function add() {
 		} else if (state.items.some((item) => item.slug === slug)) {
 			skipped.push({ title: idea.title, why: 'already in the backlog' });
 		} else {
-			const id = `i${String(state.items.length + 1).padStart(3, '0')}`;
+			const last = Math.max(0, ...state.items.map((i) => Number(i.id.slice(1)) || 0));
+			const id = `i${String(last + 1).padStart(3, '0')}`;
 			state.items.push({
 				id,
 				slug,
@@ -48,6 +50,7 @@ function add() {
 				angle: idea.angle,
 				format: idea.format,
 				audience: idea.audience ?? '',
+				thread: idea.thread ?? '',
 				sources: idea.sources,
 				score: idea.score,
 				status: 'idea',
@@ -141,6 +144,8 @@ const list = () => {
 		.map(({ id, slug, title, format, score, status: s, hold }) => ({ id, slug, title, format, score, status: s, hold }));
 };
 
-const commands = { add, set, next, plan, list };
-if (!commands[command]) fail('Usage: npm run mh:backlog -- <list|add|next|set|plan>');
+const show = () => state.items.find((i) => i.id === args[0] || i.slug === args[0]) ?? fail(`No backlog item ${args[0]}`);
+
+const commands = { add, set, next, plan, list, show };
+if (!commands[command]) fail('Usage: npm run mh:backlog -- <list|show|add|next|set|plan>');
 console.log(JSON.stringify(commands[command](), null, 2));

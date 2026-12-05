@@ -19,7 +19,12 @@ you remember.
    HyperFrames command the way the skill says to.
 3. This is an unattended run. Where the skill says to stop and let the person choose (three storylines, a preview to
    approve), choose yourself and carry on: the storyline is fixed by `media-house/video-style.md`, and the render is
-   wanted. Skip its usage note and feedback steps unless `media-house/config.json` has `"video": { "usageNotes": true }`.
+   wanted. Do not start the preview server or the desktop app, and skip the skill's memory, usage, history and
+   registry-search steps: this clip is built from the style guide alone.
+4. Usage notes are off unless `media-house/config.json` has `"video": { "usageNotes": true }`: skip the skill's
+   `events` and `feedback` commands, and run every CLI command with `HYPERFRAMES_NO_TELEMETRY=1` set.
+5. The skill bans some looks by default (dark grounds, glows, glass cards, pill chips, a logo docked in a corner)
+   unless they are the brand's own. Here they are: `video-style.md` is Llama Bro's look, taken from its app.
 
 ## Read
 
@@ -31,12 +36,15 @@ you remember.
 
 ## Make
 
-1. The project lives in `media-house/videos/<slug>/`. Scaffold it there with the CLI's `init` (with `--skip-skills`).
+1. The project lives in `media-house/videos/<slug>/`. Scaffold it from `media-house/videos/` with the CLI's
+   `init <slug> --skip-skills --non-interactive --resolution portrait`.
 2. Write `SPEC.md` first: the fact, each beat with its start time and what is on screen, every number with the line of
    the post it comes from. Under the `maxSeconds` in `media-house/config.json`.
 3. Build it as the skill describes: 1080×1920, 30 fps, one scene per sub-composition, copy and colours as variables.
    Fonts and the logo are where `video-style.md` says.
-4. Check it (`check --json`) and fix every error. Take snapshots and look at them: the hook is on screen at frame 0,
+4. Check it (`check --json`) and fix every error. Weigh the warnings: fix one about reading time or a dead stretch by
+   holding the beat longer; `film_silent` is expected, because the clip is silent by design. Take snapshots,
+   including frame 0 (`snapshot --at 0,<a midpoint of every scene> -o snapshots`), and look at them: the hook is on screen at frame 0,
    every word is inside the safe area and readable, bars are to scale, nothing overlaps.
 5. Render to `public/videos/<slug>.mp4` at delivery quality. Confirm the file exists, is under 12 MB, and that its
    duration and size are what the composition declares. If it is over 12 MB, render again at a lower quality setting
@@ -51,10 +59,12 @@ do not support a number, it does not go in the video; tell the orchestrator.
 ## Finish
 
 1. Add `video: /videos/<slug>.mp4` to the post's front matter (for a report, to its notes file).
-2. Write `media-house/videos/<slug>/CAPTION.md`: one line to post with the video, in the voice, and the post's address.
+2. Write `media-house/videos/<slug>/CAPTION.md`: one line to post with the video, in the voice, then `{{url}}` on its
+   own line (the sender fills in the post's address).
 3. `npm run -s mh:backlog -- set <id> video=/videos/<slug>.mp4`
 4. Run `npm run -s check`.
 
-Report the fact you chose, the duration, the file size, and the path of two snapshots worth looking at. Do not commit.
+Report the fact you chose, the duration, the file size, and the path of two snapshots worth looking at. Say that
+nobody has watched it at full speed: you checked stills. Do not commit.
 If rendering fails for a reason you cannot fix (no browser, no FFmpeg), say exactly what the CLI printed, leave the
 project in place, and do not set `video` on the backlog item: the next run will try again.

@@ -42,12 +42,32 @@ export function siteUrl() {
 		if (match) {
 			const [, owner, repo] = match;
 			const isUserSite = repo.toLowerCase() === `${owner.toLowerCase()}.github.io`;
-			return isUserSite ? `https://${repo}` : `https://${owner}.github.io/${repo}`;
+			return isUserSite ? `https://${repo.toLowerCase()}` : `https://${owner.toLowerCase()}.github.io/${repo}`;
 		}
 	} catch {
 		// no remote: fall through
 	}
 	return '';
+}
+
+/** The text under an anchor: from its heading (or its <a id>) to the next heading of the same depth or higher. */
+export function section(text, anchor) {
+	const lines = text.split('\n');
+	const slug = (s) =>
+		s
+			.toLowerCase()
+			.replace(/[^\w\s-]/g, '')
+			.trim()
+			.replace(/\s+/g, '-');
+	let start = lines.findIndex((l) => new RegExp(`id=["']${anchor}["']`, 'i').test(l));
+	if (start < 0) start = lines.findIndex((l) => /^#{1,6}\s/.test(l) && slug(l.replace(/^#+\s*/, '')) === anchor.toLowerCase());
+	if (start < 0) return null;
+	let at = start;
+	while (at < lines.length && !/^#{1,6}\s/.test(lines[at])) at++;
+	const depth = (/^(#+)/.exec(lines[at] ?? '') ?? ['', '######'])[1].length;
+	let end = at + 1;
+	while (end < lines.length && !(/^(#{1,6})\s/.test(lines[end]) && /^(#+)/.exec(lines[end])[1].length <= depth)) end++;
+	return lines.slice(start, end).join('\n');
 }
 
 export const today = () => new Date().toISOString().slice(0, 10);

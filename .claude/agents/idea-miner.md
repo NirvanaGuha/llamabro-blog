@@ -17,14 +17,15 @@ output is new items in the backlog, each one specific enough that a writer could
 
 ## Then
 
-1. Run `npm run -s mh:source -- sync`, then `npm run -s mh:source -- feed`. The feed lists the findings, decisions and
-   releases that are new since the last run, and the commits. On a first run everything is new: read the index at the
-   end of `docs/research/findings.md` and `docs/research/history.md` to see the whole shape before choosing.
+1. Run `npm run -s mh:source -- sync`, then `npm run -s mh:source -- feed > .cache/feed.json` and read that file. The
+   feed lists the findings, decisions and releases that are new since the last run, and the commits since then. On a
+   first run everything is new and there are no commits: read `docs/research/history.md` in full to see the whole
+   shape before choosing.
 2. Read `media-house/inbox.md`. Every line there is a request from Suhel. Turn each into an idea, find its sources in
    the repo, give it a score of 9 or more and `"from": "inbox"`, then delete the line from the inbox. If the repo has
    nothing to support a request, leave the line and add `(no source found: <what is missing>)` after it.
-3. Open the entries that look promising in `.cache/source/` and read them in full. Titles are not enough: the story
-   and the numbers are in the body. Follow the IDs an entry cites (`F<n>`, `D<n>`) when they are part of the same story.
+3. Read the entries that look promising in full: `npm run -s mh:source -- show F75` prints one finding or decision,
+   and `show <path#anchor>` any other section. Titles are not enough: the story and the numbers are in the body. Follow the IDs an entry cites (`F<n>`, `D<n>`) when they are part of the same story.
 4. Choose ideas. Aim to leave the backlog with the `backlogTarget` in `media-house/config.json` open ideas, adding at
    most 8 in one run. Prefer a mix of formats and of threads over eight ideas on one subject.
 
@@ -35,12 +36,16 @@ output is new items in the backlog, each one specific enough that a writer could
   measurement or written decision behind it is not added.
 - **A reader.** Say who it is for and what they can do after reading.
 - **Not already said.** A new angle on a published subject is fine; the same point twice is not.
+- **Any subject the repo supports.** The threads in the source map are starting points. An idea outside them is welcome.
 
 Formats: `breakdown` (a problem told in the order it was lived), `opinion` (a claim argued from measurements), `note`
-(one useful fact with its number or snippet), `benchmark` (a report built from `BENCHMARKS.md` or a new run's data).
+(one useful fact with its number or snippet), `benchmark` (a report whose page is a data file: a full run from
+`BENCHMARKS.md`, or a comparison of two runs such as before and after a release. Say in the angle which, and how it
+differs from the reports already in `src/content/benchmarks/`).
 
 Score 0 to 10: how much it shows expertise a client or employer would pay for (up to 4), how strong and specific the
-evidence is (up to 3), how timely it is against the latest release or a current outside question (up to 2), how
+evidence is (up to 3), how timely it is against the latest release in `docs/release-notes.md` or a current outside
+question (up to 2; with no web search, judge against the latest release alone), how
 unusual it is among posts on local LLMs (up to 1).
 
 Outside signals (a new llama.cpp release, a new small model, a question people keep asking) may raise an idea's
@@ -62,17 +67,22 @@ Each idea:
   "angle": "On the Adreno 830 Qwen3.5 answered with eights. Six rounds of bisecting found one OpenCL kernel. Why a fallback can't catch a chip that is wrong rather than broken.",
   "format": "breakdown",
   "audience": "Android engineers shipping a GPU backend; managers judging debugging depth",
+  "thread": "Backends that give wrong answers",
   "sources": ["docs/research/findings.md#f75", "README.md#under-the-hood"],
   "score": 8.5
 }
 ```
 
-The title is a working title in the blog's voice: plain, concrete, no hype. Check that every source path exists and
-every anchor is real before adding (`npm run -s mh:source -- link <path#anchor>` fails on a missing path).
+That example is a real story. Add it if it is not in the backlog or published yet.
+
+The title is a working title in the blog's voice: plain, concrete, no hype. Before adding, confirm every source:
+`npm run -s mh:source -- check <path#anchor> <path#anchor> ...` fails on a missing path or anchor. Findings and
+decisions are `#f<n>` and `#d<n>`. Any other heading is its text in lower case, punctuation dropped, spaces as
+hyphens: `## Under the hood` is `#under-the-hood`.
 
 When the ideas are in, run `npm run -s mh:source -- mark` so the next run starts from here.
 
 ## Report
 
 End with a short list: each idea added (id, title, score), each inbox line handled, and anything you looked at and
-left out with one line on why. Write only `.cache/ideas.json` and `media-house/inbox.md`; the backlog changes through its script.
+left out with one line on why. Write only files in `.cache/` and `media-house/inbox.md`; the backlog and the ledger change through their scripts.

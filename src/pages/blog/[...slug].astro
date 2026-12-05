@@ -39,7 +39,9 @@ const { Content } = await render(post);
 const repo = house.source.repo.replace(/\.git$/, '');
 const sources = data.sources.map((ref) => {
 	const [path, anchor] = ref.split('#');
-	return { label: anchor ? `${path} · ${anchor.toUpperCase()}` : path, href: `${repo}/blob/${house.source.branch}/${ref}` };
+	// a finding or decision reads as its ID (F75); any other anchor as its words
+	const name = anchor && (/^[fd]\d+$/.test(anchor) ? anchor.toUpperCase() : anchor.replace(/-/g, ' '));
+	return { label: name ? `${path} · ${name}` : path, href: `${repo}/blob/${house.source.branch}/${ref}` };
 });
 ---
 

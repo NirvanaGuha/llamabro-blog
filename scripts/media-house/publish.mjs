@@ -2,7 +2,10 @@
 // Sends a published post's social versions out, and lists what is left for a person.
 //
 //   npm run mh:publish -- <slug> [--dry-run] [--only bluesky,devto]
+//   npm run mh:publish -- url <slug>                        the address the post has on the site
 //   npm run mh:publish -- record <slug> <channel> <url>     a post made another way (a connector, by hand)
+//
+// In a channel's file, {{url}} stands for the post's address; it is filled in when the text is sent.
 //
 // The distributor agent writes one file per channel in media-house/social/<slug>/. This script
 // posts the ones it has credentials for, each at most once, and writes media-house/outbox.md
@@ -39,7 +42,7 @@ if (args[0] === 'record') {
 	process.exit(0);
 }
 
-const slug = args.find((a) => !a.startsWith('--') && a !== (only ?? []).join(','));
+const slug = args.find((a) => !a.startsWith('--') && a !== 'url' && a !== (only ?? []).join(','));
 if (!slug) fail('Usage: npm run mh:publish -- <slug> [--dry-run] [--only channel,channel]');
 
 const item = backlog().items.find((i) => i.slug === slug);
@@ -62,20 +65,49 @@ if (existsSync(postFile)) {
 	article = body;
 }
 
+if (args[0] === 'url') {
+	console.log(url);
+	process.exit(0);
+}
+
 const dir = join(house, 'social', slug);
 if (!existsSync(dir)) fail(`No social versions yet: ${dir} does not exist. Run the distributor first.`);
-const text = (name) => (existsSync(join(dir, `${name}.md`)) ? readFileSync(join(dir, `${name}.md`), 'utf8').trim() : null);
+const text = (name) =>
+	existsSync(join(dir, `${name}.md`)) ? readFileSync(join(dir, `${name}.md`), 'utf8').trim().replaceAll('{{url}}', url) : null;
+/** A file that starts with "key: value" lines (subreddit, title), then a blank line, then the text. */
+const parts = (name) => {
+	const meta = {};
+	const lines = (text(name) ?? '').split('\n');
+	while (lines.length && /^[a-z]+:\s/.test(lines[0])) {
+		const [, key, value] = /^([a-z]+):\s*(.*)$/.exec(lines.shift());
+		meta[key] = value;
+	}
+	return { meta, body: lines.join('\n').trim() };
+};
 const json = async (response, what) => {
 	const body = await response.text();
 	if (!response.ok) throw new Error(`${what}: HTTP ${response.status} ${body.slice(0, 200)}`);
 	return body ? JSON.parse(body) : {};
 };
 
+// what each channel will take, checked in a dry run too
+const fits = {
+	bluesky: (body) => ([...body].length > 300 ? `bluesky.md is ${[...body].length} characters; the limit is 300` : null),
+	mastodon: (body) => {
+		const length = [...(body.includes(url) ? body : `${body}\n\n${url}`)].length;
+		return length > 500 ? `mastodon.md is ${length} characters with its link; the limit is 500` : null;
+	},
+};
+const ready = {
+	bluesky: () => Boolean(process.env.BLUESKY_HANDLE && process.env.BLUESKY_APP_PASSWORD),
+	mastodon: () => Boolean(process.env.MASTODON_URL && process.env.MASTODON_TOKEN),
+	devto: () => Boolean(process.env.DEVTO_API_KEY && article),
+};
+
 const adapters = {
 	async bluesky(body) {
 		const { BLUESKY_HANDLE: handle, BLUESKY_APP_PASSWORD: password } = process.env;
 		if (!handle || !password) return null;
-		if ([...body].length > 300) throw new Error(`bluesky.md is ${[...body].length} characters; the limit is 300`);
 		const pds = process.env.BLUESKY_PDS || 'https://bsky.social';
 		const session = await json(
 			await fetch(`${pds}/xrpc/com.atproto.server.createSession`, {
@@ -105,7 +137,6 @@ const adapters = {
 		const { MASTODON_URL: server, MASTODON_TOKEN: token } = process.env;
 		if (!server || !token) return null;
 		const status = body.includes(url) ? body : `${body}\n\n${url}`;
-		if ([...status].length > 500) throw new Error(`mastodon.md is ${[...status].length} characters with its link; the limit is 500`);
 		const made = await json(
 			await fetch(`${server.replace(/\/$/, '')}/api/v1/statuses`, {
 				method: 'POST',
@@ -143,10 +174,16 @@ const adapters = {
 // where a person finishes a channel this script can't post to
 const q = encodeURIComponent;
 const handoff = {
-	x: () => `https://x.com/intent/post?text=${q(`${(text('x') ?? title).split(/\n---\n/)[0].trim()}`)}`,
+	// a thread's first post; the rest are replies, pasted from the file
+	x: () => `https://x.com/intent/post?text=${q((text('x') ?? title).split(/\n---\n/)[0].trim())}`,
 	linkedin: () => `https://www.linkedin.com/feed/?shareActive=true&text=${q(text('linkedin') ?? `${title}\n\n${url}`)}`,
-	reddit: () => `https://www.reddit.com/submit?url=${q(url)}&title=${q(title)}`,
-	hackernews: () => `https://news.ycombinator.com/submitlink?u=${q(url)}&t=${q(title)}`,
+	reddit: () => {
+		const { meta, body } = parts('reddit');
+		const where = meta.subreddit ? `r/${meta.subreddit.replace(/^\/?r\//, '')}/` : '';
+		return `https://www.reddit.com/${where}submit?type=TEXT&title=${q(meta.title ?? title)}&text=${q(body)}`;
+	},
+	hackernews: () => `https://news.ycombinator.com/submitlink?u=${q(url)}&t=${q(parts('hackernews').meta.title ?? title)}`,
+	devto: () => 'https://dev.to/new',
 	youtube: () => 'https://studio.youtube.com/',
 };
 
@@ -173,8 +210,14 @@ for (const [channel, mode] of Object.entries(channels)) {
 			report.skipped[channel] = `no ${channel}.md`;
 			continue;
 		}
+		const problem = fits[channel]?.(body);
+		if (problem) {
+			report.skipped[channel] = `will fail: ${problem}`;
+			continue;
+		}
 		if (dryRun) {
-			report.sent[channel] = '(dry run: not sent)';
+			if (ready[channel]()) report.sent[channel] = '(dry run: would be sent)';
+			else report.left[channel] = '(dry run: no credentials, so it would wait in the outbox)';
 			continue;
 		}
 		try {
@@ -199,7 +242,9 @@ if (!dryRun) writeJson(ledgerFile, state);
 const waiting = [];
 for (const entry of readdirSync(join(house, 'social'), { withFileTypes: true }).filter((e) => e.isDirectory())) {
 	const done = state.posted[entry.name] ?? {};
-	const open = Object.entries(channels).filter(([c, mode]) => mode !== 'off' && !done[c] && existsSync(join(house, 'social', entry.name, `${c}.md`)));
+	const open = Object.entries(channels).filter(
+		([c, mode]) => mode !== 'off' && !done[c] && (c === 'devto' ? !ready.devto() : existsSync(join(house, 'social', entry.name, `${c}.md`))),
+	);
 	if (open.length) waiting.push({ slug: entry.name, open: open.map(([c]) => c) });
 }
 const outbox = [
@@ -211,7 +256,11 @@ const outbox = [
 		? waiting.flatMap(({ slug: s, open }) => [
 				`## ${s}`,
 				'',
-				...open.map((c) => `- **${c}**: [text](social/${s}/${c}.md)${s === slug && report.left[c]?.startsWith('http') ? ` · [open it ready to post](${report.left[c]})` : ''}`),
+				...open.map((c) => {
+					const file = c === 'devto' ? `../src/content/posts/${s}.md` : `social/${s}/${c}.md`;
+					const ready = s === slug && report.left[c]?.startsWith('http') ? ` · [open it ready to post](${report.left[c]})` : '';
+					return `- **${c}**: [text](${file})${ready}`;
+				}),
 				'',
 			])
 		: ['Nothing is waiting.', '']),

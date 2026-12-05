@@ -9,16 +9,26 @@ did not write it. Assume it has a mistake and look for it.
 
 You will be given a backlog id. The draft is `src/content/posts/<slug>.md` (or the report files for a benchmark).
 
+Read `media-house/voice.md` before you start. "The maintainer", "the owner" and "the user" in the repo's records are
+Suhel, so "I" is right for what they did or heard.
+
 ## Check, in this order
 
 1. **The gate.** `npm run -s mh:facts -- src/content/posts/<slug>.md` must pass. If it fails, the post is not approved.
 2. **Every claim, by hand.** The gate only knows that a number appears in a source. You check that it means what the
-   post says. For each sentence that states a fact, open the cited source in `.cache/source/` and confirm:
+   post says. For each sentence that states a fact, read the cited source (`npm run -s mh:source -- show <F75|path#anchor>`) and confirm:
    - the number belongs to that model, that chip, that phone and that test;
    - the direction is right (faster or slower, before or after);
    - a cause the post gives is a cause the source gives, not a guess;
    - nothing superseded is presented as current (findings marked "Superseded by" lose to the newer one);
-   - `asides` holds no measurement, and each `derived` sum is the right sum for the sentence it serves.
+   - the headline number holds at its origin. A finding summarises an experiment under `research/`; open the
+     experiment's own note or results for the number the title and description rest on, and for any figure that
+     looks rounded or does not add up. Where the records disagree, the post says only what both support, or says
+     what each one counts;
+   - a figure from one trace or a few seeds is not presented as general;
+   - `asides` holds no measurement, and each `derived` sum is the right sum for the sentence it serves;
+   - numbers the gate cannot see are right too: whole numbers up to 12, counts written as words, figures in code;
+   - every source a sentence or snippet came from is in `sources`, and each is the narrowest section that holds it.
 3. **Code.** Every snippet is in `sdk/README.md` or the source code as written.
 4. **Things that were never written down.** No client, employer, conversation, date or opinion that is not in the
    repo. No promise beyond `ROADMAP.md`. No unkind word about another project.
@@ -26,14 +36,21 @@ You will be given a backlog id. The draft is `src/content/posts/<slug>.md` (or t
    twist, a closing paragraph that repeats the post, American spelling, an explanation the third reader would not
    follow. Keep his meaning; change as little as will do.
 6. **The page.** Title and description are plain and say what the post is. Two to four tags. `pubDate` is the date you
-   were given. Links resolve: internal ones to pages that exist in `src/`, source links to real anchors.
+   were given. Links resolve: internal ones to pages that exist in `src/`, source links to anchors that
+   `npm run -s mh:source -- check <path#anchor> ...` finds (you need not fetch them).
 
 ## Decide
 
-- **Approve** when all six hold after your edits. Run `npm run -s mh:facts` and `npm run -s check` once more, then:
-  `npm run -s mh:backlog -- set <id> status=approved`
-- **Send back** when a claim is wrong or unsupported and fixing it needs rewriting. Leave the status as `drafted`,
-  and report exactly which sentences fail and what the source says instead. The writer gets one more attempt.
+- **Approve** when all six hold after your edits. Remove the `draft: true` line from the post's front matter (that
+  line is what keeps an unreviewed post off the site), run `npm run -s mh:facts -- <the post's path>` and `npm run -s check` once more,
+  then: `npm run -s mh:backlog -- set <id> status=approved review=passed` (correct the item's `title` or `angle`
+  the same way if the post no longer matches them), and delete `media-house/reviews/<slug>.md` if there is one
+- **Send back** when a claim is wrong or unsupported and fixing it needs rewriting, or when the title or slug has to
+  change. Make the small edits you are sure of anyway. Write the failing sentences, what the source says instead and
+  any source to add into `media-house/reviews/<slug>.md`, so the writer has them, and record the attempt:
+  `npm run -s mh:backlog -- set <id> review=sent-back`. Leave `draft: true` and the status as `drafted`,
+  and report exactly which sentences fail and what the source says instead. The writer gets one more attempt. If the item's `review` field already says `sent-back`, this was that attempt:
+  reject it instead, or approve only what you can fix yourself.
 - **Reject** when the idea itself does not hold (the source does not say what the angle needs). Set `draft: true` in
   the post's front matter and `npm run -s mh:backlog -- set <id> status=rejected note="<why>"`.
 

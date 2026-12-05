@@ -1,0 +1,80 @@
+<template>
+  <style>
+    @font-face { font-family: "Source Serif 4"; font-weight: 500; font-style: normal; src: url("assets/fonts/source-serif-4-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Figtree"; font-weight: 500; font-style: normal; src: url("assets/fonts/figtree-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Figtree"; font-weight: 600; font-style: normal; src: url("assets/fonts/figtree-latin-600-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; color: var(--text, #d5d5d9); font-family: "Figtree", sans-serif; font-weight: 500; }
+    #root * { box-sizing: border-box; margin: 0; padding: 0; }
+    /* The column every word sits in: the vertical safe area (x 120 to 888, y 288 to 1248). */
+    .count-col { position: absolute; left: 120px; top: 288px; width: 768px; height: 960px; }
+    .count-col > * { position: absolute; left: 0; }
+    .count-serif { font-family: "Source Serif 4", serif; font-weight: 500; letter-spacing: -0.015em; }
+    .count-quiet { color: var(--quiet, #98989d); }
+    .count-num { font-family: "Figtree", sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .count-line { background: linear-gradient(100deg, var(--violet, #7b44f6), var(--orange, #f7883f)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    /* Glass: a surface fill at 30%, a 1 px rim brightest along the top. Drawn with gradients, no blur. */
+    .count-glass { border: 1px solid transparent; border-radius: 28px;
+      background: linear-gradient(rgba(22, 22, 24, 0.3), rgba(22, 22, 24, 0.3)) padding-box,
+                  linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.05)) border-box; }
+
+    #count-heading { top: 110px; font-size: 46px; line-height: 1.1; font-weight: 600; }
+    #count-conditions { top: 172px; width: 768px; font-size: 30px; line-height: 1.3; }
+    /* 600 dots, 30 across and 20 down, one per reply. */
+    #count-grid { top: 280px; width: 630px; height: 420px;
+      background-image: radial-gradient(circle at 10.5px 10.5px, #3d3d42 6.5px, rgba(61, 61, 66, 0) 7.2px); background-size: 21px 21px; }
+    .count-lit { position: absolute; width: 13px; height: 13px; border-radius: 50%; }
+    .count-ran { background: var(--amber, #fdb969); }
+    .count-ended { background: #ffffff; }
+    #count-row { top: 716px; display: flex; align-items: baseline; gap: 26px; }
+    #count-lost { font-size: 112px; line-height: 1; }
+    #count-lost-label { font-size: 52px; line-height: 1; }
+    .count-legend { display: flex; align-items: center; gap: 18px; font-size: 32px; line-height: 1.2; white-space: nowrap; }
+    .count-legend i { width: 18px; height: 18px; border-radius: 50%; flex: none; }
+    #count-ran { top: 850px; }
+    #count-ended { top: 902px; }
+  </style>
+  <div id="root" data-composition-id="count" data-width="1080" data-height="1920"
+    data-composition-variables='[{"id": "heading", "type": "string", "label": "Heading", "default": "600 seeded replies"}, {"id": "conditions", "type": "string", "label": "Conditions", "default": "LFM3-Omni-2B at Q4_K_M, upstream llama-server, on a Mac&#39;s CPU"}, {"id": "lost", "type": "string", "label": "Replies that lost their place", "default": "10"}, {"id": "lostLabel", "type": "string", "label": "Label", "default": "lost their place"}, {"id": "ran", "type": "string", "label": "Runaways", "default": "6 played on until the context was full"}, {"id": "ended", "type": "string", "label": "Ended", "default": "4 ended by themselves"}]'>
+    <div id="count-wrap" class="count-col">
+      <h2 id="count-heading" data-var-text="heading">600 seeded replies</h2>
+      <p id="count-conditions" class="count-quiet" data-var-text="conditions">LFM3-Omni-2B at Q4_K_M, upstream llama-server, on a Mac's CPU</p>
+      <div id="count-grid">
+      <i id="count-lit-1" class="count-lit count-ran" style="left: 424px; top: 403px"></i>
+      <i id="count-lit-2" class="count-lit count-ran" style="left: 445px; top: 403px"></i>
+      <i id="count-lit-3" class="count-lit count-ran" style="left: 466px; top: 403px"></i>
+      <i id="count-lit-4" class="count-lit count-ran" style="left: 487px; top: 403px"></i>
+      <i id="count-lit-5" class="count-lit count-ran" style="left: 508px; top: 403px"></i>
+      <i id="count-lit-6" class="count-lit count-ran" style="left: 529px; top: 403px"></i>
+      <i id="count-lit-7" class="count-lit count-ended" style="left: 550px; top: 403px"></i>
+      <i id="count-lit-8" class="count-lit count-ended" style="left: 571px; top: 403px"></i>
+      <i id="count-lit-9" class="count-lit count-ended" style="left: 592px; top: 403px"></i>
+      <i id="count-lit-10" class="count-lit count-ended" style="left: 613px; top: 403px"></i>
+      </div>
+      <div id="count-row">
+        <span id="count-lost" class="count-num count-line" data-var-text="lost">10</span>
+        <span id="count-lost-label" class="count-serif" data-var-text="lostLabel">lost their place</span>
+      </div>
+      <div id="count-ran" class="count-legend"><i class="count-ran"></i><span id="count-ran-text" data-var-text="ran">6 played on until the context was full</span></div>
+      <div id="count-ended" class="count-legend"><i class="count-ended"></i><span id="count-ended-text" data-var-text="ended">4 ended by themselves</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const rise = (sel, at) => tl.fromTo(sel, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, at);
+      const lostEl = document.querySelector("#count-lost");
+      const lostTarget = parseFloat(lostEl.textContent) || 0;
+      const n = { v: 0 };
+      tl.fromTo("#count-wrap", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.inOut" }, 0);
+      rise("#count-grid", 0.5);
+      tl.fromTo(".count-lit", { opacity: 0, scale: 1 }, { opacity: 1, scale: 1.35, duration: 0.3, ease: "power3.out", stagger: 0.07 }, 1.5);
+      rise("#count-row", 1.5);
+      tl.fromTo(n, { v: 0 }, { v: lostTarget, duration: 0.8, ease: "power2.out" }, 1.5);
+      rise("#count-ran", 3.0);
+      rise("#count-ended", 3.7);
+      tl.fromTo("#count-wrap", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power2.inOut", immediateRender: false }, 6.5);
+      tl.eventCallback("onUpdate", () => { lostEl.textContent = String(Math.round(n.v)); });
+      window.__timelines["count"] = tl;
+    })();
+  </script>
+</template>

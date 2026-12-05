@@ -34,3 +34,4 @@ pnpm-debug.log*
 media-house/videos/*/.hyperframes/
 media-house/videos/*/node_modules/
 media-house/videos/*/renders/
+media-house/videos/*/snapshots/*.png

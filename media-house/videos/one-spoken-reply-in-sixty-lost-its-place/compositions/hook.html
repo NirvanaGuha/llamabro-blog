@@ -1,0 +1,42 @@
+<template>
+  <style>
+    @font-face { font-family: "Source Serif 4"; font-weight: 500; font-style: normal; src: url("assets/fonts/source-serif-4-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Figtree"; font-weight: 500; font-style: normal; src: url("assets/fonts/figtree-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Figtree"; font-weight: 600; font-style: normal; src: url("assets/fonts/figtree-latin-600-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; color: var(--text, #d5d5d9); font-family: "Figtree", sans-serif; font-weight: 500; }
+    #root * { box-sizing: border-box; margin: 0; padding: 0; }
+    /* The column every word sits in: the vertical safe area (x 120 to 888, y 288 to 1248). */
+    .hook-col { position: absolute; left: 120px; top: 288px; width: 768px; height: 960px; }
+    .hook-col > * { position: absolute; left: 0; }
+    .hook-serif { font-family: "Source Serif 4", serif; font-weight: 500; letter-spacing: -0.015em; }
+    .hook-quiet { color: var(--quiet, #98989d); }
+    .hook-num { font-family: "Figtree", sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .hook-line { background: linear-gradient(100deg, var(--violet, #7b44f6), var(--orange, #f7883f)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    /* Glass: a surface fill at 30%, a 1 px rim brightest along the top. Drawn with gradients, no blur. */
+    .hook-glass { border: 1px solid transparent; border-radius: 28px;
+      background: linear-gradient(rgba(22, 22, 24, 0.3), rgba(22, 22, 24, 0.3)) padding-box,
+                  linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.05)) border-box; }
+
+    #hook-claim { top: 124px; width: 768px; font-size: 118px; line-height: 1.05; }
+    #hook-model { top: 548px; height: 68px; padding: 0 28px; border-radius: 34px; font-size: 32px; line-height: 66px; white-space: nowrap; }
+    #hook-symptom { top: 660px; width: 660px; font-size: 46px; line-height: 1.26; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920"
+    data-composition-variables='[{"id": "claim", "type": "string", "label": "Hook", "default": "One spoken reply in sixty lost its place."}, {"id": "model", "type": "string", "label": "Model pill", "default": "LFM3-Omni-2B \u00b7 captioned voice mode"}, {"id": "symptom", "type": "string", "label": "Symptom", "default": "Its text ends. The audio turns to near-silence and noise."}]'>
+    <div id="hook-wrap" class="hook-col">
+      <h1 id="hook-claim" class="hook-serif" data-var-text="claim">One spoken reply in sixty lost its place.</h1>
+      <div id="hook-model" class="hook-glass" data-var-text="model">LFM3-Omni-2B · captioned voice mode</div>
+      <p id="hook-symptom" class="hook-serif hook-quiet" data-hold data-var-text="symptom">Its text ends. The audio turns to near-silence and noise.</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const rise = (sel, at) => tl.fromTo(sel, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, at);
+      rise("#hook-model", 0.4);
+      rise("#hook-symptom", 0.9);
+      tl.fromTo("#hook-wrap", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power2.inOut" }, 4.7);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

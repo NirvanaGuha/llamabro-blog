@@ -1,0 +1,88 @@
+<template>
+  <style>
+    @font-face { font-family: "Source Serif 4"; font-weight: 500; font-style: normal; src: url("assets/fonts/source-serif-4-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Figtree"; font-weight: 500; font-style: normal; src: url("assets/fonts/figtree-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Figtree"; font-weight: 600; font-style: normal; src: url("assets/fonts/figtree-latin-600-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; color: var(--text, #d5d5d9); font-family: "Figtree", sans-serif; font-weight: 500; }
+    #root * { box-sizing: border-box; margin: 0; padding: 0; }
+    /* The column every word sits in: the vertical safe area (x 120 to 888, y 288 to 1248). */
+    .bars-col { position: absolute; left: 120px; top: 288px; width: 768px; height: 960px; }
+    .bars-col > * { position: absolute; left: 0; }
+    .bars-serif { font-family: "Source Serif 4", serif; font-weight: 500; letter-spacing: -0.015em; }
+    .bars-quiet { color: var(--quiet, #98989d); }
+    .bars-num { font-family: "Figtree", sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .bars-line { background: linear-gradient(100deg, var(--violet, #7b44f6), var(--orange, #f7883f)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    /* Glass: a surface fill at 30%, a 1 px rim brightest along the top. Drawn with gradients, no blur. */
+    .bars-glass { border: 1px solid transparent; border-radius: 28px;
+      background: linear-gradient(rgba(22, 22, 24, 0.3), rgba(22, 22, 24, 0.3)) padding-box,
+                  linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.05)) border-box; }
+
+    #bars-heading { top: 110px; font-size: 46px; line-height: 1.1; font-weight: 600; }
+    #bars-conditions { top: 172px; width: 768px; font-size: 30px; line-height: 1.3; }
+    .bars-row { display: flex; align-items: baseline; gap: 20px; white-space: nowrap; }
+    .bars-row .bars-num { font-size: 72px; line-height: 1; }
+    .bars-row .bars-label { font-size: 34px; line-height: 1; }
+    .bars-bar { height: 60px; border-radius: 14px; }
+    #bars-row-a { top: 292px; }
+    /* One scale for both bars: 768 px is the longer run. Widths are set from the two values in the script. */
+    #bars-bar-a { top: 378px; width: 768px; background: #4a4a50; }
+    #bars-row-b { top: 478px; }
+    #bars-bar-b { top: 564px; width: 182.2px; background: linear-gradient(90deg, var(--violet, #7b44f6), var(--orange, #f7883f)); }
+    #bars-result { top: 690px; width: 660px; padding: 30px 36px; font-size: 40px; line-height: 1.26; }
+  </style>
+  <div id="root" data-composition-id="bars" data-width="1080" data-height="1920"
+    data-composition-variables='[{"id": "heading", "type": "string", "label": "Heading", "default": "Seed 111, a runaway"}, {"id": "conditions", "type": "string", "label": "Conditions", "default": "Seconds of audio in one reply. LFM3-Omni-2B at Q4_K_M, on a Mac&#39;s CPU."}, {"id": "without", "type": "number", "label": "Seconds without the guard", "default": 145, "unit": "s"}, {"id": "with", "type": "number", "label": "Seconds with the guard", "default": 34.4, "unit": "s"}, {"id": "withoutLabel", "type": "string", "label": "Label", "default": "without the guard"}, {"id": "withLabel", "type": "string", "label": "Label", "default": "with the guard"}, {"id": "result", "type": "string", "label": "Result", "default": "Across all 600 replies the guard stops all 10 failures and no clean reply."}]'>
+    <div id="bars-wrap" class="bars-col">
+      <h2 id="bars-heading" data-var-text="heading">Seed 111, a runaway</h2>
+      <p id="bars-conditions" class="bars-quiet" data-var-text="conditions">Seconds of audio in one reply. LFM3-Omni-2B at Q4_K_M, on a Mac's CPU.</p>
+      <div id="bars-row-a" class="bars-row">
+        <span id="bars-num-a" class="bars-num">145 s</span>
+        <span id="bars-label-a" class="bars-label bars-quiet" data-var-text="withoutLabel">without the guard</span>
+      </div>
+      <div id="bars-bar-a" class="bars-bar"></div>
+      <div id="bars-row-b" class="bars-row">
+        <span id="bars-num-b" class="bars-num">34.4 s</span>
+        <span id="bars-label-b" class="bars-label bars-quiet" data-var-text="withLabel">with the guard</span>
+      </div>
+      <div id="bars-bar-b" class="bars-bar"></div>
+      <p id="bars-result" class="bars-glass bars-serif" data-hold data-var-text="result">Across all 600 replies the guard stops all 10 failures and no clean reply.</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const rise = (sel, at) => tl.fromTo(sel, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, at);
+      const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const a = Number(vars.without) || 145;
+      const b = Number(vars["with"]) || 34.4;
+      const top = Math.max(a, b);
+      // Bars to scale: each is value / longest of a 768 px track wide, and is revealed left to right.
+      const track = 768;
+      const clip = (p) => "inset(0px " + (100 - 100 * p).toFixed(3) + "% 0px 0px round 14px)";
+      const s = { a: 0, b: 0 };
+      const numA = document.querySelector("#bars-num-a");
+      const numB = document.querySelector("#bars-num-b");
+      const barA = document.querySelector("#bars-bar-a");
+      const barB = document.querySelector("#bars-bar-b");
+      const fmt = (v, target) => (Number.isInteger(target) ? String(Math.round(v)) : v.toFixed(1)) + " s";
+      tl.fromTo("#bars-wrap", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.inOut" }, 0);
+      rise("#bars-row-a", 0.6);
+      tl.fromTo(s, { a: 0 }, { a: 1, duration: 1.0, ease: "power2.out" }, 0.8);
+      rise("#bars-row-b", 2.0);
+      tl.fromTo(s, { b: 0 }, { b: 1, duration: 1.0, ease: "power2.out" }, 2.2);
+      rise("#bars-result", 3.5);
+      tl.fromTo("#bars-wrap", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power2.inOut", immediateRender: false }, 8.2);
+      const draw = () => {
+        barA.style.clipPath = clip(s.a);
+        barB.style.clipPath = clip(s.b);
+        numA.textContent = fmt(a * s.a, a);
+        numB.textContent = fmt(b * s.b, b);
+      };
+      barA.style.width = ((a / top) * track).toFixed(1) + "px";
+      barB.style.width = ((b / top) * track).toFixed(1) + "px";
+      tl.eventCallback("onUpdate", draw);
+      draw();
+      window.__timelines["bars"] = tl;
+    })();
+  </script>
+</template>

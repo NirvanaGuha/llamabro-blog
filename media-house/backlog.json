@@ -1,0 +1,158 @@
+{
+	"items": [
+		{
+			"id": "i001",
+			"slug": "one-spoken-reply-in-sixty-lost-its-place",
+			"title": "One spoken reply in sixty lost its place",
+			"angle": "In 10 of 600 captioned replies LFM3-Omni lost its place after its text ended; 6 of those played on until the context was full and 4 ended by themselves, in plain upstream too. The model's own confidence gave no warning, but the audio did: 3 s of near-silence, or more than 5 frames per text token plus 13. Told in order: the symptom, ruling out the prompt and my patches, the 600 seeded replies, the guard, then what it does on the phone's NPU and in Spanish, German and Japanese.",
+			"format": "breakdown",
+			"audience": "Engineers shipping a voice mode on a speech-to-speech model, who learn how to bound a rare failure they cannot fix in the model; managers judging how a 1.6% defect was measured before it was patched",
+			"sources": [
+				"docs/research/findings.md#f167",
+				"docs/decisions.md#d96",
+				"docs/research/findings.md#f171",
+				"docs/research/findings.md#f173"
+			],
+			"score": 8.5,
+			"status": "approved",
+			"hold": false,
+			"added": "2026-12-05",
+			"from": "miner",
+			"review": "passed",
+			"video": "/videos/one-spoken-reply-in-sixty-lost-its-place.mp4"
+		},
+		{
+			"id": "i002",
+			"slug": "the-npu-before-and-after-llama-cpp-s-8-bit-maths-on-one-phone",
+			"title": "The NPU before and after llama.cpp's 8-bit maths, on one phone",
+			"angle": "A before-and-after report of the same benchmark at llama.cpp b12479 and b12979 on the OnePlus 13: Qwen3.5 4B reads a 2,048-token prompt at 1,701 tokens a second where it read 934. The notes say what the 8-bit matmul cost (perplexity up 0.8%, the same top token 95 to 96% of the time against 98%) and what not to conclude: speech pays about 13% for the 16-bit lowering, and none of the gain is the SDK's work.",
+			"format": "benchmark",
+			"audience": "Anyone deciding whether to move to the new Hexagon backend, who gets the speed and the quality cost side by side; managers who want to see an upgrade measured before it shipped",
+			"sources": [
+				"docs/research/findings.md#f225",
+				"docs/research/findings.md#f219",
+				"docs/research/findings.md#f178",
+				"docs/decisions.md#d258",
+				"docs/release-notes.md#221-alpha",
+				"BENCHMARKS.md#every-number"
+			],
+			"score": 8.5,
+			"status": "idea",
+			"hold": false,
+			"added": "2026-12-05",
+			"from": "miner"
+		},
+		{
+			"id": "i003",
+			"slug": "the-model-could-not-see-the-picture-and-every-test-passed",
+			"title": "The model could not see the picture, and every test passed",
+			"angle": "On the phone Qwen3.5 0.8B called a red and blue picture blue and black, because the NPU computed its image encoder wrongly. Upstream llama-server gave the same wrong answer, so the test that compared my build with upstream passed, and the other tests only checked that a reply arrived. The fix cost 4.6 s a picture until upstream repaired the encoder. Every image test now reads the colours the model names.",
+			"format": "breakdown",
+			"audience": "Mobile engineers porting an inference engine, who learn why a parity test cannot stand in for a correctness test; managers judging how a silent wrong answer was found and closed",
+			"sources": [
+				"docs/research/findings.md#f119",
+				"docs/research/findings.md#f120",
+				"docs/decisions.md#d51",
+				"docs/research/findings.md#f121"
+			],
+			"score": 8,
+			"status": "idea",
+			"hold": false,
+			"added": "2026-12-05",
+			"from": "miner"
+		},
+		{
+			"id": "i004",
+			"slug": "a-2-8-gb-model-took-5-5-gb-of-the-phone-because-its-weights-were-there-twice",
+			"title": "A 2.8 GB model took 5.5 GB of the phone, because its weights were there twice",
+			"angle": "With llama.cpp's default mmap load, Qwen3.5 4B used about 5.5 GB on the phone's CPU: 2.6 GB of mapped file beside 2.9 GB of repacked copy. Three ways out were measured in alternating rounds: reading without mmap (3.4 GB, about a second slower), direct I/O (same memory, slower still), and a 14-line unmap patch whose first draft crashed on tied embeddings and whose second still peaked at 5.4 GB while loading. Why the no-patch option won.",
+			"format": "breakdown",
+			"audience": "Android engineers whose app is killed after a model loads, who can check their own smaps and change one upstream flag; managers judging a trade-off chosen from measurements",
+			"sources": [
+				"docs/research/findings.md#f50",
+				"docs/research/findings.md#f58",
+				"docs/research/findings.md#f59",
+				"docs/research/findings.md#f60",
+				"docs/decisions.md#d30"
+			],
+			"score": 8,
+			"status": "idea",
+			"hold": false,
+			"added": "2026-12-05",
+			"from": "miner"
+		},
+		{
+			"id": "i005",
+			"slug": "three-requests-answered-500-on-android-and-400-on-the-mac",
+			"title": "Three requests answered 500 on Android and 400 on the Mac",
+			"angle": "The same C++ passed every check on the Mac, and on the phone 72 of 75 requests matched upstream. The three that differed were errors: a named tool_choice and malformed JSON came back as 500. The cause was a linker export list that hid one exception's type info, so a catch compiled into one library missed an error thrown in another. Android matches a catch by type info address; macOS matches by name. The fix exports the type info and no code.",
+			"format": "breakdown",
+			"audience": "Android NDK engineers who hide symbols to shrink a library, who learn the one thing a version script must still export; managers who want to see why a port is tested on the device and not only on the host",
+			"sources": [
+				"docs/research/findings.md#f76",
+				"docs/testing.md#device-steps---device"
+			],
+			"score": 8,
+			"status": "idea",
+			"hold": false,
+			"added": "2026-12-05",
+			"from": "miner"
+		},
+		{
+			"id": "i006",
+			"slug": "drafting-from-the-prompt-a-code-edit-at-156-tokens-a-second-instead-of-17-4",
+			"title": "Drafting from the prompt: a code edit at 156 tokens a second instead of 17.4",
+			"angle": "n-gram drafting needs no second model: it looks the last tokens up in the prompt and guesses that what followed comes again. One load setting, Speculative.Ngram(then = Speculative.Mtp(draftMax = 4)), takes a code edit on the NPU from 17.4 to 156 tokens a second with n-grams alone giving byte-identical replies. The note gives the snippet, the number, and when to leave it off: prose gains nothing, and on the CPU a reply that only partly repeats is 10 to 15% slower.",
+			"format": "note",
+			"audience": "App engineers whose model rewrites, quotes or edits its input, who can turn it on in one line and know where it loses",
+			"sources": [
+				"sdk/README.md#faster-chips",
+				"docs/research/findings.md#f72",
+				"docs/decisions.md#d35",
+				"BENCHMARKS.md#drafting"
+			],
+			"score": 7.5,
+			"status": "idea",
+			"hold": false,
+			"added": "2026-12-05",
+			"from": "miner"
+		},
+		{
+			"id": "i007",
+			"slug": "the-phone-said-it-was-cool-the-battery-was-hot-and-the-numbers-were-wrong",
+			"title": "The phone said it was cool. The battery was hot, and the numbers were wrong",
+			"angle": "The claim: Android's thermal status is not enough to gate a phone benchmark. With the status at 1 or lower but a hot battery, speech on the NPU measured 1.50 to 1.59 times real time; with the battery at 40 °C or less the same build gave 1.76 to 1.83, and a pass mark had already been lowered on the first number. On the CPU the same build read at 60.9 tokens a second in one round and 42.2 in the next. The fair objection is that a user's phone is warm too, so a cool figure flatters.",
+			"format": "opinion",
+			"audience": "Anyone publishing or reading phone benchmarks, who can add a battery-temperature gate and alternate arms within a round; managers judging whether a number can be trusted",
+			"sources": [
+				"docs/research/findings.md#f219",
+				"docs/decisions.md#d260",
+				"docs/research/findings.md#f224",
+				"docs/research/findings.md#f6",
+				"docs/research/history.md#working-method"
+			],
+			"score": 7.5,
+			"status": "idea",
+			"hold": false,
+			"added": "2026-12-05",
+			"from": "miner"
+		},
+		{
+			"id": "i008",
+			"slug": "the-reranker-made-my-search-slower-and-no-better",
+			"title": "The reranker made my search slower and no better",
+			"angle": "The claim: on a phone, a reranker is off until your own questions show it helps. On 47 questions over the project's docs, keyword and vector search fused by rank found 44 answers in the top 5 in about 7 ms a query. Reranking the fused top 20 with jina-reranker-tiny found one to four fewer and added 0.3 to 1.0 s a query. The fair objection gets its paragraph: one tiny reranker, one English set, and questions written by someone who had just read the passages.",
+			"format": "opinion",
+			"audience": "Engineers building search over a user's documents on-device, who can copy the evaluation and ship hybrid search first; managers who want a default argued from a measurement",
+			"sources": [
+				"docs/research/findings.md#f191",
+				"docs/decisions.md#d170"
+			],
+			"score": 7.5,
+			"status": "idea",
+			"hold": false,
+			"added": "2026-12-05",
+			"from": "miner"
+		}
+	]
+}
