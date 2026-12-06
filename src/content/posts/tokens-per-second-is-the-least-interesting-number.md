@@ -9,7 +9,7 @@ sources:
   - BENCHMARKS.md
   - research/bench/README.md#what-the-numbers-do-not-cover
   - research/bench/README.md#rounds-and-cooling
-  - README.md#how-it-started
+  - README.md#story
 derived:
   - { value: "45", from: "(17.4 / 12.0 - 1) * 100" }
   - { value: "42.2", from: "2000 / 47.4" }

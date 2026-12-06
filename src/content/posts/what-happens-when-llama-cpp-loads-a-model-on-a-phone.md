@@ -16,7 +16,7 @@ sources:
   - docs/decisions.md#d57
   - docs/research/findings.md#f60
   - sdk/README.md#context-size
-  - README.md#go-faster
+  - sdk/README.md#loading
 derived: []
 asides: []
 ---
