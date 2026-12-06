@@ -85,11 +85,11 @@ On a computer rather than a phone, the build keeps the original names. My own te
 
 Each library publishes a list of the functions other code may call. My main library was listing far more than it should: 1,140 extra ones, from llama.cpp's server code built into it. They were never meant to be used from outside. I added a rule so the library lists only the kit's own functions and the one Android calls when it first loads the library. It shrank from 1,596,824 to 1,375,960 bytes. The kit's packaging check now tests the names and the list.
 
-That rule turned out to be a little too strict. It also hid the labels one library uses to recognise an error raised in another, so on the phone two kinds of bad request got a general error back instead of the specific one the original llama.cpp gives. I later added those labels to the list. No code changed.
+That rule turned out to be a little too strict. It also hid the labels one library uses to recognise an error raised in another, so on the phone some requests got a general error back instead of the answer the original llama.cpp gives. I later added those labels to the list. No code changed.
 
 ## What changed in size
 
-Taking the copying away did not make the kit smaller. It means the files are no longer stored twice on the phone. By 2026-11-07 the kit's native code came to 20.5 MB, 1.1 MB less than before, mostly from dropping the support file above.
+I have no size measured just after this change. By 2026-11-07 the kit's native code came to 20.5 MB, 1.1 MB less than before, mostly from dropping the support file above.
 
 ## The details, for engineers
 
