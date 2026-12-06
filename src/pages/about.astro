@@ -18,34 +18,39 @@ const elsewhere = [
 	<div class="prose">
 		<p>{site.intro}</p>
 		<p>
-			My main project is <a href={href('/projects/llama-bro/')}>Llama Bro</a>, an open-source Kotlin SDK for running open
-			models inside Android apps. A few lines of Kotlin get you a working chat, and it comes with a demo app you can
-			install to see what a model does on your own phone before you write any code.
+			My main project is <a href={href('/projects/llama-bro/')}>Llama Bro</a>, which does on a phone what LM Studio does on a
+			desktop: find an open model, download it and run it, with nothing sent to a server. It is an open-source Kotlin
+			SDK with a demo app you can install today, and a few lines of Kotlin put the same thing inside your own Android
+			app.
 		</p>
 
-		<h2>What this site is for</h2>
+		<h2>How it started</h2>
 		<p>
-			Good information about on-device inference on mobile is thin. Most benchmarks stop at one speed figure, and most
-			write-ups assume a desktop. I publish three kinds of thing here to help with that:
+			I build Android apps for a living. In early 2026 I was running open models on my Mac, and every road led to
+			llama.cpp. Phones are powerful now, so I wanted to know whether mine could do it too, inside an app and not a
+			terminal. In March I wired llama.cpp in through the NDK, and a few days later a build loaded a model and printed
+			an answer.
 		</p>
+		<p>
+			That first version stalled. In November I rebuilt it: llama-server's own engine now runs inside the app's
+			process, on the phone's NPU, GPU or CPU. The
+			<a href="https://github.com/whyisitworking/llama-bro#how-it-started">full story</a> is in the project's README.
+		</p>
+
+		<h2>What is on this site</h2>
 		<ul>
 			<li>
 				<a href={href('/benchmarks/')}>Benchmark reports</a>: models measured on a real phone, with the raw data
 				attached.
 			</li>
 			<li>
-				<a href={href('/breakdowns/')}>Technical breakdowns</a>: how the pieces work, in enough detail to act on.
+				<a href={href('/breakdowns/')}>Technical breakdowns</a>: what broke, what I measured and what I changed.
 			</li>
 			<li>
-				<a href={href('/opinions/')}>Opinions</a>: where I think the field is getting something wrong, and why.
+				<a href={href('/opinions/')}>Opinions</a>: positions I hold about local inference, and the reasoning behind
+				them.
 			</li>
 		</ul>
-
-		<h2>What I care about</h2>
-		<p>
-			Numbers you can reproduce. Software that respects the device it runs on. Explaining things plainly enough that
-			someone new to this can follow, without leaving out the parts an expert would look for.
-		</p>
 
 		{
 			elsewhere.length > 0 && (

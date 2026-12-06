@@ -12,7 +12,7 @@ export const site = {
 	/** Two or three sentences for the home page and search engines. */
 	intro:
 		'I work on getting open models to run well on the phone in your pocket, on its NPU, GPU or CPU, with nothing sent ' +
-		'to a server. I build Llama Bro, a Kotlin SDK on top of llama.cpp, benchmark models on a real phone, and write up what I find.',
+		'to a server. I build Llama Bro, which is LM Studio for your phone, built on llama.cpp. I benchmark models on a real phone and write up what I find.',
 
 	/** Shown in search results and link previews for the home page. */
 	description:
@@ -30,18 +30,31 @@ export const site = {
 	hire: {
 		available: true,
 		availability: 'Open to full-time roles and freelance projects.',
-		services: [
+		/** What you have done, as evidence. Keep each one to something a reader can check. */
+		work: [
 			{
-				title: 'On-device inference integration',
-				body: 'Getting llama.cpp running inside your Android app, on the NPU and GPU as well as the CPU: model loading, memory budgeting, streaming, and the native build work nobody enjoys.',
+				title: 'The NPU, inside an ordinary app',
+				body: "llama.cpp's Hexagon backend ran from a shell. Llama Bro ships it so it loads in a normal release build, with no root and no special signing. On a Snapdragon 8 Elite, Qwen3.5 4B reads a prompt at 1,701 tokens a second on the NPU, against 47.4 on the CPU.",
 			},
 			{
-				title: 'Mobile LLM benchmarking',
-				body: 'Which model, at which quantization, on which of your target devices. Measured on real hardware and written up as a report your team can make decisions from.',
+				title: 'A GPU that answered "8888888…"',
+				body: 'On the Adreno 830, Qwen3.5 answered every question with eights. Six rounds of bisecting traced it to one OpenCL kernel, which the SDK now turns off.',
 			},
 			{
-				title: 'Performance and memory work',
-				body: 'Prompt reading speed, time to first token, and staying inside the memory the OS will actually let you have. Usually that means finding out why a backend is slower than it should be.',
+				title: 'A context that fits the phone',
+				body: "llama.cpp's own memory check sees all of a phone's RAM as free. Llama Bro sizes the context against the memory Android actually has available.",
+			},
+			{
+				title: 'A voice that knows when to stop',
+				body: 'In about 1 reply in 60, the voice model kept talking long after it had finished. A guard tuned on 600 replies ends those, and leaves every clean reply untouched.',
+			},
+			{
+				title: 'The same answers as the server',
+				body: "76 of 76 test requests on the phone's NPU get the same answer, byte for byte, as upstream's llama-server.",
+			},
+			{
+				title: 'A demo app at 39 MB',
+				body: 'The demo app built on the SDK ships as a 39 MB APK, down from 248 MB.',
 			},
 		],
 	},

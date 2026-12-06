@@ -10,20 +10,20 @@ const contact = site.email ? `mailto:${site.email}` : site.links.linkedin || sit
 
 <Base
 	title="Work with me"
-	description={`${site.author} helps teams ship and measure on-device LLM inference on Android. ${site.hire.availability}`}
+	description={`${site.author} built Llama Bro, LM Studio for your phone: a Kotlin SDK for running open models inside Android apps. ${site.hire.availability}`}
 >
 	<p class="eyebrow">Work with me</p>
 	<h1>Need a model running on a phone?</h1>
 	<p class="lede">
-		I spend my days inside llama.cpp and the mobile toolchains around it. If your team is putting a language model on
-		a device, I can probably save you a few weeks.
+		I build Android apps for a living, and I built Llama Bro, LM Studio for your phone: llama.cpp running inside an ordinary
+		Android app, on the phone's NPU, GPU or CPU. If your team is putting a language model on a device, get in touch.
 	</p>
 	{site.hire.available && <p class="notice">{site.hire.availability}</p>}
 
-	<div class="section-head"><h2>What I can help with</h2></div>
+	<div class="section-head"><h2>What I have done, in the open</h2></div>
 	<div class="cards">
 		{
-			site.hire.services.map((s) => (
+			site.hire.work.map((s) => (
 				<div class="card">
 					<h3>{s.title}</h3>
 					<p>{s.body}</p>
@@ -31,21 +31,10 @@ const contact = site.email ? `mailto:${site.email}` : site.links.linkedin || sit
 			))
 		}
 	</div>
-
-	<div class="section-head"><h2>How it would go</h2></div>
-	<ol class="steps">
-		<li>
-			<strong>A short call.</strong> You tell me what you are building and which devices it has to run on. I tell you
-			honestly whether I am the right person.
-		</li>
-		<li>
-			<strong>A written plan.</strong> Scope, what you get at the end, and a fixed price or a day rate. No surprises.
-		</li>
-		<li>
-			<strong>The work, in the open.</strong> Code in your repository, numbers you can reproduce, and a write-up your
-			team can keep using after I am gone.
-		</li>
-	</ol>
+	<p class="more">
+		Every one of these is written up, with its measurements, in the
+		<a href="https://github.com/whyisitworking/llama-bro">Llama Bro repository</a>.
+	</p>
 
 	{
 		contact && (
@@ -70,17 +59,8 @@ const contact = site.email ? `mailto:${site.email}` : site.links.linkedin || sit
 </Base>
 
 <style>
-	.steps {
-		padding-left: 1.2rem;
+	.more {
 		margin-top: 1.5rem;
-	}
-	.steps li {
-		margin-bottom: 0.9rem;
-		padding-left: 0.3rem;
-	}
-	.steps li::marker {
-		font-family: var(--mono);
-		font-size: 0.85rem;
 		color: var(--muted);
 	}
 </style>

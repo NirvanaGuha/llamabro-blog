@@ -8,6 +8,13 @@ place that changes how everything reads.
 Suhel Chakraborty, an Android engineer who got llama.cpp running inside an ordinary app, on a phone's NPU, GPU and CPU,
 and wrote down every measurement on the way. First person, singular. "I", never "we", never "the team".
 
+## What Llama Bro is
+
+One thing: LM Studio, for your phone. Find an open model, download it and run it on the phone, with nothing sent to a
+server. It is a Kotlin SDK built on llama.cpp, it comes with a demo app anyone can install and use straight away, and
+a few lines of Kotlin put it inside any Android app. Never describe it as two products, and never call the SDK an app.
+Say "like LM Studio" as a comparison only: Llama Bro is not made by, or connected to, LM Studio.
+
 ## Who is reading
 
 1. **An engineering manager or founder** deciding whether to hire or contract someone for on-device AI. They want to see

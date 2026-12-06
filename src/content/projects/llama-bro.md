@@ -1,7 +1,7 @@
 ---
 name: Llama Bro
-tagline: Run open models inside your Android app.
-description: Llama Bro is a Kotlin SDK built on llama.cpp for running GGUF models inside Android apps, on the phone's NPU, GPU or CPU, with Hugging Face downloads, typed output, tools and realtime voice. It comes with a demo app you can install today. Nothing leaves the device.
+tagline: LM Studio, for your phone.
+description: Llama Bro is what LM Studio is on a desktop, for an Android phone. Find an open model, download it and chat, talk or serve it on Wi-Fi, on the phone's NPU, GPU or CPU. It is a Kotlin SDK built on llama.cpp, so the same thing goes into your own app. Nothing leaves the device.
 status: Alpha
 platforms: [Android 10+, arm64]
 builtOn: [llama.cpp]
@@ -33,7 +33,9 @@ features:
 
 ## What it is
 
-Llama Bro is a Kotlin SDK. Add it to an Android app from Maven Central, load any GGUF model, and the app can chat, call tools, read images, search your documents or hold a spoken conversation, with nothing sent off the phone.
+Llama Bro does on a phone what LM Studio does on a desktop: find an open model on Hugging Face, see whether it will fit, download it, and chat with it, talk to it, ask it about your own documents or serve it to the other devices on your Wi-Fi. All of it runs on the phone, and nothing is sent off it.
+
+Underneath, it is a Kotlin SDK. Add it to an Android app from Maven Central, load any GGUF model, and your app can do the same things.
 
 ```kotlin
 val llama = LlamaBro.create(context)
@@ -45,7 +47,7 @@ chat.send("Explain Kotlin coroutines in one paragraph.").collect()
 
 That is a working chat: the model downloads once from Hugging Face, loads on the NPU, the GPU or the CPU, whichever works first, and streams its reply. The SDK's guide builds [a chat screen around it in five minutes](https://github.com/whyisitworking/llama-bro/blob/main/sdk/README.md#five-minutes-a-chat-screen).
 
-## Try it before you write any code
+## Install it and use it
 
 Llama Bro comes with a demo app, built on the SDK and ready to install. [Download the APK](https://github.com/whyisitworking/llama-bro/releases/latest/download/llama-bro-demo.apk) and you have a full chat app on your phone: it suggests six models that fit, searches Hugging Face, chats with streaming replies, talks, and answers from your own documents.
 

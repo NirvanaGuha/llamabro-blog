@@ -16,7 +16,7 @@ Once it is set up, it runs itself. You only touch it when you want to.
 ## Set it up (about five minutes)
 
 1. **Copy the repo.** Press **Use this template → Create a new repository** at the top of this page. Any name works.
-2. **Make it yours.** Open [`src/site.config.ts`](src/site.config.ts) and edit your name, tagline, links and services. It is the only file you need to change, and you can do it in the GitHub web editor.
+2. **Make it yours.** Open [`src/site.config.ts`](src/site.config.ts) and edit your name, tagline, links and the work shown on the hire page. It is the only file you need to change, and you can do it in the GitHub web editor.
 3. **Switch on hosting.** In your new repo go to **Settings → Pages** and set **Source** to **GitHub Actions**.
 
 The site builds and goes live at `https://<you>.github.io/<repo>/` within a couple of minutes. To use your own domain, add it under **Settings → Pages → Custom domain**. The site picks up the new address on its next build, with nothing to edit.
@@ -121,7 +121,7 @@ npm run dev
 
 ```text
 src/
-  site.config.ts        your name, links, services, navigation
+  site.config.ts        your name, links, hire page, navigation
   content/
     posts/              blog posts (Markdown or MDX)
     benchmarks/         one JSON file per benchmark report

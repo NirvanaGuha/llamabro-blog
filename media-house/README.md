@@ -50,7 +50,7 @@ that is the editor agent's job, and it is the part worth spot-checking yourself 
 
 1. **Claude Code.** Install it and sign in: <https://code.claude.com/docs>. Open this folder with `claude`.
 2. **Node.** 22.23.4 or newer, then `npm install`.
-3. **Your details.** `src/site.config.ts` (name, links, services) and, if the project's repo ever moves,
+3. **Your details.** `src/site.config.ts` (name, links, the work on the hire page) and, if the project's repo ever moves,
    `media-house/config.json` → `source.repo`.
 4. **Video (optional).** HyperFrames renders the clips. Install its skills once with `npx hyperframes skills update`;
    it also needs FFmpeg. Without it, posts publish with no video and the run says so.
