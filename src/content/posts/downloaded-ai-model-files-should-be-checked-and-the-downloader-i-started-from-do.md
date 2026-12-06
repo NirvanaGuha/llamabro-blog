@@ -25,7 +25,7 @@ llama.cpp's downloader knows each file's fingerprint. It uses it as the name of 
 
 ## The case that worries me more
 
-A big download is the kind a phone interrupts, so a downloader has to be able to carry on from where it stopped. I wrote about [how Llama Bro does that, and how I tested it](/blog/pulling-the-plug-on-a-1-5-gb-download-twice-and-watching-it-pick-up-where-it-lef/). llama.cpp's downloader carries on too. It looks at how many bytes of the half-finished file are on the phone, a byte being the smallest unit a file is measured in, and asks the server for the rest.
+A big download is the kind a phone interrupts, so a downloader has to be able to carry on from where it stopped. I wrote about [how Llama Bro does that, and how I tested it](/blog/pulling-the-plug-on-a-big-model-download-and-watching-it-pick-up-where-it-left-o/). llama.cpp's downloader carries on too. It looks at how many bytes of the half-finished file are on the phone, a byte being the smallest unit a file is measured in, and asks the server for the rest.
 
 That is where it decides by size alone. The bytes already on the phone are assumed to be the right bytes, because nothing reads them back. If they had been damaged or changed, the downloader would finish the job on top of them and keep the result. I am not reporting a damaged file. I am saying that, in the code I read, nothing in that path would notice one.
 

@@ -24,7 +24,7 @@ An AI model can be set to give the same answer every time it is asked the same q
 
 The answers matched because they were the same row of eights. The graphics chip on my OnePlus 13 does one small calculation wrongly, and some models run into it. For the model I was testing, the result was "8888888" in answer to anything. A chip that does that every time is perfectly consistent. The two earlier checks, one run while measuring the chip's speed and one run while testing how an app picks a chip, only compared the chip's replies with each other. In my own notes I wrote down the flaw as I found it: identical garbage passes both ([the full record](https://github.com/whyisitworking/llama-bro/blob/9af22fd35c634919367ec53ea005b30dff137c96/docs/research/findings.md#f71)).
 
-The second of those checks is a test that ships with the SDK, the part developers put inside their own apps. Its name even said what it looked for: it checked that the graphics chip "loads and is deterministic", which means it loads and repeats itself. The story of how I found the real cause is in [another post](/blog/the-graphics-chip-answered-every-question-with-8888888/). This one is about the test.
+The second of those checks is a test that ships with the SDK, the part developers put inside their own apps. Its name even said what it looked for: it checked that the graphics chip "loads and is deterministic", which means it loads and repeats itself. The story of how I found the real cause is in [another post](/blog/the-phone-s-graphics-chip-answered-every-question-with-8888888/). This one is about the test.
 
 ## The question that fails
 

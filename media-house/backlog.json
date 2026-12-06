@@ -23,7 +23,7 @@
 		},
 		{
 			"id": "i002",
-			"slug": "the-npu-before-and-after-llama-cpp-s-8-bit-maths-on-one-phone",
+			"slug": "the-same-phone-the-same-models-before-and-after-one-software-update",
 			"title": "The same phone, the same models, before and after one software update",
 			"angle": "A before-and-after report of the same benchmark at llama.cpp b12479 and b12979 on the OnePlus 13: Qwen3.5 4B reads a 2,048-token prompt at 1,701 tokens a second where it read 934. The notes say what the 8-bit matmul cost (perplexity up 0.8%, the same top token 95 to 96% of the time against 98%) and what not to conclude: speech pays about 13% for the 16-bit lowering, and none of the gain is the SDK's work.",
 			"format": "benchmark",
@@ -46,7 +46,7 @@
 		},
 		{
 			"id": "i003",
-			"slug": "the-model-could-not-see-the-picture-and-every-test-passed",
+			"slug": "the-phone-s-ai-chip-misread-pictures-and-every-test-still-passed",
 			"title": "The phone's AI chip misread pictures, and every test still passed",
 			"angle": "On the phone Qwen3.5 0.8B called a red and blue picture blue and black, because the NPU computed its image encoder wrongly. Upstream llama-server gave the same wrong answer, so the test that compared my build with upstream passed, and the other tests only checked that a reply arrived. The fix cost 4.6 s a picture until upstream repaired the encoder. Every image test now reads the colours the model names.",
 			"format": "breakdown",
@@ -87,7 +87,7 @@
 		},
 		{
 			"id": "i005",
-			"slug": "three-requests-answered-500-on-android-and-400-on-the-mac",
+			"slug": "the-same-code-passed-its-test-on-a-mac-and-failed-three-requests-on-an-android-p",
 			"title": "The same code passed its test on a Mac and failed three requests on an Android phone",
 			"angle": "The same C++ passed every check on the Mac, and on the phone 72 of 75 requests matched upstream. The three that differed were errors: a named tool_choice and malformed JSON came back as 500. The cause was a linker export list that hid one exception's type info, so a catch compiled into one library missed an error thrown in another. Android matches a catch by type info address; macOS matches by name. The fix exports the type info and no code.",
 			"format": "breakdown",
@@ -105,7 +105,7 @@
 		},
 		{
 			"id": "i006",
-			"slug": "drafting-from-the-prompt-a-code-edit-at-156-tokens-a-second-instead-of-17-4",
+			"slug": "letting-a-phone-s-ai-guess-ahead-made-a-code-edit-about-nine-times-faster",
 			"title": "Letting a phone's AI guess ahead made a code edit about nine times faster",
 			"angle": "n-gram drafting needs no second model: it looks the last tokens up in the prompt and guesses that what followed comes again. One load setting, Speculative.Ngram(then = Speculative.Mtp(draftMax = 4)), takes a code edit on the NPU from 17.4 to 156 tokens a second with n-grams alone giving byte-identical replies. The note gives the snippet, the number, and when to leave it off: prose gains nothing, and on the CPU a reply that only partly repeats is 10 to 15% slower.",
 			"format": "note",
@@ -125,7 +125,7 @@
 		},
 		{
 			"id": "i007",
-			"slug": "the-phone-said-it-was-cool-the-battery-was-hot-and-the-numbers-were-wrong",
+			"slug": "the-phone-said-it-was-cool-the-battery-was-hot-and-my-speed-tests-came-out-too-s",
 			"title": "The phone said it was cool. The battery was hot, and my speed tests came out too slow",
 			"angle": "The claim: Android's thermal status is not enough to gate a phone benchmark. With the status at 1 or lower but a hot battery, speech on the NPU measured 1.50 to 1.59 times real time; with the battery at 40 °C or less the same build gave 1.76 to 1.83, and a pass mark had already been lowered on the first number. On the CPU the same build read at 60.9 tokens a second in one round and 42.2 in the next. The fair objection is that a user's phone is warm too, so a cool figure flatters.",
 			"format": "opinion",
@@ -146,7 +146,7 @@
 		},
 		{
 			"id": "i008",
-			"slug": "the-reranker-made-my-search-slower-and-no-better",
+			"slug": "re-sorting-search-results-with-a-second-ai-model-made-search-slower-and-no-bette",
 			"title": "Re-sorting search results with a second AI model made search slower and no better",
 			"angle": "The claim: on a phone, a reranker is off until your own questions show it helps. On 47 questions over the project's docs, keyword and vector search fused by rank found 44 answers in the top 5 in about 7 ms a query. Reranking the fused top 20 with jina-reranker-tiny found one to four fewer and added 0.3 to 1.0 s a query. The fair objection gets its paragraph: one tiny reranker, one English set, and questions written by someone who had just read the passages.",
 			"format": "opinion",
@@ -221,7 +221,7 @@
 		},
 		{
 			"id": "i012",
-			"slug": "closing-a-model-without-freezing-the-screen",
+			"slug": "closing-an-ai-model-without-freezing-the-screen",
 			"title": "Closing an AI model without freezing the screen",
 			"angle": "Starting the engine costs about 13 ms (7.5 to 8.3 ms loading the library plus 4.5 to 5.4 ms setup), over the 2 ms bar for doing it on the main thread, so it moved off. Closing now takes 1.8 to 2.0 ms on the main thread while a reply streams, and switching models never holds two at once (peak 5,545 MiB).",
 			"format": "note",
@@ -268,14 +268,14 @@
 				"docs/research/findings.md#f29"
 			],
 			"score": 6,
-			"status": "idea",
+			"status": "drafted",
 			"hold": false,
 			"added": "2026-12-06",
 			"from": "miner"
 		},
 		{
 			"id": "i015",
-			"slug": "a-model-file-describes-itself-48-facts-an-app-can-read-at-run-time",
+			"slug": "what-an-ai-model-s-file-says-about-itself-and-what-it-leaves-out",
 			"title": "What an AI model's file says about itself, and what it leaves out",
 			"angle": "The Qwen3.5 4B file carries 48 labelled entries: its architecture, 262,144-token trained room, whether it can draft ahead, its chat template, licence and source. An app can ask the file instead of keeping its own table of models.",
 			"format": "note",
@@ -293,7 +293,7 @@
 		},
 		{
 			"id": "i016",
-			"slug": "testing-an-ai-chat-screen-without-a-phone-or-a-model",
+			"slug": "testing-an-ai-chat-screen-without-a-phone-or-an-ai-model",
 			"title": "Testing an AI chat screen without a phone or an AI model",
 			"angle": "An app's own tests could not create the SDK's classes, so testing a screen needed a phone and a model file. A scripted fake that runs the real conversation code lets 8 tests cover a text reply, a tool call, running out of room and a summary, in milliseconds.",
 			"format": "note",
@@ -313,7 +313,7 @@
 		},
 		{
 			"id": "i017",
-			"slug": "running-a-model-on-the-phone-s-ai-chip-from-an-ordinary-app",
+			"slug": "can-an-ordinary-app-use-the-ai-chip-in-a-phone",
 			"title": "Can an ordinary app use the AI chip in a phone?",
 			"angle": "On the OnePlus 13 an app that is not debuggable and has no root copies one file to its own folder, sets one path, and the NPU starts an unsigned process for it and runs all 34 of 34 layers of a 4B model. Same output byte for byte as from the shell; decode 16.5 against 16.1 tokens a second. The risk was real: the phone could have refused, and the plan had fallbacks.",
 			"format": "breakdown",
@@ -352,7 +352,7 @@
 		},
 		{
 			"id": "i019",
-			"slug": "a-small-model-asked-for-the-weather-100-times-in-a-row",
+			"slug": "an-ai-model-on-my-phone-asked-for-the-weather-100-times-in-a-row",
 			"title": "An AI model on my phone asked for the weather 100 times in a row",
 			"angle": "Three 3 to 4B models, same phone, same tool. Qwen3.5 asked once and answered; Gemma 3's template ignores tools, so it invented a forecast; Llama 3.2 3B called the tool again after every result until the 100-turn limit, the same on a Mac. A model limit rather than an SDK bug, and how that was shown.",
 			"format": "breakdown",
@@ -389,7 +389,7 @@
 		},
 		{
 			"id": "i021",
-			"slug": "the-phone-s-ai-chip-was-silently-missing-from-my-build",
+			"slug": "skip-one-step-and-the-phone-s-ai-chip-quietly-goes-missing-from-the-app",
 			"title": "Skip one step and the phone's AI chip quietly goes missing from the app",
 			"angle": "Building the NPU part needs Qualcomm's Linux Docker image, a target that is not built by default (without it the NPU is simply absent, with no error), and a toolchain version that had to match the app's. How each was found and what I do now.",
 			"format": "breakdown",
@@ -408,7 +408,7 @@
 		},
 		{
 			"id": "i022",
-			"slug": "with-the-npu-and-gpu-both-installed-one-model-would-be-split-across-them",
+			"slug": "left-to-choose-for-itself-the-software-would-have-split-one-ai-model-across-two",
 			"title": "Left to choose for itself, the software would have split one AI model across two chips",
 			"angle": "llama.cpp treats the NPU and the GPU as the same kind of device, so by default it would split one model across both, and its own scan also loaded a second CPU when an environment variable was set. Why the SDK now always names the device itself.",
 			"format": "breakdown",
@@ -428,7 +428,7 @@
 		},
 		{
 			"id": "i023",
-			"slug": "five-broken-model-files-and-what-llama-cpp-says-about-each",
+			"slug": "five-broken-ai-files-and-the-one-line-that-says-what-is-wrong-with-each",
 			"title": "Five broken AI files, and the one line that says what is wrong with each",
 			"angle": "A missing file, a text file, a 3-byte file, a truncated Qwen3.5 file and an unknown architecture each give one different line in the log, and nothing in the error. The SDK now attaches that first line to the error. Out of memory could not be provoked on a Mac, and the post says so.",
 			"format": "breakdown",
@@ -446,7 +446,7 @@
 		},
 		{
 			"id": "i024",
-			"slug": "the-engine-s-files-were-missing-from-the-app-then-turned-out-not-to-need-unpacki",
+			"slug": "the-engine-s-files-were-missing-from-the-app-then-had-to-be-copied-out-of-it-fir",
 			"title": "The engine's files were missing from the app, then had to be copied out of it first",
 			"angle": "The first packaging build left the seven CPU variants out of the AAR, then needed every library unpacked to disk, 21.6 MB in all. Loading each by name straight from the APK removed the extraction and the app setting. Also how a prefix on library names avoids a clash with another llama.cpp in the same app.",
 			"format": "breakdown",
@@ -465,7 +465,7 @@
 		},
 		{
 			"id": "i025",
-			"slug": "does-the-app-s-version-of-llama-server-answer-exactly-like-the-real-one",
+			"slug": "does-the-phone-app-answer-exactly-like-the-original-program",
 			"title": "Does the phone app answer exactly like the original program?",
 			"angle": "The same 20 requests through llama-server and through the in-process version: 20/20 identical, 1,174 chunks each, speed within -0.4% to +1.8%, memory 742 against 744 MB. Then the whole check suite, with 55 of 55 on one model and 54 of 54 on another, and the one thing the test could not catch (build info).",
 			"format": "breakdown",
@@ -505,7 +505,7 @@
 		},
 		{
 			"id": "i027",
-			"slug": "a-library-s-request-types-should-be-built-to-grow",
+			"slug": "adding-one-option-to-a-software-kit-should-not-break-every-app-that-uses-it",
 			"title": "Adding one option to a software kit should not break every app that uses it",
 			"angle": "A request had 11 sampling settings while the server accepts 70 fields, and as plain data classes every added field breaks apps compiled against the old version. Builders, an API dump that fails on any change, and the two Gradle plugins that did not work with the new Android build until wired by hand.",
 			"format": "opinion",
@@ -525,7 +525,7 @@
 		},
 		{
 			"id": "i028",
-			"slug": "most-comparisons-of-small-ai-settings-measure-luck",
+			"slug": "my-test-of-a-small-ai-tweak-was-measuring-luck-not-quality",
 			"title": "My test of a small AI tweak was measuring luck, not quality",
 			"angle": "One 4B model got 91.8% on 200 maths problems, 3.9% of runs hit the length limit, and the same problem flipped between seeds 5.2% of the time. Seeing a 2-point change needs about a thousand problems times several seeds, around 3 hours per 2,400 runs on the Mac. So a sampler change was not tested by generation.",
 			"format": "opinion",
@@ -546,7 +546,7 @@
 		},
 		{
 			"id": "i029",
-			"slug": "run-the-maintained-server-code-instead-of-rewriting-it",
+			"slug": "why-i-reused-a-finished-program-s-code-instead-of-writing-my-own",
 			"title": "Why I reused a finished program's code instead of writing my own",
 			"angle": "Calling llama-server's own handlers in-process gave identical output, the same speed and memory, and kept its cache, drafting, pictures and output parsing without maintaining them. The web layer it left out would have cost 6.25 MB against 1.27 MB for the in-process harness. The cost: a coupling to non-public code, paid for by tests at every upgrade.",
 			"format": "opinion",
@@ -566,7 +566,7 @@
 		},
 		{
 			"id": "i030",
-			"slug": "a-server-s-defaults-would-have-eaten-most-of-a-phone",
+			"slug": "settings-made-for-a-big-computer-would-have-filled-most-of-a-phone-s-memory",
 			"title": "Settings made for a big computer would have filled most of a phone's memory",
 			"angle": "One saved cache checkpoint is 50.25 MiB for a 4B model and a chat makes 2 a turn; a 10-turn chat took 1,080 MiB; llama-server's defaults allow about 14 GB before the model. The phone defaults (1 slot, 8 checkpoints, 1 GiB cache, 512 batch) come to about 1.4 GB, and each was measured.",
 			"format": "opinion",
@@ -586,7 +586,7 @@
 		},
 		{
 			"id": "i031",
-			"slug": "a-model-s-recommended-settings-belong-in-its-file-and-mine-had-none",
+			"slug": "an-ai-model-s-download-should-carry-the-settings-its-makers-recommend-and-mine-d",
 			"title": "An AI model's download should carry the settings its makers recommend, and mine did not",
 			"angle": "llama.cpp reads sampling settings from the model file and applies them unless the caller sets that field, but the Qwen3.5 4B file I use has none. The SDK default is the file or llama-server's, with nothing hard-coded per model, which means an app needs a catalog for the card's values.",
 			"format": "opinion",
@@ -606,7 +606,7 @@
 		},
 		{
 			"id": "i032",
-			"slug": "reading-speed-with-and-without-one-patch-on-the-npu-and-the-cpu",
+			"slug": "how-one-small-change-won-back-a-phone-s-reading-speed",
 			"title": "How one small change won back a phone's reading speed",
 			"angle": "Benchmark report: with drafting on, upstream's NPU reading fell from 724 to 377 tokens a second on a 564-token question. A patch that reads the head of the prompt one way brought it back by 56%, 69% and 63% at 564, 2,368 and 9,883 tokens, CPU +18% and +38%, with no change when drafting is off and drift no bigger than upstream's own. A comparison of two runs, new against the six-model report already published.",
 			"format": "benchmark",
@@ -627,7 +627,7 @@
 		},
 		{
 			"id": "i033",
-			"slug": "three-small-models-one-phone-the-same-five-checks",
+			"slug": "three-small-ai-models-on-one-phone-given-the-same-four-checks",
 			"title": "Three small AI models on one phone, given the same four checks",
 			"angle": "Benchmark report: Qwen3.5 4B, Gemma 3 4B and Llama 3.2 3B on the OnePlus 13 CPU: loads of 6.9, 5.8 and 6.0 s, writing speeds of 11.7-13.1, 13.4-16.3 and 7.3-18.1 tokens a second, and which passed streaming, tool use, a fast stop and the too-long error. Short replies only, and the page says what that cannot show.",
 			"format": "note",
@@ -645,7 +645,7 @@
 		},
 		{
 			"id": "i034",
-			"slug": "the-graphics-chip-answered-every-question-with-8888888",
+			"slug": "the-phone-s-graphics-chip-answered-every-question-with-8888888",
 			"title": "The phone's graphics chip answered every question with 8888888",
 			"angle": "On the Adreno 830 Qwen3.5 answered with eights and Gemma 3 with nothing. Six rounds of bisecting traced it to one kernel (30 of 240 test cases failed, exactly the ones with 2 to 4 rows), and one environment switch took it to 240 of 240. Why only some models were hit, and why a fallback can't catch a chip that is wrong rather than broken.",
 			"format": "breakdown",
@@ -664,7 +664,7 @@
 		},
 		{
 			"id": "i035",
-			"slug": "i-dropped-a-whole-kind-of-phone-chip-support-after-it-crashed-the-app-on-every-m",
+			"slug": "the-usual-models-crashed-on-load-so-i-cut-a-second-route-to-the-phone-s-graphics",
 			"title": "The usual models crashed on load, so I cut a second route to the phone's graphics chip",
 			"angle": "Vulkan on the Adreno 830: 6 of 6 loads of the usual compressed models killed the app with no way to catch it, and the one model that did load answered 'edlyedlyedly'. Cause traced to two known driver bugs that nobody had fixed (one open issue with no maintainer reply). What was built, what failed, why the decision was to drop it from 1.0 and keep the recipe.",
 			"format": "breakdown",
@@ -683,7 +683,7 @@
 		},
 		{
 			"id": "i036",
-			"slug": "my-five-line-fix-crashed-every-model-on-its-first-reply",
+			"slug": "my-five-line-memory-fix-crashed-both-ai-models-i-tried-on-their-first-question",
 			"title": "My five-line memory fix crashed both AI models I tried on their first question",
 			"angle": "A five-line patch to release the second copy of a model's weights from memory looked right and then segfaulted on both test models. The cause was two parts of one model sharing the same bytes in the file, so freeing one removed the other. The 14-line version worked: 5.84 s load at 3,383 MiB, against 5.63 s at 5,496 MiB without it. Then the patch was not shipped, and why.",
 			"format": "breakdown",
@@ -703,7 +703,7 @@
 		},
 		{
 			"id": "i037",
-			"slug": "one-reply-in-thirty-four-differed-by-a-single-word-and-i-could-not-make-it-happe",
+			"slug": "one-reply-in-six-came-out-different-and-in-28-more-runs-i-could-not-make-it-happ",
 			"title": "One reply in six came out different, and in 28 more runs I could not make it happen again",
 			"angle": "A faster mode on the NPU once returned a different word at one point in 1 of 6 runs. Then 24 of 24 replies from the original program matched, and 4 of 4 fresh installs of the app matched. How the search went, what was ruled out, why it stayed open rather than closed with a guess, and how a team should handle a bug it cannot reproduce.",
 			"format": "breakdown",
@@ -723,7 +723,7 @@
 		},
 		{
 			"id": "i038",
-			"slug": "pulling-the-plug-on-a-1-5-gb-download-twice-and-watching-it-pick-up-where-it-lef",
+			"slug": "pulling-the-plug-on-a-big-model-download-and-watching-it-pick-up-where-it-left-o",
 			"title": "Pulling the plug on a big model download and watching it pick up where it left off",
 			"angle": "The app was force-stopped at 31% and the download restarted asking for byte 504,365,056 onward. A real 740 MB download from the internet was killed at 51% and finished in 97.6 s. The stall in earlier rounds was a notification permission prompt left open, which let the phone's battery manager freeze the app. What a download feature has to survive on a real phone.",
 			"format": "breakdown",
@@ -742,7 +742,7 @@
 		},
 		{
 			"id": "i039",
-			"slug": "every-screen-in-the-app-had-its-own-margin-and-nothing-owned-it",
+			"slug": "every-screen-in-my-app-had-different-margins-because-no-one-piece-of-code-set-th",
 			"title": "Every screen in my app had different margins, because no one piece of code set them",
 			"angle": "An audit of 58 screenshots in both themes found side margins of 16, 12, 20, 28, 36 and 41 dp, seven text sizes with no pattern, two different main colours, and a label as far from its own content as from the content above it. The cause was structural (nothing owned the margin), so the fix was a design system, not nudged numbers. Told in the order it was found, with the fix and the check that keeps it fixed.",
 			"format": "breakdown",
@@ -819,7 +819,7 @@
 		},
 		{
 			"id": "i043",
-			"slug": "a-faster-mode-that-needs-2-9-gb-more-memory-is-not-free",
+			"slug": "a-helper-model-that-guesses-the-next-words-sped-up-one-kind-of-answer-and-needed",
 			"title": "A helper model that guesses the next words sped up one kind of answer and needed 2.9 GB more memory",
 			"angle": "On the NPU, the 'guess ahead with a second model' mode (DFlash) decoded JSON 2.3 times faster than off, but needed about 2.9 GB more memory and lost on ordinary prose and on the CPU. When the app tried it with 3,984 MiB free it refused, because it needed 6,060 MiB. The claim: a speed feature must be priced in memory and offered only to apps that can spare it.",
 			"format": "opinion",
@@ -839,7 +839,7 @@
 		},
 		{
 			"id": "i044",
-			"slug": "the-memory-graph-said-89-mb-and-the-app-held-23",
+			"slug": "android-s-test-tool-said-my-app-took-89-mb-of-memory-but-it-was-holding-23-mb",
 			"title": "Android's test tool said my app took 89 MB of memory, but it was holding 23 MB",
 			"angle": "A standard performance tool read 56 to 89 MB of memory (up to 139 MB at the end), because it measures what the runtime sets aside, while the app held 10 to 23 MB and the baseline stayed flat across ten runs. The claim: before setting a memory limit, decide what the number means. Argued from the saw-tooth, with the objection that setting aside is also real pressure.",
 			"format": "opinion",
@@ -857,7 +857,7 @@
 		},
 		{
 			"id": "i045",
-			"slug": "accessibility-checks-on-each-part-are-not-accessibility-checks-on-the-screen",
+			"slug": "testing-each-part-of-an-app-for-tap-size-and-screen-readers-is-not-testing-the-s",
 			"title": "Testing each part of an app for tap size and screen readers is not testing the screen",
 			"angle": "The parts passed their own checks. On the real chat screen 12 of 31 tests failed: touch areas 37 to 40 dp tall instead of 48, and a sheet handle with no label. The claim: check every screen that uses a part in a new role. Argued from the numbers (12 of 31, then 31 of 31), and the bug it also found, a ghost reply row.",
 			"format": "opinion",
@@ -876,7 +876,7 @@
 		},
 		{
 			"id": "i046",
-			"slug": "downloaded-model-files-should-be-checked-and-the-tool-i-started-from-does-not",
+			"slug": "downloaded-ai-model-files-should-be-checked-and-the-downloader-i-started-from-do",
 			"title": "Downloaded AI model files should be checked, and the downloader I started from does not check them",
 			"angle": "llama.cpp's own downloader names each file by its fingerprint but never computes it, and resumes a half-finished file by size alone. The SDK hashes every file as it is written and again when resuming, at about 0.75 s per GB on the test phone, and deletes a file that does not match. The claim, argued from reading the code, with the cost as the objection. Names the work fairly and compares only what each does.",
 			"format": "opinion",
@@ -895,7 +895,7 @@
 		},
 		{
 			"id": "i047",
-			"slug": "how-long-it-takes-to-fill-a-long-conversation-40-seconds-on-the-npu-10-minutes-o",
+			"slug": "my-phone-had-memory-for-a-conversation-of-67-072-word-pieces-why-the-app-stops-a",
 			"title": "My phone had memory for a conversation of 67,072 word pieces. Why the app stops at 16,384",
 			"angle": "'As much as fits' meant 53,760 tokens on the CPU and 67,072 on the GPU for the 4B model on this phone. Filling 32K tokens takes about 40 s on the NPU and about 10 minutes on the CPU (37 to 48 tokens a second). The note: why the app caps its automatic choice at 16,384.",
 			"format": "note",
@@ -924,14 +924,14 @@
 				"docs/research/findings.md#f59"
 			],
 			"score": 6,
-			"status": "idea",
+			"status": "drafted",
 			"hold": false,
 			"added": "2026-12-06",
 			"from": "miner"
 		},
 		{
 			"id": "i049",
-			"slug": "one-download-at-a-time-was-twice-as-fast-as-four-on-the-phone",
+			"slug": "in-a-test-with-no-internet-one-download-at-a-time-was-twice-as-fast-as-four",
 			"title": "In a test with no internet, one download at a time was twice as fast as four",
 			"angle": "Four 400 MiB files took 6,881 and 6,618 ms one at a time and 16,365 and 12,599 ms four at a time, so one was about 2.1 times faster. The honest limit, written in the same finding: the server was a small test program reached over a single cable tunnel, so the result shows the rig as much as the phone. The default stays at one.",
 			"format": "note",
@@ -951,7 +951,7 @@
 		},
 		{
 			"id": "i050",
-			"slug": "the-first-load-on-the-graphics-chip-takes-about-a-minute-then-16-seconds",
+			"slug": "starting-an-ai-model-on-a-phone-s-graphics-chip-takes-about-a-minute-the-first-t",
 			"title": "Starting an AI model on a phone's graphics chip takes about a minute the first time, then 16 seconds",
 			"angle": "The first model load on the GPU took 65.6 s on a fresh install; the next two took 16.7 and 15.2 s. The chip's driver was compiling its programs and saving them (7.7 MB) in the app's cache, once per install and again if Android clears the cache. The note: where the cache lives and what an app should tell the user.",
 			"format": "note",
@@ -970,7 +970,7 @@
 		},
 		{
 			"id": "i051",
-			"slug": "turning-off-a-setting-changed-nothing-at-the-median-but-it-had-the-only-two-slow",
+			"slug": "turning-off-a-work-sharing-setting-made-no-difference-in-the-typical-run-but-the",
 			"title": "Turning off a work-sharing setting made no difference in the typical run, but the only two slow runs had it on",
 			"angle": "With and without OpenMP (a way of spreading work over CPU cores), 6 runs each: prefill median 41.7 against 40.7 tokens a second, decode 10.6 against 10.4. The only two slow runs (6.1 and 6.9 t/s) both had it on; with it off none went below 9.2. Two in six does not prove a cause, which the finding says. It was turned off, which also dropped 0.97 MB from the library.",
 			"format": "note",
@@ -999,14 +999,14 @@
 				"docs/research/findings.md#f70"
 			],
 			"score": 6,
-			"status": "idea",
+			"status": "drafted",
 			"hold": false,
 			"added": "2026-12-06",
 			"from": "miner"
 		},
 		{
 			"id": "i053",
-			"slug": "what-the-phone-app-adds-in-size-20-5-mb-for-the-core-5-1-for-the-npu-3-9-for-the",
+			"slug": "how-much-bigger-the-app-gets-for-each-chip-it-can-use-from-21-1-mb-to-30-2-mb",
 			"title": "How much bigger the app gets for each chip it can use, from 21.1 MB to 30.2 MB",
 			"angle": "A sample app with all three chips is a 30.2 MB download; CPU-only is 21.1 MB and with the GPU 25.1 MB. Seven CPU versions account for 6.83 MB, and five NPU files add 4.6 MB. The note: the table, what each chip costs in download size, and the levers not yet pulled.",
 			"format": "note",
@@ -1025,7 +1025,7 @@
 		},
 		{
 			"id": "i054",
-			"slug": "after-you-press-stop-the-next-reply-can-take-102-seconds",
+			"slug": "after-you-stop-a-long-message-the-next-reply-took-102-seconds-on-a-phone-s-main",
 			"title": "After you stop a long message, the next reply took 102 seconds on a phone's main processor",
 			"angle": "A stopped message stays in the conversation, so the next reply first reads it all again: 102 s on the CPU, 34 s on the GPU and about 3 s on the NPU for a 3,000-word prompt. Expected, not a bug, and the fix for an app is one call that discards the stopped turn. The note: what happens, the table, the call.",
 			"format": "note",
@@ -1053,14 +1053,14 @@
 				"docs/research/findings.md#f112"
 			],
 			"score": 6,
-			"status": "idea",
+			"status": "drafted",
 			"hold": false,
 			"added": "2026-12-06",
 			"from": "miner"
 		},
 		{
 			"id": "i056",
-			"slug": "guessing-ahead-helps-json-by-half-and-slows-prose-on-the-npu",
+			"slug": "guessing-ahead-speeds-up-fixed-format-answers-by-half-on-the-phone-s-ai-chip-and",
 			"title": "Guessing ahead speeds up fixed-format answers by half on the phone's AI chip, and slows ordinary writing",
 			"angle": "A comparison for the project's one NPU and CPU: Qwen3.5 4B decode with guessing ahead off, 3 tokens and 4 tokens, for prose and for JSON, with acceptance rates. NPU JSON 14.4 to 21.7 tokens a second; NPU prose 14.7 to 11.6; CPU gains nothing even at 85% accepted. It differs from the full benchmark already published because it is a single-variable comparison of one setting across output types, and the page is the data file with notes on what not to conclude (one model, one phone, three rounds).",
 			"format": "benchmark",
@@ -1080,7 +1080,7 @@
 		},
 		{
 			"id": "i057",
-			"slug": "four-ways-to-guess-ahead-on-one-model-which-wins-on-json-prose-and-the-cpu",
+			"slug": "four-speed-up-tricks-on-a-phone-one-doubles-fixed-format-answers-none-helps-pros",
 			"title": "Four speed-up tricks on a phone: one doubles fixed-format answers, none helps prose",
 			"angle": "A comparison of off, MTP, DFlash, EAGLE-3 and DSpark on Qwen3.5 4B on the NPU (and CPU) from one run: JSON 32.6 to 36.0 tokens a second with DFlash against 14.6 to 14.9 off and 21.9 to 22.3 with MTP; EAGLE-3 slower than off everywhere and cutting prefill from 885 to 222. Includes the memory cost (about 2.9 GB more) and file sizes (685, 259 and 696 MB). Different from the full benchmark already published: one setting, one model, all drafters, with the note that two rounds on one phone is thin.",
 			"format": "benchmark",
@@ -1100,7 +1100,7 @@
 		},
 		{
 			"id": "i058",
-			"slug": "a-small-model-repeated-itself-for-ten-minutes-and-nothing-in-the-app-could-stop-",
+			"slug": "the-smallest-model-on-my-phone-kept-repeating-its-answer-until-i-pressed-stop",
 			"title": "The smallest model on my phone kept repeating its answer until I pressed Stop",
 			"angle": "On a OnePlus 13, Qwen3.5 0.8B finished a 'think it through' question once in 16.5 s and looped on three other tries, listing the same letters for 150 s; an earlier answer looped for over ten minutes. Thinking ended normally, so the time limit on thinking was not the cause; the answer looped. Only Stop ended it. What was decided: a length limit per thinking level with a Continue button, and the model card's recommended repeat setting.",
 			"format": "breakdown",
@@ -1119,7 +1119,7 @@
 		},
 		{
 			"id": "i059",
-			"slug": "only-one-of-ten-popular-local-chat-apps-stops-a-model-repeating-itself-by-defaul",
+			"slug": "only-one-of-ten-apps-that-run-a-chatbot-on-your-own-device-tries-to-stop-it-repe",
 			"title": "Only one of ten apps that run a chatbot on your own device tries to stop it repeating itself",
 			"angle": "Read 10 apps' docs on 2026-11-14: replies are unlimited by default in Jan, Ollama, llama-server and PocketPal; only GPT4All has a repeat guard on (1.18). Claim: a phone app should end a loop by default, because a small model on a phone loops (F113) and the user cannot tell a slow answer from a stuck one. Fair paragraph for the objection that caps cut off honest long answers. Not verified: several apps' in-app panels.",
 			"format": "opinion",
@@ -1139,7 +1139,7 @@
 		},
 		{
 			"id": "i060",
-			"slug": "the-app-refused-a-model-the-phone-could-run-and-android-closed-25-apps-to-make-r",
+			"slug": "the-app-refused-a-model-the-phone-could-run-and-android-closed-about-25-apps-to",
 			"title": "The app refused a model the phone could run, and Android closed about 25 apps to make room",
 			"angle": "Measured on the OnePlus 13: free memory by one count was 5.7 GB, by Android's own 'Free RAM' 7.8 GB, of which 3.2 GB sat in cached apps. The 4B model then loaded and answered, free memory fell to 2.2 GB and Android closed about 25 cached apps. The app's own check would have allowed about 2 GB and refused. What was decided: warn instead of refuse. What is still open: counting memory that cached apps would free.",
 			"format": "breakdown",
@@ -1159,7 +1159,7 @@
 		},
 		{
 			"id": "i061",
-			"slug": "after-a-model-is-closed-on-the-phone-s-ai-chip-about-2-gb-stays-taken-for-anothe",
+			"slug": "after-an-ai-model-on-the-phone-s-ai-chip-is-closed-about-2-gb-of-memory-stays-ta",
 			"title": "After an AI model on the phone's AI chip is closed, about 2 GB of memory stays taken for another second",
 			"angle": "With the NPU, Qwen3.5 4B showed 607 MiB in the app's memory reading at one llama.cpp version and 76 MiB at the next, while the phone's free memory fell about the same. After close, used memory read 8,149 MiB, then 6,038 MiB a second later and flat for 29 s. Not a leak, but a model loaded at once sees 2 GB less. Reading the wrong meter gives the wrong answer.",
 			"format": "note",
@@ -1196,7 +1196,7 @@
 		},
 		{
 			"id": "i063",
-			"slug": "saving-a-chat-to-disk-is-only-worth-it-for-long-chats-3-5-seconds-became-0-3-at-",
+			"slug": "saving-a-chat-to-the-phone-s-storage-is-only-worth-it-for-long-chats",
 			"title": "Saving a chat to the phone's storage is only worth it for long chats",
 			"angle": "For a 3,074-token chat on Qwen3.5 4B, re-reading took 3.5 s and restoring from a file 0.3 s; the file was 297 MB (about 97 KB a token, 800 MB at an 8k chat). Whole wait 8.4 s to 5.3 s. Claim: do it only for long chats, since for short ones the saving is under a second and the disk is real. Decision D59.",
 			"format": "opinion",
@@ -1215,7 +1215,7 @@
 		},
 		{
 			"id": "i064",
-			"slug": "why-every-new-message-re-read-the-last-voice-note-and-the-fix-that-cut-it-from-1",
+			"slug": "why-every-new-message-made-the-phone-listen-to-the-last-voice-note-again",
 			"title": "Why every new message made the phone listen to the last voice note again",
 			"angle": "The cache stopped just before the last message on one model family, so each turn re-processed it: 1,007 of 1,532 prompt tokens cached before, 1,508 after; prompt time 552 ms to 115 ms on the phone; on the Mac 1,815 ms to 149 ms. The cause was one threshold, reported as an upstream bug with a tested fix. Cost: about 11 MiB more; the alternative setting cost 32.5 MiB. Say what is not measured: the phone saving came after.",
 			"format": "breakdown",
@@ -1235,7 +1235,7 @@
 		},
 		{
 			"id": "i065",
-			"slug": "a-minute-of-voice-costs-about-750-tokens-so-a-phone-chat-holds-four-or-five-minu",
+			"slug": "the-smallest-ai-chat-on-my-phone-has-room-for-only-four-or-five-minutes-of-voice",
 			"title": "The smallest AI chat on my phone has room for only four or five minutes of voice messages",
 			"angle": "On the phone's NPU a 30.5 s clip was transcribed word for word in 3.4 s. Audio costs 12.6 tokens a second (383 for 30.47 s), so 2 minutes is about 1,500 tokens and a 4,096-token chat holds roughly 4-5 minutes. Three 30 s notes made the next text turn wait 790-824 ms against 113-176 ms with none.",
 			"format": "note",
@@ -1253,7 +1253,7 @@
 		},
 		{
 			"id": "i066",
-			"slug": "sending-a-file-s-path-instead-of-its-contents-halved-a-voice-note-turn-on-the-ph",
+			"slug": "telling-the-ai-where-a-voice-note-is-saved-instead-of-handing-it-the-whole-recor",
 			"title": "Telling the AI where a voice note is saved, instead of handing it the whole recording, halved the wait",
 			"angle": "Three voice notes (2.3 MB) in a chat: a text turn took 192-200 ms with base64 and 93-94 ms when the bridge sent a file path; a raw-buffer patch gave 80-93 ms, so the patch was not worth it. The server's own prompt work stayed at 40 ms. The simple route won over a patch.",
 			"format": "note",
@@ -1272,7 +1272,7 @@
 		},
 		{
 			"id": "i067",
-			"slug": "the-speech-part-produced-silence-on-the-ai-chip-one-weight-was-read-two-ways",
+			"slug": "asking-the-phone-s-ai-chip-to-speak-gave-an-empty-sound-file-and-no-error",
 			"title": "Asking the phone's AI chip to speak gave an empty sound file, and no error",
 			"angle": "Every spoken-reply request on the NPU returned an empty sound file at once with no error. Each operation passed its test alone. The cause: the chip rearranges a weight in place for its multiplication, and another operation also reads it as plain rows. Keeping it flat made it speak, but at 1.33-1.39 times real time against 1.66-1.73 for the CPU split, and a later correction showed the matmul fell back to the CPU (992 of 994 answers no). Later replaced by removing the view.",
 			"format": "breakdown",
@@ -1292,7 +1292,7 @@
 		},
 		{
 			"id": "i068",
-			"slug": "how-a-voice-that-spoke-at-1-7-times-real-time-reached-2-4-on-the-phone-s-ai-chip",
+			"slug": "three-fixes-made-my-phone-s-ai-voice-about-40-faster",
 			"title": "Three fixes made my phone's AI voice about 40% faster",
 			"angle": "Per-stage timing of each 80 ms frame found three causes: one unsupported step forced a hop to the CPU and back (30.3 to 15.8 ms for that stage); the phone's main core slept between jobs and ran 3-4 times slower (polling: 1.55 to 2.04 times); every frame computed a text result that was thrown away (4.1 ms saved). Together 2.36-2.38 against 1.68 for the split. Energy per second of speech the same with polling (1.74 vs 1.73 J). The chip ran hotter (90 vs 79 C).",
 			"format": "breakdown",
@@ -1330,7 +1330,7 @@
 		},
 		{
 			"id": "i070",
-			"slug": "a-phone-that-answers-0-3-seconds-after-you-stop-talking-the-timings-of-a-spoken-",
+			"slug": "a-phone-that-answers-0-3-seconds-after-you-stop-talking",
 			"title": "A phone that answers 0.3 seconds after you stop talking",
 			"angle": "A run on the OnePlus 13 NPU of a realtime voice turn: first audio 0.29-0.31 s after the question ends when sent at speaking pace, 1.5-1.6 s if sent all at once; a 20.3 s reply took 12.2-12.4 s (1.64-1.66 times real time); cancel stops speech in 79-84 ms; the server takes about 1.8 GB. Captioning the user's own words adds 0.6 s alone or 0.3 s on a second slot. A run report, not the speech-speed explainer; no benchmark of this exists in src/content/benchmarks.",
 			"format": "note",
@@ -1350,7 +1350,7 @@
 		},
 		{
 			"id": "i071",
-			"slug": "the-voice-mode-never-sends-back-what-you-said-only-what-it-answered",
+			"slug": "when-you-talk-to-the-ai-on-my-phone-it-writes-out-its-answer-but-not-what-you-sa",
 			"title": "When you talk to the AI on my phone, it writes out its answer but not what you said",
 			"angle": "Upstream's realtime conversation sends no transcript of the user's speech: a conversation session answers, a transcription session transcribes, and one session cannot do both. The only caption is the reply's own text. Getting the user's words needs a second pass (0.6 s alone, 0.8 s more before the reply, 0.3 s on a second slot at the cost of more memory).",
 			"format": "note",
@@ -1370,7 +1370,7 @@
 		},
 		{
 			"id": "i072",
-			"slug": "a-one-line-change-made-prompts-60-faster-on-the-phone-s-ai-chip-and-did-as-well-",
+			"slug": "a-one-line-change-let-the-phone-s-ai-chip-read-a-long-instruction-61-faster-as-w",
 			"title": "A one-line change let the phone's AI chip read a long instruction 61% faster, as well as a bigger fix did",
 			"angle": "Three builds on the same phone, same day, 2,071-token prompt, thinking-ahead mode on, three rotating rounds: 406 tokens a second with no patch, 651 with the bigger split patch, 654 with one line. With the mode off, 907 and 899. Replies drift no more than upstream's own switch. Later at a newer version: 388 to 648 (+67%). Distinct from the 8-bit report: it compares builds, not maths.",
 			"format": "note",
@@ -1390,7 +1390,7 @@
 		},
 		{
 			"id": "i073",
-			"slug": "reading-a-photo-took-16-seconds-on-the-phone-s-cpu-nineteen-lines-of-upstream-co",
+			"slug": "reading-a-picture-took-16-seconds-on-the-phone-s-main-chip-nineteen-lines-of-cod",
 			"title": "Reading a picture took 16 seconds on the phone's main chip. Nineteen lines of code made it 3",
 			"angle": "One picture, Qwen3.5 0.8B, CPU encoder: first read 5.4 s vs 18.1 s looked like an upstream regression; it was a different build (the earlier test used a preset with faster floating-point flags). Corrected measurements: 18.1 s in both; a flag brought 5.2 s; an upstream pull request with a 19-line ARM path brought 16.5 s to 3.1 s with greedy replies identical; an F16 file took 1.8-2.5 s. Told with the correction, since the first conclusion was wrong.",
 			"format": "breakdown",
@@ -1410,7 +1410,7 @@
 		},
 		{
 			"id": "i074",
-			"slug": "a-compiler-flag-made-picture-reading-3-5-times-faster-and-i-did-not-turn-it-on",
+			"slug": "a-build-setting-made-picture-reading-3-5-times-faster-and-i-left-it-off",
 			"title": "A build setting made picture reading 3.5 times faster, and I left it off",
 			"angle": "-ffp-model=fast cut the CPU picture reader from 18 s to 5 s, but gave no gain on text (prefill 63.2 vs 61.2 tokens a second, decode 14.7 vs 14.3) and changed three of five greedy replies. Claim: a speed gain on one path is not worth different answers everywhere. The plain fix was a narrow upstream patch instead.",
 			"format": "opinion",
@@ -1430,7 +1430,7 @@
 		},
 		{
 			"id": "i075",
-			"slug": "asking-for-json-the-model-first-thought-for-two-minutes",
+			"slug": "i-asked-a-phone-s-ai-to-fill-in-a-form-and-it-thought-for-nearly-two-minutes-fir",
 			"title": "I asked a phone's AI to fill in a form and it thought for nearly two minutes first",
 			"angle": "On the phone Qwen3.5 4B and 0.8B returned clean data with thinking off and with a 256-token thinking limit. With thinking on and no limit the 4B thought about how to chat, re-drafted a reply in a loop and wrote correct JSON after 114 s; the 0.8B ran past 3,072 tokens in 58 s with none. The cause: the format rule applies only after the thinking. Advice: thinking off or a limit. A phone is not told the format beforehand; that needs an A/B first.",
 			"format": "breakdown",
@@ -1450,7 +1450,7 @@
 		},
 		{
 			"id": "i076",
-			"slug": "adding-limits-to-a-number-in-a-data-format-grew-the-rules-twelvefold-but-cost-un",
+			"slug": "limiting-a-number-in-an-ai-s-answer-made-the-rules-twelve-times-bigger-and-cost",
 			"title": "Limiting a number in an AI's answer made the rules twelve times bigger and cost under a millisecond",
 			"angle": "One whole-number field: rules grew from 190 to 2,289 bytes; four numbers and a string 564 to 9,215. Build under 1 ms (0.06 to 0.73 ms); per token 1.8 to 3.3-3.8 microseconds; rare full pass 5.8-6.0 to 9.1-10.5 ms. Measured on the Mac only. A text pattern that is not supported is silently ignored.",
 			"format": "note",
@@ -1480,14 +1480,14 @@
 				"docs/decisions.md#d68"
 			],
 			"score": 6,
-			"status": "idea",
+			"status": "drafted",
 			"hold": false,
 			"added": "2026-12-06",
 			"from": "miner"
 		},
 		{
 			"id": "i078",
-			"slug": "when-a-model-calls-a-tool-that-does-not-exist-what-should-the-app-do",
+			"slug": "when-an-ai-model-asks-for-a-tool-that-does-not-exist-what-should-the-app-do",
 			"title": "When an AI model asks for a tool that does not exist, what should the app do?",
 			"angle": "The reference web client sends back 'Unknown tool' and goes on; LangGraph does the same and lists valid names; Vercel's SDK throws; OpenAI's Agents SDK ends the run (a change request was declined). Llama Bro first stopped the turn; the decision follows the reference client.",
 			"format": "note",
@@ -1506,8 +1506,8 @@
 		},
 		{
 			"id": "i079",
-			"slug": "small-models-pick-worse-tools-as-the-list-grows-so-the-app-registers-a-few-at-a-",
-			"title": "Small models pick worse tools as the list grows, so the app registers a few at a time",
+			"slug": "a-small-ai-model-on-a-phone-should-be-given-a-few-jobs-to-choose-from-not-many",
+			"title": "A small AI model on a phone should be given a few jobs to choose from, not many",
 			"angle": "Claim: a phone app should give a small model few, well-described tools. Written decision with outside papers (up to 70% less run time and 40% less power with fewer tools; accuracy falls from under 10 to 20 tools). The repo's own measurement: changing tools mid-chat changes the first tokens and the whole 3k-token chat is re-read (3.5 s). Not measured on the phone; say so.",
 			"format": "opinion",
 			"audience": "Engineers designing tool use for a small model",
@@ -1518,14 +1518,15 @@
 				"docs/decisions.md#d61"
 			],
 			"score": 6.5,
-			"status": "idea",
+			"status": "approved",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"review": "passed"
 		},
 		{
 			"id": "i080",
-			"slug": "cancelling-a-model-load-saved-5-to-10-seconds-but-the-promised-under-a-second-wa",
+			"slug": "stopping-an-ai-model-while-it-loads-saved-5-to-10-seconds-but-not-the-under-a-se",
 			"title": "Stopping an AI model while it loads saved 5 to 10 seconds, but not the \"under a second\" I had promised",
 			"angle": "Cancelling a 4B load after about a second returned in 418 and 1,816 ms on the CPU and 970 ms on the NPU, against 6-11 s for a full load; a following load worked. A load cannot be interrupted at every stage (llama-server's progress callback always says carry on).",
 			"format": "note",
@@ -1545,8 +1546,8 @@
 		},
 		{
 			"id": "i081",
-			"slug": "a-fast-phone-chip-s-driver-wrote-82-000-log-lines-in-four-seconds-and-hid-the-ap",
-			"title": "A fast phone chip's driver wrote 82,000 log lines in four seconds and hid the app's own",
+			"slug": "checking-on-the-phone-s-ai-chip-over-and-over-put-82-000-error-lines-in-the-phon",
+			"title": "Checking on the phone's AI chip over and over put 82,000 error lines in the phone's log in four seconds",
 			"angle": "With polling on, Android's DSP library logged an error for every empty poll: 82,076 lines in 4 s; the phone dropped the app's lines too. Upstream's Windows path (read without blocking) removes it at the same speed (2.26-2.27 times real time with no line). A warm phone loses about 5% (2.39 cool).",
 			"format": "note",
 			"audience": "Android engineers debugging with logcat",
@@ -1556,10 +1557,11 @@
 				"docs/decisions.md#d86"
 			],
 			"score": 6.5,
-			"status": "idea",
+			"status": "approved",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"review": "passed"
 		},
 		{
 			"id": "i082",
@@ -1581,7 +1583,7 @@
 		},
 		{
 			"id": "i083",
-			"slug": "the-app-stayed-on-its-splash-screen-for-three-hours-because-the-test-could-not-d",
+			"slug": "the-app-stayed-on-its-logo-screen-for-three-hours-because-it-and-its-test-were-e",
 			"title": "The app stayed on its logo screen for three hours, because it and its test were each waiting for the other",
 			"angle": "Every instrumented test hung at launch: the splash waited for the first composition; under a test clock composition waits for the test, which waits for launch, which waits for the splash. Real launch took about 1 s. The fix: readiness comes from data, with a 2 s cap, and a time limit per run.",
 			"format": "breakdown",
@@ -1610,10 +1612,11 @@
 				"docs/research/findings.md#f132"
 			],
 			"score": 6.5,
-			"status": "idea",
+			"status": "rejected",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"note": "A later project note says the cause was found, so the post's premise is out of date"
 		},
 		{
 			"id": "i085",
@@ -1628,14 +1631,15 @@
 				"docs/research/findings.md#f114"
 			],
 			"score": 6.5,
-			"status": "idea",
+			"status": "approved",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"review": "passed"
 		},
 		{
 			"id": "i086",
-			"slug": "i-made-the-phone-s-graphics-chip-give-correct-answers-by-a-second-route-and-it-w",
+			"slug": "i-fixed-a-second-way-to-run-ai-on-my-phone-s-graphics-chip-and-it-was-the-slowes",
 			"title": "I fixed a second way to run AI on my phone's graphics chip, and it was the slowest",
 			"angle": "A second way of using the OnePlus 13's graphics chip (Vulkan) crashed on every kind of arithmetic the model needs. Three fixes from Qualcomm and one patch of mine made it correct: the same words as the processor and the other graphics route. Then the numbers: prompts read at 19.5 per second against 82-84 on the processor and 269-271 on the other route, writing 10% slower than the processor. Its only win is loading in 4 s. Why working is not the same as worth shipping, and why a driver bug still takes the whole app down.",
 			"format": "breakdown",
@@ -1694,7 +1698,7 @@
 		},
 		{
 			"id": "i089",
-			"slug": "the-frosted-glass-look-took-8-of-every-11-milliseconds-and-the-fix-was-fewer-ste",
+			"slug": "frosted-glass-bars-kept-my-phone-s-graphics-chip-busy-for-8-of-the-11-millisecon",
 			"title": "Frosted-glass bars kept my phone's graphics chip busy for 8 of the 11 milliseconds it has to draw each picture, and the fix was fewer steps",
 			"angle": "Glass bars cost a flagship 8 ms of each 11.1 ms frame while a chat scrolled. A third pass made the median better and the jank worse (1.4% to 2.8%). Blurring a half-size copy brought the overrun from +7.2 ms to -0.1 ms at the 99th percentile; letting the bar draw the chips saved a quarter of the CPU time; at 120 Hz the cost is each extra pass, not the pixels. What each step measured, and why weaker phones get lighter glass.",
 			"format": "breakdown",
@@ -1719,7 +1723,7 @@
 		},
 		{
 			"id": "i090",
-			"slug": "the-test-that-checks-the-whole-app-had-been-broken-for-weeks-and-never-said-so",
+			"slug": "the-test-that-uses-my-app-like-a-person-had-fallen-behind-the-app-and-its-last-s",
 			"title": "The test that uses my app like a person had fallen behind the app, and its last step had never run",
 			"angle": "Run again after weeks of app changes, the real-model test failed fifteen times in a row, one step at a time, and never because of the app: eight stale lookups, five checks that held by luck, and a last step that used two names it never defined and so had never run. The fix is a host-side check that every label the test looks for still exists in the app. Then the same drift turned up in the benchmarks.",
 			"format": "breakdown",
@@ -1776,7 +1780,7 @@
 		},
 		{
 			"id": "i093",
-			"slug": "how-i-move-the-app-to-a-newer-llama-cpp-and-prove-nothing-broke",
+			"slug": "how-i-move-the-app-onto-a-newer-engine-and-check-that-nothing-broke",
 			"title": "How I move the app onto a newer engine and check that nothing broke",
 			"angle": "Two upgrades in eleven days (174 and then 326 commits). The method: 76 requests whose answers must match upstream's server exactly on the Mac and the phone's AI chip, patches checked against their drop conditions, and a list of what is not re-measured. Patches 0004, then 0001 and 0007, were retired because upstream now does the same. One thing found on the way: a named tool choice is not enforced on Qwen3.5.",
 			"format": "breakdown",
@@ -1797,7 +1801,7 @@
 		},
 		{
 			"id": "i094",
-			"slug": "a-chat-s-title-barely-slows-the-next-reply-unless-you-send-your-message-while-th",
+			"slug": "when-the-ai-names-a-chat-the-next-answer-barely-waits-unless-you-interrupt-it",
 			"title": "When the AI names a chat, the next answer barely waits, unless you interrupt it",
 			"angle": "The app asks the model to name each chat. On Qwen3.5 a finished title moved the next reply's first words by -13 to 71 ms. A message sent 0.3 s into a title waited 2,280 ms against 917 ms on the 4B after a long question. A 0.8B model wrote about three useful titles in eight, so models under 1B write none.",
 			"format": "note",
@@ -1816,7 +1820,7 @@
 		},
 		{
 			"id": "i095",
-			"slug": "counting-how-much-room-a-photo-takes-in-a-chat-930-pieces-10-milliseconds-no-gue",
+			"slug": "how-much-of-an-ai-s-memory-does-a-photo-use-i-stopped-guessing",
 			"title": "How much of an AI's memory does a photo use? I stopped guessing",
 			"angle": "A 929 by 1,024 picture took 930 pieces of a model's room, and three took 2,790; the app had guessed 1,536 for any picture. llama.cpp's own count route returned the exact number each time, in 9 to 10 ms for a picture and 2 to 4 ms for words alone, because it reads the picture's size and never runs the image reader.",
 			"format": "note",
@@ -1835,7 +1839,7 @@
 		},
 		{
 			"id": "i096",
-			"slug": "the-phone-already-reads-a-167-page-pdf-in-a-third-of-a-second-so-the-app-bundles",
+			"slug": "my-phone-read-a-167-page-pdf-in-a-third-of-a-second-so-the-app-adds-no-pdf-reade",
 			"title": "My phone read a 167-page PDF in a third of a second, so the app adds no PDF reader of its own",
 			"angle": "Android's built-in PDF reader gave clean text for six of the maintainer's PDFs: 363 ms for a 167-page book and about 21 MB of memory while open, no broken letters, only 13 words split by a line-end hyphen in 312,000 characters. A scanned page correctly reported no text. What was not tried: two-column pages and older Android.",
 			"format": "note",
@@ -1854,7 +1858,7 @@
 		},
 		{
 			"id": "i097",
-			"slug": "asked-for-a-filled-in-form-one-model-wrote-an-essay-first",
+			"slug": "asked-for-a-filled-in-form-one-ai-model-wrote-an-essay-first",
 			"title": "Asked for a filled-in form, one AI model wrote an essay first",
 			"angle": "With Gemma 4 E2B, a form to fill in (a JSON schema) and thinking switched off, 7 of 8 answers still began with reasoning and 4 ran out of room before any valid form. With upstream's open fix: no reasoning, 8 of 8 valid in 72 to 234 pieces. The fix is carried as patch 0009 until upstream merges it; its twin fix does not reach the server and is not carried.",
 			"format": "note",
@@ -1873,7 +1877,7 @@
 		},
 		{
 			"id": "i098",
-			"slug": "what-fits-this-phone-means-about-6-6-billion-numbers-on-an-8-gb-phone-9-9-billio",
+			"slug": "how-the-app-decides-which-ai-models-fit-this-phone",
 			"title": "How the app decides which AI models \"fit this phone\"",
 			"angle": "The search's 'fits this phone' filter is one number: memory budget times 8 divided by 5.2 bits per number. It is 6,607,641,993 for an 8 GB phone and about 13.2 billion for a 16 GB one. A model that sees pictures needs room for its picture reader, so its limit is about 5.1 billion. The Hugging Face filter accepts a plain number, but trusts each upload's own count: one 27B upload reports 460 million.",
 			"format": "note",
@@ -1893,8 +1897,8 @@
 		},
 		{
 			"id": "i099",
-			"slug": "a-value-that-looked-up-to-date-was-stale-in-168-to-451-of-2-000-tries",
-			"title": "A value that looked up to date was stale in 168 to 451 of 2,000 tries",
+			"slug": "why-a-test-of-my-chat-app-waited-for-a-microphone-that-was-already-ready",
+			"title": "Why a test of my chat app waited for a microphone that was already ready",
 			"angle": "In Compose, a derivedStateOf read on one thread while another writes its inputs can keep the first value for good. A probe of 2,000 rounds: 168 to 451 stale reads with plain writes, 660 to 746 with a mutable snapshot, 0 with a getter that reads the inputs each time. It showed up as a test waiting for the microphone that sometimes timed out.",
 			"format": "note",
 			"audience": "Compose engineers; anyone caching a computed value",
@@ -1903,10 +1907,11 @@
 				"docs/research/findings.md#f182"
 			],
 			"score": 6.5,
-			"status": "drafted",
+			"status": "approved",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"review": "passed"
 		},
 		{
 			"id": "i100",
@@ -1938,15 +1943,16 @@
 				"docs/research/findings.md#f193"
 			],
 			"score": 6.5,
-			"status": "drafted",
+			"status": "approved",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"review": "passed"
 		},
 		{
 			"id": "i102",
-			"slug": "a-web-page-could-not-send-its-key-to-the-phone-s-server-although-the-server-allo",
-			"title": "A web page could not send its key to the phone's server, although the server allowed every header",
+			"slug": "why-a-web-page-with-the-right-password-is-turned-away-by-a-server-that-says-it-a",
+			"title": "Why a web page with the right password is turned away by a server that says it accepts anything",
 			"angle": "llama-server's preflight answers Access-Control-Allow-Headers with a star and credentials on. A star never covers Authorization, and with credentials it is read as a header literally named star. So a page on another origin sending Authorization: Bearer fails. The SDK server lists the headers it allows instead.",
 			"format": "note",
 			"audience": "Engineers who call a local server from a web page",
@@ -1956,14 +1962,15 @@
 				"docs/decisions.md#d215"
 			],
 			"score": 6.5,
-			"status": "idea",
+			"status": "approved",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"review": "passed"
 		},
 		{
 			"id": "i103",
-			"slug": "a-feature-that-wins-one-test-and-loses-another-should-start-switched-off",
+			"slug": "guessing-ahead-made-my-phone-s-ai-write-faster-and-read-slower-so-it-starts-swit",
 			"title": "Guessing ahead made my phone's AI write faster and read slower, so it starts switched off",
 			"angle": "On the NPU, upstream's replay makes drafting prefill at 0.86 of plain and decode 10% faster (19.1 against 17.4), and a whole request 8.2 s against 8.6 s. On the GPU every mode writes slower than plain (8.4 and 6.8 against 16.2). The SDK still keeps both off by default. Argue the rule, give the objection that 8.2 beats 8.6, and say what would change it.",
 			"format": "opinion",
@@ -1984,7 +1991,7 @@
 		},
 		{
 			"id": "i104",
-			"slug": "updating-the-program-that-runs-the-model-can-change-what-the-model-says-and-spee",
+			"slug": "a-speed-upgrade-changed-what-the-ai-says-on-my-phone-and-speed-was-the-reason",
 			"title": "A speed upgrade changed what the AI says on my phone, and speed was the reason",
 			"angle": "After the upgrade the same seed told a different story on the phone's AI chip: 'The fog rolled in off the Atlantic'. The 8-bit maths that makes prefill about 70% faster leaves the same top word 95-96% of the time against 98% for the 16-bit path, at +0.6 to +0.8% perplexity. Claim: a speed upgrade is a behaviour change, and the tests and the release note must say so.",
 			"format": "opinion",
@@ -2004,7 +2011,7 @@
 		},
 		{
 			"id": "i105",
-			"slug": "a-check-that-cannot-fail-is-worse-than-no-check",
+			"slug": "a-passing-check-only-covers-what-it-could-see",
 			"title": "A passing check only covers what it could see",
 			"angle": "A monkey test passed while the app's main thread was blocked for two minutes, because its output never reported the freeze. The code checker skipped every line it could not resolve and still passed. A long-lived Gradle daemon misread a changed module. Three checks that looked fine and could not fail, and the small change to each that lets it.",
 			"format": "opinion",
@@ -2035,14 +2042,14 @@
 				"docs/decisions.md#d133"
 			],
 			"score": 6.5,
-			"status": "idea",
+			"status": "drafted",
 			"hold": false,
 			"added": "2026-12-06",
 			"from": "miner"
 		},
 		{
 			"id": "i107",
-			"slug": "a-server-that-answers-exactly-like-the-original-is-worth-more-than-one-that-impr",
+			"slug": "why-my-phone-answers-other-devices-exactly-as-the-original-program-would-not-bet",
 			"title": "Why my phone answers other devices exactly as the original program would, not better",
 			"angle": "27 of 27 requests to llamabro-server matched upstream llama-server in status and body, embeddings 5 of 5, and the official OpenAI and Anthropic Python libraries worked. The one deliberate difference, a bad body, is written down and kept out of the set. Argues that an exact copy lets the engine upgrade carry over, and what it costs.",
 			"format": "opinion",
@@ -2062,7 +2069,7 @@
 		},
 		{
 			"id": "i108",
-			"slug": "two-models-three-chips-a-long-prompt-reading-writing-and-loading-on-a-oneplus-13",
+			"slug": "one-phone-s-ai-chip-graphics-chip-and-main-processor-timed-on-a-long-message",
 			"title": "One phone's AI chip, graphics chip and main processor, timed on a long message",
 			"angle": "A full run of BENCHMARKS.md's first table, which differs from the published six-model report: a 2,048-token prompt and 128-token reply, median of three rounds at b12979, Qwen3.5 4B and LFM3-Omni 2B on NPU, GPU and CPU. Qwen3.5 4B reads at 1,701 on the NPU against 184 on the GPU and 47.4 on the CPU, and loads in 5.8, 17.7 and 8.2 s. Notes: what not to conclude from one phone.",
 			"format": "benchmark",
@@ -2102,7 +2109,7 @@
 		},
 		{
 			"id": "i110",
-			"slug": "three-ways-the-phone-s-ai-chip-waits-for-work-keep-checking-check-then-sleep-or-",
+			"slug": "three-ways-a-phone-can-wait-for-its-ai-chip-keep-checking-check-then-sleep-or-sl",
 			"title": "Three ways a phone can wait for its AI chip: keep checking, check then sleep, or sleep",
 			"angle": "Speech at 1.81 times real time with llama.cpp's new default, 1.82-1.83 always checking, 1.10-1.15 sleeping. Five minutes of chat: 16.6 replies per second for the first two and 16.2 sleeping. A comparison of settings at b12979 on one phone; notes say the sustained chat run overheated the phone, so it says nothing of heat or battery.",
 			"format": "note",
@@ -2125,7 +2132,7 @@
 			"slug": "waiting-times-on-a-oneplus-13-stopping-a-reply-the-first-spoken-word-and-returni",
 			"title": "Waiting times on a OnePlus 13: stopping a reply, the first spoken word, and returning to a long chat",
 			"angle": "The Waiting times table of BENCHMARKS.md: a stop takes 86 ms (the call returns in 2), a spoken reply starts 0.33 s after the user stops and plays 1.6 times faster than real time, and a 3,000-token chat comes back in 5.4 s restored against 6.7 s read again. Differs from the six-model report in measuring waits, not speeds.",
-			"format": "benchmark",
+			"format": "note",
 			"audience": "Engineers who care about responsiveness; curious readers",
 			"thread": "Benchmarks",
 			"sources": [
@@ -2134,7 +2141,7 @@
 				"docs/research/findings.md#f178"
 			],
 			"score": 6.5,
-			"status": "idea",
+			"status": "drafted",
 			"hold": false,
 			"added": "2026-12-06",
 			"from": "miner"

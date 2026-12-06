@@ -103,7 +103,7 @@ It tells you the test found what it was looking for. It does not tell you the te
 
 The label check has its own limit, which the record names. It proves a label exists somewhere in the app's code. It does not prove the label is on the screen the test is on when it looks. A button that exists in the app but sits on another page would pass the check and still fail the run.
 
-I have written about tests that mislead before: [a test you have never seen fail](/blog/a-test-you-have-never-seen-fail-is-not-a-test/), [tests that all passed while the model could not see a picture](/blog/the-model-could-not-see-the-picture-and-every-test-passed/), and [a test script that said ALL PASS when nothing had been checked](/blog/the-test-script-said-all-pass-twice-and-neither-run-had-tested-anything/). Those passed when they should not have. This one failed, again and again, while the app was fine: it had been left behind by the app.
+I have written about tests that mislead before: [a test you have never seen fail](/blog/a-test-you-have-never-seen-fail-is-not-a-test/), [tests that all passed while the model could not see a picture](/blog/the-phone-s-ai-chip-misread-pictures-and-every-test-still-passed/), and [a test script that said ALL PASS when nothing had been checked](/blog/the-test-script-said-all-pass-twice-and-neither-run-had-tested-anything/). Those passed when they should not have. This one failed, again and again, while the app was fine: it had been left behind by the app.
 
 ## The details, for engineers
 

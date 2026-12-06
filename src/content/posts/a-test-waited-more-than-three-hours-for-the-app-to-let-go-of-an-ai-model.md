@@ -19,7 +19,7 @@ Before I change the demo app, I run automatic tests on it. Some of them run on a
 
 It was not stuck on a screen, or on a slow phone. It was waiting for the app to let go of the AI model, and the app never would. This post is about why, and the small change that fixed it.
 
-It is not the same as [the time the app sat on its logo screen for three hours](/blog/the-app-stayed-on-its-splash-screen-for-three-hours-because-the-test-could-not-d/). That hang froze every test at the very start, and a person opening the app never met it. This one happened as one test ended, and the same mistake could reach a person using the app.
+It is not the same as [the time the app sat on its logo screen for three hours](/blog/the-app-stayed-on-its-logo-screen-for-three-hours-because-it-and-its-test-were-e/). That hang froze every test at the very start, and a person opening the app never met it. This one happened as one test ended, and the same mistake could reach a person using the app.
 
 ## The short version
 

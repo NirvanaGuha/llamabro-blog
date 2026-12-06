@@ -26,7 +26,7 @@ The way round it is a second pass: give the same recording to the model again an
 
 On its own the transcript took about 0.6 seconds (1.7 seconds the very first time), and the words were exactly right. The catch is that the model has room for only one job at a time, and an open conversation keeps that room for as long as it is open. A request for a transcript made during a conversation just waits; in my test it was still waiting when it timed out after 20 seconds.
 
-So there are two choices. Write out your words first, and the spoken answer starts about 0.8 seconds later than it would have. Or give the model room for two jobs, so the transcript is made while it answers: the answer then starts about 0.3 seconds later, and the room for the second job takes 0.1 to 0.4 GB more of the phone's memory. For how quickly the phone answers without any of this, and the exact ranges, see [a phone that answers 0.3 seconds after you stop talking](/blog/a-phone-that-answers-0-3-seconds-after-you-stop-talking-the-timings-of-a-spoken-/).
+So there are two choices. Write out your words first, and the spoken answer starts about 0.8 seconds later than it would have. Or give the model room for two jobs, so the transcript is made while it answers: the answer then starts about 0.3 seconds later, and the room for the second job takes 0.1 to 0.4 GB more of the phone's memory. For how quickly the phone answers without any of this, and the exact ranges, see [a phone that answers 0.3 seconds after you stop talking](/blog/a-phone-that-answers-0-3-seconds-after-you-stop-talking/).
 
 ## What I decided
 

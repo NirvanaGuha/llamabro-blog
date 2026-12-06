@@ -46,7 +46,7 @@ bars:
 
 ## What did not change
 
-The model's own reading of the new message took 40 ms in every case. About 45 ms of what is left is the server opening each recording again on every turn, to check the chat against the copy of it that it saved last time. Neither version changes that. How that saved copy works, and a bigger fix to it, is in [an earlier post](/blog/why-every-new-message-re-read-the-last-voice-note-and-the-fix-that-cut-it-from-1/).
+The model's own reading of the new message took 40 ms in every case. About 45 ms of what is left is the server opening each recording again on every turn, to check the chat against the copy of it that it saved last time. Neither version changes that. How that saved copy works, and a bigger fix to it, is in [an earlier post](/blog/why-every-new-message-made-the-phone-listen-to-the-last-voice-note-again/).
 
 The first request, when the model listens to all three recordings for the first time, took 3.6 to 4.6 s in all three versions.
 

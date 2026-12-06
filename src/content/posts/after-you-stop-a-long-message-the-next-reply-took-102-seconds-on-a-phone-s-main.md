@@ -47,7 +47,7 @@ In a chat, the model reads each new message together with the conversation befor
 
 It is a problem only if your app would rather forget the stopped message. My notes name two ways: use `regenerate()`, or edit the chat's history. I did not time either, so I cannot tell you what the next reply costs after them.
 
-How quickly the Stop button works while the phone is still reading a long message is a separate question, with its own note: [How long the Stop button takes while a phone reads a long question](/blog/how-long-the-stop-button-takes-while-a-phone-reads-a-long-question/). The same three models were also put through [four basic checks on this phone](/blog/three-small-models-one-phone-the-same-five-checks/).
+How quickly the Stop button works while the phone is still reading a long message is a separate question, with its own note: [How long the Stop button takes while a phone reads a long question](/blog/how-long-the-stop-button-takes-while-a-phone-reads-a-long-question/). The same three models were also put through [four basic checks on this phone](/blog/three-small-ai-models-on-one-phone-given-the-same-four-checks/).
 
 ## The details, for engineers
 

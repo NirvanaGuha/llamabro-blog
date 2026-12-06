@@ -40,7 +40,7 @@ The new version is not something I wrote, and 174 or 326 changes are far more th
 
 ## The 76 requests
 
-llama.cpp comes with a program called llama-server, which other programs can send questions to. Llama Bro does not run that server as it is. It builds the server's own code into the app. I explained that, and how I know the copy answers like the original, in [an earlier post](/blog/does-the-app-s-version-of-llama-server-answer-exactly-like-the-real-one/). The list works the same way: a set of requests, and a rule that the app must give the same answer as the original server to each one. I call it the contract.
+llama.cpp comes with a program called llama-server, which other programs can send questions to. Llama Bro does not run that server as it is. It builds the server's own code into the app. I explained that, and how I know the copy answers like the original, in [an earlier post](/blog/does-the-phone-app-answer-exactly-like-the-original-program/). The list works the same way: a set of requests, and a rule that the app must give the same answer as the original server to each one. I call it the contract.
 
 After each move to a new version I run that list of 76 requests again. I send each request to the original llama-server, built from the new version, and to the app, then compare. Both the Mac and the phone's AI chip have to match.
 

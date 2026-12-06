@@ -17,7 +17,7 @@ derived: []
 asides: []
 ---
 
-[Llama Bro](/projects/llama-bro/) is my project for running AI models on an Android phone itself, with nothing sent over the internet. A phone has three chips that can run a model: the main chip (the CPU), the graphics chip (the GPU) and a chip built for AI work (the NPU). Llama Bro can use the AI chip, and a developer adds it to an app with one line. This post is about making that part yourself, from its code, which is harder than that one line suggests. Whether an ordinary app is allowed to use the AI chip at all is a separate story, told in [Can an ordinary app use the AI chip in a phone?](/blog/running-a-model-on-the-phone-s-ai-chip-from-an-ordinary-app/)
+[Llama Bro](/projects/llama-bro/) is my project for running AI models on an Android phone itself, with nothing sent over the internet. A phone has three chips that can run a model: the main chip (the CPU), the graphics chip (the GPU) and a chip built for AI work (the NPU). Llama Bro can use the AI chip, and a developer adds it to an app with one line. This post is about making that part yourself, from its code, which is harder than that one line suggests. Whether an ordinary app is allowed to use the AI chip at all is a separate story, told in [Can an ordinary app use the AI chip in a phone?](/blog/can-an-ordinary-app-use-the-ai-chip-in-a-phone/)
 
 The trouble is a quiet one. If you leave out one step when you make it, you do not get an error. The making finishes, and the AI chip is simply not there. Nothing says it is missing.
 
@@ -85,6 +85,6 @@ The story above is complete without this section.
 - **One more flag:** the Hexagon SDK's CMake needs `PREBUILT_LIB_DIR=android_aarch64`, which upstream's preset sets. Without it, configuration fails in `hexagon_fun.cmake:99`.
 - **Shipped build:** `sdk/native/scripts/build-backends.sh` runs the SDK's `sdk/native/CMakeLists.txt` with `-DLB_BACKENDS=hexagon` in the image, with the Android settings AGP uses: API 29, `c++_shared`, Release. Output: `libllamabro-ggml-hexagon.so` (4.56 MB) and `htp-v73/v75/v79/v81/v85`, in a 2.97 MB AAR.
 - **Fallback:** `DevicePolicy.Auto` tries NPU, GPU, CPU in that order, per `sdk/README.md`. I have not observed it after a build that lacks the skeletons.
-- **Unsigned skeletons:** the skeletons are unsigned; whether a phone lets an app load them is covered in [the post on the AI chip from an ordinary app](/blog/running-a-model-on-the-phone-s-ai-chip-from-an-ordinary-app/).
+- **Unsigned skeletons:** the skeletons are unsigned; whether a phone lets an app load them is covered in [the post on the AI chip from an ordinary app](/blog/can-an-ordinary-app-use-the-ai-chip-in-a-phone/).
 
 The project is on [GitHub](https://github.com/whyisitworking/llama-bro).

@@ -16,7 +16,7 @@ asides: []
 
 [Llama Bro](/projects/llama-bro/) is my project for running AI models on an Android phone itself, with nothing sent over the internet. One part of it turns the phone into a small server: a program that other devices on the same Wi-Fi can send a question to and get an answer back from. I built that part to answer exactly like the server that ships with llama.cpp, the free program that does the work of running the model, called llama-server. My claim is that an exact copy is worth more than a server that does the same job a little better.
 
-I have written about two neighbouring questions before: how I checked that the app's own copy of the original's code [answers the same as the real one](/blog/does-the-app-s-version-of-llama-server-answer-exactly-like-the-real-one/), and why I [reused that code instead of rewriting it](/blog/run-the-maintained-server-code-instead-of-rewriting-it/). This post is about something else: the part that other devices talk to over Wi-Fi, and why I chose to make it match the original even where I could have made it better.
+I have written about two neighbouring questions before: how I checked that the app's own copy of the original's code [answers the same as the real one](/blog/does-the-phone-app-answer-exactly-like-the-original-program/), and why I [reused that code instead of rewriting it](/blog/why-i-reused-a-finished-program-s-code-instead-of-writing-my-own/). This post is about something else: the part that other devices talk to over Wi-Fi, and why I chose to make it match the original even where I could have made it better.
 
 ## What an exact copy gets you
 

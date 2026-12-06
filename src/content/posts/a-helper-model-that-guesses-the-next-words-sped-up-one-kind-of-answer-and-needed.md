@@ -16,13 +16,13 @@ asides: []
 
 [Llama Bro](/projects/llama-bro/) is my project for running AI models on an Android phone itself, with nothing sent to a server. This post is about a speed feature I tested, and my claim is simple: a feature that makes a model faster has a price in memory, and the price belongs on the label. The feature should be offered only to apps that can spare it.
 
-The feature is a way of guessing ahead. A model normally writes one small piece of text at a time, called a token, roughly a word or part of one, and each piece takes a full round of the model's work. In this kind of guessing ahead, a second, smaller model, a helper, proposes the next several pieces, and the main model checks all of them in one round. Right guesses are kept, so the answer arrives sooner. The helper I tested is called DFlash. I [wrote about other kinds of guessing before](/blog/drafting-from-the-prompt-a-code-edit-at-156-tokens-a-second-instead-of-17-4/), the kinds that need no second model.
+The feature is a way of guessing ahead. A model normally writes one small piece of text at a time, called a token, roughly a word or part of one, and each piece takes a full round of the model's work. In this kind of guessing ahead, a second, smaller model, a helper, proposes the next several pieces, and the main model checks all of them in one round. Right guesses are kept, so the answer arrives sooner. The helper I tested is called DFlash. I [wrote about other kinds of guessing before](/blog/letting-a-phone-s-ai-guess-ahead-made-a-code-edit-about-nine-times-faster/), the kinds that need no second model.
 
 ## What it bought
 
 I tested it on my OnePlus 13 with a model called Qwen3.5 4B, made of four billion numbers. The answers were 256 pieces long. On the phone's AI chip each setting was run twice; on its general-purpose chip, the CPU, once.
 
-When the answer was in a strict format that programs read, called JSON, as an app asks for when its own code will read the answer, the helper made the phone write about 2.3 times faster than with guessing off. When the answer was ordinary prose, it was slower than not guessing at all. On the CPU it was slower for every kind of answer I tried. The speeds are in two reports: [guessing off against on](/benchmarks/guessing-ahead-helps-json-by-half-and-slows-prose-on-the-npu/), and [four ways of guessing ahead compared](/benchmarks/four-ways-to-guess-ahead-on-one-model-which-wins-on-json-prose-and-the-cpu/).
+When the answer was in a strict format that programs read, called JSON, as an app asks for when its own code will read the answer, the helper made the phone write about 2.3 times faster than with guessing off. When the answer was ordinary prose, it was slower than not guessing at all. On the CPU it was slower for every kind of answer I tried. The speeds are in two reports: [guessing off against on](/benchmarks/guessing-ahead-speeds-up-fixed-format-answers-by-half-on-the-phone-s-ai-chip-and/), and [four ways of guessing ahead compared](/benchmarks/four-speed-up-tricks-on-a-phone-one-doubles-fixed-format-answers-none-helps-pros/).
 
 So the speed-up is real, narrow, and comes with a way to make things worse.
 

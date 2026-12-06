@@ -30,7 +30,7 @@ asides: []
 
 Load time is the wait from asking for the model until it is ready to answer. Writing speed is how many pieces of words it wrote each second.
 
-Gemma 3 was skipped on tools, not failed: the fixed layout the model expects a conversation to be written in has no place for tools, so the app could not tell it the weather lookup existed, and it made up a forecast. Llama 3.2 3B asked for the weather, got it, and asked again, until my app cut it off after 100 turns. The full story is in [an earlier post](/blog/a-small-model-asked-for-the-weather-100-times-in-a-row/). Qwen3.5 passed everything.
+Gemma 3 was skipped on tools, not failed: the fixed layout the model expects a conversation to be written in has no place for tools, so the app could not tell it the weather lookup existed, and it made up a forecast. Llama 3.2 3B asked for the weather, got it, and asked again, until my app cut it off after 100 turns. The full story is in [an earlier post](/blog/an-ai-model-on-my-phone-asked-for-the-weather-100-times-in-a-row/). Qwen3.5 passed everything.
 
 ## What this cannot show
 

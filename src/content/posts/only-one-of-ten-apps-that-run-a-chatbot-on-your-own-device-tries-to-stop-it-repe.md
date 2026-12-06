@@ -27,7 +27,7 @@ The second is a repeat guard: a setting that makes a model less likely to say ag
 
 ## Why it matters more on a phone
 
-A small model, the kind that fits on a phone, can get stuck. On a OnePlus 13, the smallest model Llama Bro suggests, Qwen3.5 0.8B, got stuck on three tries out of four at one simple question, writing the same thing again and again until Stop was pressed. [I told that story in an earlier post](/blog/a-small-model-repeated-itself-for-ten-minutes-and-nothing-in-the-app-could-stop-/). The model's makers warn that this size gets stuck more than its larger siblings.
+A small model, the kind that fits on a phone, can get stuck. On a OnePlus 13, the smallest model Llama Bro suggests, Qwen3.5 0.8B, got stuck on three tries out of four at one simple question, writing the same thing again and again until Stop was pressed. [I told that story in an earlier post](/blog/the-smallest-model-on-my-phone-kept-repeating-its-answer-until-i-pressed-stop/). The model's makers warn that this size gets stuck more than its larger siblings.
 
 That is one model, one phone and one question, so I am not saying how often it happens in general. What it showed me is that getting stuck is an ordinary event for a model of this size, not a rare one, and that with no limit and no guard, Stop is the only way out.
 

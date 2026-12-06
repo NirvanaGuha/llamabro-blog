@@ -58,7 +58,7 @@ Chat was different. I ran each mode for five minutes, one request after another,
 
 ## What I did about it
 
-In [an earlier post](/blog/how-a-voice-that-spoke-at-1-7-times-real-time-reached-2-4-on-the-phone-s-ai-chip/) I turned always checking back off, because at that time llama.cpp's default was to sleep and checking ran the chip hotter. That post measured speech with my own changes to llama.cpp, which have since moved to a side branch, so its numbers are not comparable to these.
+In [an earlier post](/blog/three-fixes-made-my-phone-s-ai-voice-about-40-faster/) I turned always checking back off, because at that time llama.cpp's default was to sleep and checking ran the chip hotter. That post measured speech with my own changes to llama.cpp, which have since moved to a side branch, so its numbers are not comparable to these.
 
 Now llama.cpp's own default checks first, and Llama Bro follows it. With `npuPolling` off, which is how it ships, Llama Bro sets nothing and the check-then-sleep default applies. Turning it on makes the main processor always check, and at this build that no longer makes a measurable difference to speech or chat. The reasons are in [the decision record](https://github.com/whyisitworking/llama-bro/blob/9af22fd35c634919367ec53ea005b30dff137c96/docs/decisions.md#d259).
 

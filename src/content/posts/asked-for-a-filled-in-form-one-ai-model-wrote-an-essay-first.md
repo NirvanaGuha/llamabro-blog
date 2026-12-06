@@ -45,4 +45,4 @@ It is one model, one run of eight questions and one form, on a computer's proces
 
 A second llama.cpp fix was on my list, for a problem with how the server reuses a long conversation. The server Llama Bro uses never asks for the step that goes wrong, so that problem cannot reach it, and I do not carry that fix.
 
-My earlier post, [I asked a phone's AI to fill in a form and it thought for nearly two minutes first](/blog/asking-for-json-the-model-first-thought-for-two-minutes/), found that turning thinking off was the cure, with two other models on a phone. With this model, the switch itself did not hold until the fix. If your app needs answers in a fixed form and turns thinking off, test that the model really stops thinking.
+My earlier post, [I asked a phone's AI to fill in a form and it thought for nearly two minutes first](/blog/i-asked-a-phone-s-ai-to-fill-in-a-form-and-it-thought-for-nearly-two-minutes-fir/), found that turning thinking off was the cure, with two other models on a phone. With this model, the switch itself did not hold until the fix. If your app needs answers in a fixed form and turns thinking off, test that the model really stops thinking.

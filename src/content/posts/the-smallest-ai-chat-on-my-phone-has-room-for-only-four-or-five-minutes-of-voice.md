@@ -45,7 +45,7 @@ The model heard the clip well. It wrote down the whole 30.5 s clip, word for wor
 
 The waiting that did change was for the messages after it. With three voice notes of 30 s each in the chat, the test then sent a fourth message, text only. Its answer started after 790 to 824 ms. With no voice notes in the chat, the same step took 113 to 176 ms.
 
-Most of that extra wait, about 550 ms, was the phone going back over the last voice note again. I found why and fixed it: in a later run on the same phone, the answer to that fourth message started after 522 ms instead of 824 ms. That is written up in [why every new message made the phone listen to the last voice note again](/blog/why-every-new-message-re-read-the-last-voice-note-and-the-fix-that-cut-it-from-1/).
+Most of that extra wait, about 550 ms, was the phone going back over the last voice note again. I found why and fixed it: in a later run on the same phone, the answer to that fourth message started after 522 ms instead of 824 ms. That is written up in [why every new message made the phone listen to the last voice note again](/blog/why-every-new-message-made-the-phone-listen-to-the-last-voice-note-again/).
 
 ## The details, for engineers
 

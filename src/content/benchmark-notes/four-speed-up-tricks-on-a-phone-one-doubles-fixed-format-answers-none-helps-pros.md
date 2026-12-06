@@ -12,7 +12,7 @@ asides: []
 
 ## How to read this report
 
-A model writes its reply one piece of a word at a time (a token). Guessing ahead is a way to go faster: something cheaper guesses the next few pieces, and the model checks them all in one step. Right guesses save time and wrong ones waste it. [The report on the built-in guesser](/benchmarks/guessing-ahead-helps-json-by-half-and-slows-prose-on-the-npu/) explains this in full, with three rounds per setting.
+A model writes its reply one piece of a word at a time (a token). Guessing ahead is a way to go faster: something cheaper guesses the next few pieces, and the model checks them all in one step. Right guesses save time and wrong ones waste it. [The report on the built-in guesser](/benchmarks/guessing-ahead-speeds-up-fixed-format-answers-by-half-on-the-phone-s-ai-chip-and/) explains this in full, with three rounds per setting.
 
 This report puts that built-in guesser (MTP) next to three others, DFlash, EAGLE-3 and DSpark, which each need a separate helper file of 685, 259 and 696 MB. Same model, Qwen3.5 4B, on one OnePlus 13 running [Llama Bro](/projects/llama-bro/), my project for running open models on Android. Each way ran on the phone's AI chip (the NPU) and its main chip (the CPU), writing ordinary prose and writing JSON, the fixed format apps use to pass data around. Speeds are in pieces a second, so bigger is faster. This was a separate run from the other report, so its figures for the built-in guesser differ slightly.
 

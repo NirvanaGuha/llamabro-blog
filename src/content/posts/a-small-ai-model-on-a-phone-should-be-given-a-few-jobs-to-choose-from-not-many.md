@@ -19,7 +19,7 @@ My claim is that a phone app should give a small model few tools, each described
 
 ## What the papers say
 
-Everything in this section is other people's work, which I read and did not repeat.
+This section is other people's work. I read the papers; I did not run their tests again.
 
 - One paper tested models running on small devices. Giving the model fewer tools, chosen to fit the question, made it pick better and cut its run time by up to 70% and its power use by up to 40%.
 - Several tests report that accuracy falls as the number of tools grows, and that it falls most for small models. In one of them, every model got worse somewhere between fewer than 10 tools and 20 tools, and the small ones got worse most.
@@ -29,7 +29,7 @@ What the model chooses by is the tool's description. A developer guide asks for 
 
 ## What I found in the code
 
-The papers give a reason to offer fewer tools. My own work gives a reason to settle the list early. None of it is a test of tool choice.
+My own work gives a reason to settle the list early. None of it is a test of tool choice.
 
 Llama Bro is built on llama.cpp, a free, open-source program that does the work of running the model. I read how it passes tools to the model. It hands over the tool's name, its description and what information the tool takes. Anything else the app attaches to a tool never reaches the model. For Qwen3.5, a family of small models, the tools are written at the very start of the model's instructions, before anything else.
 

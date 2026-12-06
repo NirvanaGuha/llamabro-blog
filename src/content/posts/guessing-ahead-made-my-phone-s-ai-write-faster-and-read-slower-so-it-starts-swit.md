@@ -54,7 +54,7 @@ My answer is that it got shorter by 0.4 seconds, about 5%. That is two rounds of
 
 On the phone's graphics chip the picture is simpler. Without a fix, every kind of drafting crashed the app before the answer was written. The developers of llama.cpp have proposed a fix that they have not yet accepted. I copied it into my build to test it, and it stops the crash. With it, every kind of guessing writes slower than not guessing.
 
-Asked to summarise about 3,000 characters of text, plain writing ran at 16.2 tokens a second. With the model's own guessing it managed 8.4. With a second, smaller helper model doing the guessing, which I [wrote about separately](/blog/a-faster-mode-that-needs-2-9-gb-more-memory-is-not-free/), it managed 6.8. For a request that asks for an answer in a fixed data format, plain writing ran at 15.8, and the three kinds of guessing I tried ran at 14.3, 12.5 and 12.0.
+Asked to summarise about 3,000 characters of text, plain writing ran at 16.2 tokens a second. With the model's own guessing it managed 8.4. With a second, smaller helper model doing the guessing, which I [wrote about separately](/blog/a-helper-model-that-guesses-the-next-words-sped-up-one-kind-of-answer-and-needed/), it managed 6.8. For a request that asks for an answer in a fixed data format, plain writing ran at 15.8, and the three kinds of guessing I tried ran at 14.3, 12.5 and 12.0.
 
 ```sketch
 kind: bars
@@ -75,7 +75,7 @@ A default is what someone gets who never chose. They did not read my benchmark, 
 
 So the rule is about who bears the risk. The app developer who has measured their own requests can switch it on. Nobody should have it on by accident. A feature has to win both reading and writing before it earns the default, and this one wins one of the two.
 
-I am not saying it never pays. An earlier test, on an older build and with the model guessing four pieces at a time rather than the three used above, found writing about 1.5 times faster when the answer was in a fixed data format, the kind one app hands to another to act on. The [report on that test](/benchmarks/guessing-ahead-helps-json-by-half-and-slows-prose-on-the-npu/) has the figures. I have not repeated it on the newer build, so it is not a like-for-like comparison with the numbers above. If your app mostly asks for that kind of answer, measure it and turn it on.
+I am not saying it never pays. An earlier test, on an older build and with the model guessing four pieces at a time rather than the three used above, found writing about 1.5 times faster when the answer was in a fixed data format, the kind one app hands to another to act on. The [report on that test](/benchmarks/guessing-ahead-speeds-up-fixed-format-answers-by-half-on-the-phone-s-ai-chip-and/) has the figures. I have not repeated it on the newer build, so it is not a like-for-like comparison with the numbers above. If your app mostly asks for that kind of answer, measure it and turn it on.
 
 ## What would change my mind
 

@@ -28,7 +28,7 @@ A model works in small pieces called tokens, roughly a word or part of one. Each
 
 Each test ran three times, each time starting the model from scratch, and each figure is the median: the middle one when the three are put in order.
 
-These are the same measurements as the "after" side of [the before-and-after report](/benchmarks/the-npu-before-and-after-llama-cpp-s-8-bit-maths-on-one-phone/), which asks what one software update changed. This report asks something else: with the newer software, which part of the phone does each job fastest, and how much does each one vary from one try to the next.
+These are the same measurements as the "after" side of [the before-and-after report](/benchmarks/the-same-phone-the-same-models-before-and-after-one-software-update/), which asks what one software update changed. This report asks something else: with the newer software, which part of the phone does each job fastest, and how much does each one vary from one try to the next.
 
 ## What the numbers say
 

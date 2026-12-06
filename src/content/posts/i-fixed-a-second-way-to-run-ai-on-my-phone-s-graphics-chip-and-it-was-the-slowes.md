@@ -68,7 +68,7 @@ So the second part of my patch makes llama.cpp hand the chip smaller batches: at
 Correct is easy to say and hard to show, so I compared the actual words. Models read and write text in small pieces, roughly a word or part of one. I gave each model one instruction of 668 pieces and asked for a reply of up to 128 pieces, with the model set to always pick its likeliest word so that the same instruction gives the same answer.
 
 - **Llama 3.2 3B:** on the second graphics route, the reply was identical to the first graphics route's, all three times I ran it. Both kept the processor's first 26 words, then chose other words that made equally good sense.
-- **Qwen3.5 4B:** coherent, and the same as the processor's first 38 words. The first graphics route writes a stream of eights for this model, which I wrote about [in another post](/blog/the-graphics-chip-answered-every-question-with-8888888/).
+- **Qwen3.5 4B:** coherent, and the same as the processor's first 38 words. The first graphics route writes a stream of eights for this model, which I wrote about [in another post](/blog/the-phone-s-graphics-chip-answered-every-question-with-8888888/).
 - **Phi-4-mini:** coherent, and the same as the processor's first 37 words. The garbled stream I had seen from this route earlier is gone.
 
 So the second route now gives right answers. That was the goal, and it was met.

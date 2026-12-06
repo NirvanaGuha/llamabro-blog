@@ -54,7 +54,7 @@ Llama.cpp can be told to keep the files somewhere else, with a setting called `G
 
 ## One thing the speed does not show
 
-Fast is not the same as right. When I measured these loads, Qwen3.5 4B gave wrong answers on this phone's graphics chip: a row of eights for every question. I found the cause later, and Llama Bro now switches off the one calculation that went wrong. I wrote about that in [the graphics chip answering every question with a row of eights](/blog/the-graphics-chip-answered-every-question-with-8888888/).
+Fast is not the same as right. When I measured these loads, Qwen3.5 4B gave wrong answers on this phone's graphics chip: a row of eights for every question. I found the cause later, and Llama Bro now switches off the one calculation that went wrong. I wrote about that in [the graphics chip answering every question with a row of eights](/blog/the-phone-s-graphics-chip-answered-every-question-with-8888888/).
 
 ## The details, for engineers
 

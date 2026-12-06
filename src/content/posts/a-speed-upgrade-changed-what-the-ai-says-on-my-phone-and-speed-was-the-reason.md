@@ -14,7 +14,7 @@ derived: []
 asides: []
 ---
 
-[Llama Bro](/projects/llama-bro/) is my project for running AI models on an Android phone itself, with nothing sent over the internet. The models are run by a free, open-source program called llama.cpp, and I move Llama Bro to its newest version every so often, as I describe in [an earlier post](/blog/how-i-move-the-app-to-a-newer-llama-cpp-and-prove-nothing-broke/). This post is about the latest move, and a claim I now hold: a speed upgrade is a change in behaviour, and the tests and the release notes should say so.
+[Llama Bro](/projects/llama-bro/) is my project for running AI models on an Android phone itself, with nothing sent over the internet. The models are run by a free, open-source program called llama.cpp, and I move Llama Bro to its newest version every so often, as I describe in [an earlier post](/blog/how-i-move-the-app-onto-a-newer-engine-and-check-that-nothing-broke/). This post is about the latest move, and a claim I now hold: a speed upgrade is a change in behaviour, and the tests and the release notes should say so.
 
 ## The story that started differently
 
@@ -28,7 +28,7 @@ I found the cause by turning its new settings off one at a time. Turning off eit
 
 The first is a way of doing the sums with less precision. The chip does its multiplications with 8-bit numbers, a coarser form, instead of 16-bit ones. The second setting does the in-between steps in 16 bits instead of 32. On the OnePlus 13, with a model called Qwen3.5 4B, the first added 43 to 53% to reading speed and the second 21%.
 
-With the update, the chip takes in a long document nearly twice as fast as before, and writes its answer a little faster. The before-and-after figures are in [my benchmark report](/benchmarks/the-npu-before-and-after-llama-cpp-s-8-bit-maths-on-one-phone/). Reading speed is the one that matters most, [as I argued before](/blog/tokens-per-second-is-the-least-interesting-number/). It is a big gain, and the work is llama.cpp's.
+With the update, the chip takes in a long document nearly twice as fast as before, and writes its answer a little faster. The before-and-after figures are in [my benchmark report](/benchmarks/the-same-phone-the-same-models-before-and-after-one-software-update/). Reading speed is the one that matters most, [as I argued before](/blog/tokens-per-second-is-the-least-interesting-number/). It is a big gain, and the work is llama.cpp's.
 
 I measured how far the chip's answers drift from the same model on the phone's main processor (the CPU), which I used as the reference. On eight passages of text, the model's score for how surprised it is by each next word, called perplexity, rose by 0.6 to 0.8%, where lower is better. At each step a model picks its likeliest next word. With the 8-bit sums, the chip picks the same word as the reference about 95% of the time; with 16-bit sums, about 98%. The coarser sums account for all of that drift. The other setting, the in-between steps, added no measurable drift, even though turning it off also brought the old story back.
 

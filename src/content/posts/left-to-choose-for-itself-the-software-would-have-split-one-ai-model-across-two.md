@@ -33,7 +33,7 @@ This post is about a choice I nearly left to someone else's software. I read its
 
 A model is a very long list of numbers, arranged in layers. Running it means working through the layers one after another. Software can put the early layers on one chip and the later ones on another, which is useful when one chip has too little memory for the whole model.
 
-Nobody chose that on purpose here. And the chips do not fail alike: the graphics chip, for one, [once answered every question with eights](/blog/the-graphics-chip-answered-every-question-with-8888888/). A model shared between two chips could go wrong because of either one, and it would be hard to tell which.
+Nobody chose that on purpose here. And the chips do not fail alike: the graphics chip, for one, [once answered every question with eights](/blog/the-phone-s-graphics-chip-answered-every-question-with-8888888/). A model shared between two chips could go wrong because of either one, and it would be hard to tell which.
 
 So I wanted one model on one chip, chosen on purpose, and a record of why.
 
