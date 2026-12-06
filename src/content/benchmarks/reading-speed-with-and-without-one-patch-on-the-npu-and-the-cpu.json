@@ -1,0 +1,224 @@
+{
+	"title": "How one small change won back a phone's reading speed",
+	"description": "Switching on a speed-up that guesses ahead roughly halved how fast a phone's AI chip reads a question. One small change raised the reading speed by 56% to 69%, and changed nothing with the speed-up off. I have since replaced that change with a simpler one.",
+	"pubDate": "2026-12-06",
+	"tags": [
+		"Llama Bro",
+		"benchmarking",
+		"NPU"
+	],
+	"harness": {
+		"app": "llama-server from llama.cpp, with and without one Llama Bro patch",
+		"runtime": "llama.cpp b12052",
+		"contextSize": 16384,
+		"notes": "Qwen3.5 4B (Q4_K_M) on a OnePlus 13, reading prompts of 564, 2,368 and 9,883 tokens. Drafting is the speed-up that guesses several words ahead (MTP in llama.cpp). The AI-chip (NPU) rows are the original llama.cpp only, from the first session: medians of four rounds with drafting off and three with drafting on. The patched build has no AI-chip rows: its reading speed was measured, but its writing speed was not (only the change in it was), so its reading figures are in the notes below. The CPU rows are from the second session, drafting on, with both rounds shown, the two builds run alternately within each round on a phone that was already throttled. The patch has since been replaced by a one-line change (decision D80). Figures from research/p0/results/session1.md and session2.md in the Llama Bro repository."
+	},
+	"devices": [
+		{
+			"id": "oneplus13",
+			"name": "OnePlus 13",
+			"soc": "Snapdragon 8 Elite (Hexagon v79 NPU)",
+			"os": "Android 16"
+		}
+	],
+	"models": [
+		{
+			"id": "orig-564",
+			"name": "Original llama.cpp, drafting on, 564-token prompt",
+			"params": "4B parameters",
+			"quant": "Q4_K_M"
+		},
+		{
+			"id": "orig-2368",
+			"name": "Original llama.cpp, drafting on, 2,368-token prompt",
+			"params": "4B parameters",
+			"quant": "Q4_K_M"
+		},
+		{
+			"id": "orig-9883",
+			"name": "Original llama.cpp, drafting on, 9,883-token prompt",
+			"params": "4B parameters",
+			"quant": "Q4_K_M"
+		},
+		{
+			"id": "orig-off-564",
+			"name": "Original llama.cpp, drafting off, 564-token prompt",
+			"params": "4B parameters",
+			"quant": "Q4_K_M"
+		},
+		{
+			"id": "orig-off-2368",
+			"name": "Original llama.cpp, drafting off, 2,368-token prompt",
+			"params": "4B parameters",
+			"quant": "Q4_K_M"
+		},
+		{
+			"id": "orig-off-9883",
+			"name": "Original llama.cpp, drafting off, 9,883-token prompt",
+			"params": "4B parameters",
+			"quant": "Q4_K_M"
+		},
+		{
+			"id": "orig-564-cpu-r1",
+			"name": "Original llama.cpp, drafting on, 564-token prompt, round 1",
+			"params": "4B parameters",
+			"quant": "Q4_K_M"
+		},
+		{
+			"id": "patched-564-cpu-r1",
+			"name": "With the patch, drafting on, 564-token prompt, round 1",
+			"params": "4B parameters",
+			"quant": "Q4_K_M"
+		},
+		{
+			"id": "orig-564-cpu-r2",
+			"name": "Original llama.cpp, drafting on, 564-token prompt, round 2",
+			"params": "4B parameters",
+			"quant": "Q4_K_M"
+		},
+		{
+			"id": "patched-564-cpu-r2",
+			"name": "With the patch, drafting on, 564-token prompt, round 2",
+			"params": "4B parameters",
+			"quant": "Q4_K_M"
+		},
+		{
+			"id": "orig-2368-cpu-r1",
+			"name": "Original llama.cpp, drafting on, 2,368-token prompt, round 1",
+			"params": "4B parameters",
+			"quant": "Q4_K_M"
+		},
+		{
+			"id": "patched-2368-cpu-r1",
+			"name": "With the patch, drafting on, 2,368-token prompt, round 1",
+			"params": "4B parameters",
+			"quant": "Q4_K_M"
+		},
+		{
+			"id": "orig-2368-cpu-r2",
+			"name": "Original llama.cpp, drafting on, 2,368-token prompt, round 2",
+			"params": "4B parameters",
+			"quant": "Q4_K_M"
+		},
+		{
+			"id": "patched-2368-cpu-r2",
+			"name": "With the patch, drafting on, 2,368-token prompt, round 2",
+			"params": "4B parameters",
+			"quant": "Q4_K_M"
+		}
+	],
+	"results": [
+		{
+			"device": "oneplus13",
+			"model": "orig-564",
+			"backend": "npu",
+			"genTps": 16.2,
+			"promptTps": 377,
+			"notes": "Original llama.cpp, first session, median of three rounds."
+		},
+		{
+			"device": "oneplus13",
+			"model": "orig-2368",
+			"backend": "npu",
+			"genTps": 13.6,
+			"promptTps": 433,
+			"notes": "Original llama.cpp, first session, median of three rounds."
+		},
+		{
+			"device": "oneplus13",
+			"model": "orig-9883",
+			"backend": "npu",
+			"genTps": 12.7,
+			"promptTps": 402,
+			"notes": "Original llama.cpp, first session, median of three rounds."
+		},
+		{
+			"device": "oneplus13",
+			"model": "orig-off-564",
+			"backend": "npu",
+			"genTps": 13.9,
+			"promptTps": 724,
+			"notes": "Original llama.cpp, first session, median of four rounds."
+		},
+		{
+			"device": "oneplus13",
+			"model": "orig-off-2368",
+			"backend": "npu",
+			"genTps": 14.3,
+			"promptTps": 835,
+			"notes": "Original llama.cpp, first session, median of four rounds."
+		},
+		{
+			"device": "oneplus13",
+			"model": "orig-off-9883",
+			"backend": "npu",
+			"genTps": 12.4,
+			"promptTps": 717,
+			"notes": "Original llama.cpp, first session, median of four rounds."
+		},
+		{
+			"device": "oneplus13",
+			"model": "orig-564-cpu-r1",
+			"backend": "cpu",
+			"genTps": 6.9,
+			"promptTps": 27.7,
+			"notes": "CPU, round 1 of 2. The phone was already hot, so compare only within this report."
+		},
+		{
+			"device": "oneplus13",
+			"model": "patched-564-cpu-r1",
+			"backend": "cpu",
+			"genTps": 8.8,
+			"promptTps": 34.0,
+			"notes": "CPU, round 1 of 2. The phone was already hot, so compare only within this report."
+		},
+		{
+			"device": "oneplus13",
+			"model": "orig-564-cpu-r2",
+			"backend": "cpu",
+			"genTps": 7.0,
+			"promptTps": 24.4,
+			"notes": "CPU, round 2 of 2. The phone was already hot, so compare only within this report."
+		},
+		{
+			"device": "oneplus13",
+			"model": "patched-564-cpu-r2",
+			"backend": "cpu",
+			"genTps": 8.8,
+			"promptTps": 34.1,
+			"notes": "CPU, round 2 of 2. The phone was already hot, so compare only within this report."
+		},
+		{
+			"device": "oneplus13",
+			"model": "orig-2368-cpu-r1",
+			"backend": "cpu",
+			"genTps": 6.4,
+			"promptTps": 25.1,
+			"notes": "CPU, round 1 of 2. The phone was already hot, so compare only within this report."
+		},
+		{
+			"device": "oneplus13",
+			"model": "patched-2368-cpu-r1",
+			"backend": "cpu",
+			"genTps": 6.2,
+			"promptTps": 29.3,
+			"notes": "CPU, round 1 of 2. The phone was already hot, so compare only within this report."
+		},
+		{
+			"device": "oneplus13",
+			"model": "orig-2368-cpu-r2",
+			"backend": "cpu",
+			"genTps": 6.3,
+			"promptTps": 25.6,
+			"notes": "CPU, round 2 of 2. The phone was already hot, so compare only within this report."
+		},
+		{
+			"device": "oneplus13",
+			"model": "patched-2368-cpu-r2",
+			"backend": "cpu",
+			"genTps": 6.2,
+			"promptTps": 30.3,
+			"notes": "CPU, round 2 of 2. The phone was already hot, so compare only within this report."
+		}
+	]
+}

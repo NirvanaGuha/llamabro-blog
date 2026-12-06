@@ -1,0 +1,152 @@
+{
+  "title": "The same phone, the same models, before and after one software update",
+  "description": "Two models run on a OnePlus 13's three chips with two versions of llama.cpp, the program that runs them. The AI chip takes in a long message nearly twice as fast, for a small loss of accuracy.",
+  "pubDate": "2026-12-06",
+  "tags": [
+    "Llama Bro",
+    "benchmarking",
+    "NPU"
+  ],
+  "harness": {
+    "app": "Llama Bro SDK",
+    "runtime": "llama.cpp b12479 (before) and b12979 (after)",
+    "promptTokens": 2048,
+    "generatedTokens": 128,
+    "notes": "A prompt of about 2,000 tokens and a reply of up to 128 tokens, every figure taken through the SDK. The before figures are one round on 2026-11-21 (SDK build 03878c39). The after figures are the median of three rounds on 2026-12-04 (SDK build 20345348). They come from the README's benchmark run and from BENCHMARKS.md in the Llama Bro repository."
+  },
+  "devices": [
+    {
+      "id": "oneplus13",
+      "name": "OnePlus 13",
+      "soc": "Snapdragon 8 Elite (Hexagon v79 NPU, Adreno 830 GPU)",
+      "os": "Android"
+    }
+  ],
+  "models": [
+    {
+      "id": "qwen4b-before",
+      "name": "Qwen3.5 4B, before (b12479)",
+      "params": "4B parameters"
+    },
+    {
+      "id": "qwen4b-after",
+      "name": "Qwen3.5 4B, after (b12979)",
+      "params": "4B parameters"
+    },
+    {
+      "id": "lfm2b-before",
+      "name": "LFM3-Omni 2B, before (b12479)",
+      "params": "2B parameters"
+    },
+    {
+      "id": "lfm2b-after",
+      "name": "LFM3-Omni 2B, after (b12979)",
+      "params": "2B parameters"
+    }
+  ],
+  "results": [
+    {
+      "device": "oneplus13",
+      "model": "qwen4b-before",
+      "backend": "npu",
+      "genTps": 15.3,
+      "promptTps": 934,
+      "notes": "Before: llama.cpp b12479, one round, 2026-11-21."
+    },
+    {
+      "device": "oneplus13",
+      "model": "qwen4b-before",
+      "backend": "gpu",
+      "genTps": 15.1,
+      "promptTps": 188,
+      "loadTimeS": 40.3,
+      "notes": "Before: llama.cpp b12479, one round, 2026-11-21. Load time is the first load."
+    },
+    {
+      "device": "oneplus13",
+      "model": "qwen4b-before",
+      "backend": "cpu",
+      "genTps": 12.1,
+      "promptTps": 64.5,
+      "notes": "Before: llama.cpp b12479, one round, 2026-11-21."
+    },
+    {
+      "device": "oneplus13",
+      "model": "qwen4b-after",
+      "backend": "npu",
+      "genTps": 17.4,
+      "promptTps": 1701,
+      "loadTimeS": 5.8,
+      "notes": "After: llama.cpp b12979, median of three rounds, 2026-12-04."
+    },
+    {
+      "device": "oneplus13",
+      "model": "qwen4b-after",
+      "backend": "gpu",
+      "genTps": 14.1,
+      "promptTps": 184,
+      "loadTimeS": 17.7,
+      "notes": "After: llama.cpp b12979, median of three rounds, 2026-12-04."
+    },
+    {
+      "device": "oneplus13",
+      "model": "qwen4b-after",
+      "backend": "cpu",
+      "genTps": 12.0,
+      "promptTps": 47.4,
+      "loadTimeS": 8.2,
+      "notes": "After: llama.cpp b12979, median of three rounds, 2026-12-04."
+    },
+    {
+      "device": "oneplus13",
+      "model": "lfm2b-before",
+      "backend": "npu",
+      "genTps": 36.3,
+      "promptTps": 2358,
+      "notes": "Before: llama.cpp b12479, one round, 2026-11-21."
+    },
+    {
+      "device": "oneplus13",
+      "model": "lfm2b-before",
+      "backend": "gpu",
+      "genTps": 38.4,
+      "promptTps": 490,
+      "notes": "Before: llama.cpp b12479, one round, 2026-11-21."
+    },
+    {
+      "device": "oneplus13",
+      "model": "lfm2b-before",
+      "backend": "cpu",
+      "genTps": 33.0,
+      "promptTps": 167,
+      "notes": "Before: llama.cpp b12479, one round, 2026-11-21."
+    },
+    {
+      "device": "oneplus13",
+      "model": "lfm2b-after",
+      "backend": "npu",
+      "genTps": 42.5,
+      "promptTps": 4517,
+      "loadTimeS": 2.3,
+      "notes": "After: llama.cpp b12979, median of three rounds, 2026-12-04."
+    },
+    {
+      "device": "oneplus13",
+      "model": "lfm2b-after",
+      "backend": "gpu",
+      "genTps": 35.0,
+      "promptTps": 485,
+      "loadTimeS": 10.0,
+      "notes": "After: llama.cpp b12979, median of three rounds, 2026-12-04."
+    },
+    {
+      "device": "oneplus13",
+      "model": "lfm2b-after",
+      "backend": "cpu",
+      "genTps": 34.4,
+      "promptTps": 166,
+      "loadTimeS": 2.9,
+      "notes": "After: llama.cpp b12979, median of three rounds, 2026-12-04."
+    }
+  ]
+}

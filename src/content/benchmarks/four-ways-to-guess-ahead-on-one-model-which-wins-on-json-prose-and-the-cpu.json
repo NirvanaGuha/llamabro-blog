@@ -1,0 +1,473 @@
+{
+  "title": "Four speed-up tricks on a phone: one doubles fixed-format answers, none helps prose",
+  "description": "One model on one phone, with guessing ahead off and then four different ways of doing it. On the phone's AI chip one of them writes fixed-format data more than twice as fast as with guessing off, at the cost of about 2.9 GB of memory. None of them helps ordinary writing.",
+  "pubDate": "2026-12-06",
+  "tags": [
+    "Llama Bro",
+    "benchmarking",
+    "NPU"
+  ],
+  "harness": {
+    "app": "llama.cpp's llama-server running on the phone (not the Llama Bro SDK)",
+    "runtime": "llama.cpp b12052 plus one small fix for the Qwen3.5 model family",
+    "generatedTokens": 256,
+    "notes": "Replies of up to 256 tokens (pieces of words), the model's thinking turned off, same seed (42) every time, a fresh load for every setting, and the phone cooled to a safe temperature before each one. On the AI chip a second round was run in reverse order; its figures are recorded only for guessing off, the built-in guesser and DFlash, and are given in the row notes. The main chip ran once. The speed shown is writing speed. 'A little randomness' means the settings an agent app would use (temperature 0.2, top-p 0.95, top-k 20). The reading speed shown is for prose with the likeliest pieces, on the AI chip. Load time is how long the model takes to be ready; memory is how far the phone's free memory dropped once it was loaded. The graphics chip was not measured. The figures come from finding F73 in the Llama Bro repository's research notes and its experiment, research/pf/draft-models."
+  },
+  "devices": [
+    {
+      "id": "oneplus13",
+      "name": "OnePlus 13",
+      "soc": "Snapdragon 8 Elite (Hexagon v79 NPU, Adreno 830 GPU)",
+      "os": "Android"
+    }
+  ],
+  "models": [
+    {
+      "id": "prose-default-off",
+      "name": "Ordinary prose, the model's default settings, guessing off",
+      "params": "4B parameters",
+      "quant": "Q4_K_M"
+    },
+    {
+      "id": "prose-default-mtp",
+      "name": "Ordinary prose, the model's default settings, built-in guesser (MTP), 4 ahead",
+      "params": "4B parameters",
+      "quant": "Q4_K_M"
+    },
+    {
+      "id": "prose-default-dflash",
+      "name": "Ordinary prose, the model's default settings, DFlash helper file",
+      "params": "4B parameters",
+      "quant": "Q4_K_M"
+    },
+    {
+      "id": "prose-default-eagle3",
+      "name": "Ordinary prose, the model's default settings, EAGLE-3 helper file",
+      "params": "4B parameters",
+      "quant": "Q4_K_M"
+    },
+    {
+      "id": "prose-default-dspark",
+      "name": "Ordinary prose, the model's default settings, DSpark helper file",
+      "params": "4B parameters",
+      "quant": "Q4_K_M"
+    },
+    {
+      "id": "prose-greedy-off",
+      "name": "Ordinary prose, always the likeliest next piece, guessing off",
+      "params": "4B parameters",
+      "quant": "Q4_K_M"
+    },
+    {
+      "id": "prose-greedy-mtp",
+      "name": "Ordinary prose, always the likeliest next piece, built-in guesser (MTP), 4 ahead",
+      "params": "4B parameters",
+      "quant": "Q4_K_M"
+    },
+    {
+      "id": "prose-greedy-dflash",
+      "name": "Ordinary prose, always the likeliest next piece, DFlash helper file",
+      "params": "4B parameters",
+      "quant": "Q4_K_M"
+    },
+    {
+      "id": "prose-greedy-eagle3",
+      "name": "Ordinary prose, always the likeliest next piece, EAGLE-3 helper file",
+      "params": "4B parameters",
+      "quant": "Q4_K_M"
+    },
+    {
+      "id": "prose-greedy-dspark",
+      "name": "Ordinary prose, always the likeliest next piece, DSpark helper file",
+      "params": "4B parameters",
+      "quant": "Q4_K_M"
+    },
+    {
+      "id": "json-greedy-off",
+      "name": "Structured answer (JSON), always the likeliest next piece, guessing off",
+      "params": "4B parameters",
+      "quant": "Q4_K_M"
+    },
+    {
+      "id": "json-greedy-mtp",
+      "name": "Structured answer (JSON), always the likeliest next piece, built-in guesser (MTP), 4 ahead",
+      "params": "4B parameters",
+      "quant": "Q4_K_M"
+    },
+    {
+      "id": "json-greedy-dflash",
+      "name": "Structured answer (JSON), always the likeliest next piece, DFlash helper file",
+      "params": "4B parameters",
+      "quant": "Q4_K_M"
+    },
+    {
+      "id": "json-greedy-eagle3",
+      "name": "Structured answer (JSON), always the likeliest next piece, EAGLE-3 helper file",
+      "params": "4B parameters",
+      "quant": "Q4_K_M"
+    },
+    {
+      "id": "json-greedy-dspark",
+      "name": "Structured answer (JSON), always the likeliest next piece, DSpark helper file",
+      "params": "4B parameters",
+      "quant": "Q4_K_M"
+    },
+    {
+      "id": "json-agent-off",
+      "name": "Structured answer (JSON), a little randomness, guessing off",
+      "params": "4B parameters",
+      "quant": "Q4_K_M"
+    },
+    {
+      "id": "json-agent-mtp",
+      "name": "Structured answer (JSON), a little randomness, built-in guesser (MTP), 4 ahead",
+      "params": "4B parameters",
+      "quant": "Q4_K_M"
+    },
+    {
+      "id": "json-agent-dflash",
+      "name": "Structured answer (JSON), a little randomness, DFlash helper file",
+      "params": "4B parameters",
+      "quant": "Q4_K_M"
+    },
+    {
+      "id": "json-agent-eagle3",
+      "name": "Structured answer (JSON), a little randomness, EAGLE-3 helper file",
+      "params": "4B parameters",
+      "quant": "Q4_K_M"
+    },
+    {
+      "id": "json-agent-dspark",
+      "name": "Structured answer (JSON), a little randomness, DSpark helper file",
+      "params": "4B parameters",
+      "quant": "Q4_K_M"
+    }
+  ],
+  "results": [
+    {
+      "device": "oneplus13",
+      "model": "prose-default-off",
+      "backend": "npu",
+      "genTps": 15.03,
+      "loadTimeS": 5.4,
+      "notes": "Guessing off, 2026-11-06. Free memory dropped by 3,468 MB once loaded. Round 1 shown; round 2 (order reversed) was 14.89."
+    },
+    {
+      "device": "oneplus13",
+      "model": "prose-default-off",
+      "backend": "cpu",
+      "genTps": 9.37,
+      "loadTimeS": 13.6,
+      "notes": "Guessing off, 2026-11-06, one round only. Free memory dropped by 3,483 MB once loaded."
+    },
+    {
+      "device": "oneplus13",
+      "model": "prose-default-mtp",
+      "backend": "npu",
+      "genTps": 11.76,
+      "loadTimeS": 4.2,
+      "notes": "Built-in guesser (MTP), 4 ahead, 2026-11-06. Free memory dropped by 3,737 MB once loaded. Round 1 shown; round 2 (order reversed) was 11.74."
+    },
+    {
+      "device": "oneplus13",
+      "model": "prose-default-mtp",
+      "backend": "cpu",
+      "genTps": 6.24,
+      "loadTimeS": 8.3,
+      "notes": "Built-in guesser (MTP), 4 ahead, 2026-11-06, one round only. Free memory dropped by 3,797 MB once loaded."
+    },
+    {
+      "device": "oneplus13",
+      "model": "prose-default-dflash",
+      "backend": "npu",
+      "genTps": 9.98,
+      "loadTimeS": 6.6,
+      "notes": "DFlash helper file, 2026-11-06. Free memory dropped by 6,365 MB once loaded (6,287 MB in round 2). Round 1 shown; round 2 (order reversed) was 10.12."
+    },
+    {
+      "device": "oneplus13",
+      "model": "prose-default-dflash",
+      "backend": "cpu",
+      "genTps": 2.75,
+      "loadTimeS": 17.1,
+      "notes": "DFlash helper file, 2026-11-06, one round only. Free memory dropped by 5,007 MB once loaded."
+    },
+    {
+      "device": "oneplus13",
+      "model": "prose-default-eagle3",
+      "backend": "npu",
+      "genTps": 9.74,
+      "loadTimeS": 6.0,
+      "notes": "EAGLE-3 helper file, 2026-11-06. Free memory dropped by 4,786 MB once loaded. No second-round figure is recorded."
+    },
+    {
+      "device": "oneplus13",
+      "model": "prose-default-eagle3",
+      "backend": "cpu",
+      "genTps": 2.61,
+      "loadTimeS": 9.5,
+      "notes": "EAGLE-3 helper file, 2026-11-06, one round only. Free memory dropped by 3,962 MB once loaded."
+    },
+    {
+      "device": "oneplus13",
+      "model": "prose-default-dspark",
+      "backend": "npu",
+      "genTps": 6.15,
+      "loadTimeS": 6.0,
+      "notes": "DSpark helper file, 2026-11-06. Free memory dropped by 5,436 MB once loaded. No second-round figure is recorded."
+    },
+    {
+      "device": "oneplus13",
+      "model": "prose-default-dspark",
+      "backend": "cpu",
+      "genTps": 2.48,
+      "loadTimeS": 15.4,
+      "notes": "DSpark helper file, 2026-11-06, one round only. Free memory dropped by 4,603 MB once loaded."
+    },
+    {
+      "device": "oneplus13",
+      "model": "prose-greedy-off",
+      "backend": "npu",
+      "genTps": 15.07,
+      "loadTimeS": 5.4,
+      "notes": "Guessing off, 2026-11-06. Free memory dropped by 3,468 MB once loaded. Round 1 shown; round 2 (order reversed) was 15.15.",
+      "promptTps": 885
+    },
+    {
+      "device": "oneplus13",
+      "model": "prose-greedy-off",
+      "backend": "cpu",
+      "genTps": 11.76,
+      "loadTimeS": 13.6,
+      "notes": "Guessing off, 2026-11-06, one round only. Free memory dropped by 3,483 MB once loaded."
+    },
+    {
+      "device": "oneplus13",
+      "model": "prose-greedy-mtp",
+      "backend": "npu",
+      "genTps": 13.51,
+      "loadTimeS": 4.2,
+      "notes": "Built-in guesser (MTP), 4 ahead, 2026-11-06. Free memory dropped by 3,737 MB once loaded. Round 1 shown; round 2 (order reversed) was 13.46.",
+      "promptTps": 770
+    },
+    {
+      "device": "oneplus13",
+      "model": "prose-greedy-mtp",
+      "backend": "cpu",
+      "genTps": 4.45,
+      "loadTimeS": 8.3,
+      "notes": "Built-in guesser (MTP), 4 ahead, 2026-11-06, one round only. Free memory dropped by 3,797 MB once loaded."
+    },
+    {
+      "device": "oneplus13",
+      "model": "prose-greedy-dflash",
+      "backend": "npu",
+      "genTps": 11.51,
+      "loadTimeS": 6.6,
+      "notes": "DFlash helper file, 2026-11-06. Free memory dropped by 6,365 MB once loaded (6,287 MB in round 2). Round 1 shown; round 2 (order reversed) was 11.63.",
+      "promptTps": 602
+    },
+    {
+      "device": "oneplus13",
+      "model": "prose-greedy-dflash",
+      "backend": "cpu",
+      "genTps": 2.88,
+      "loadTimeS": 17.1,
+      "notes": "DFlash helper file, 2026-11-06, one round only. Free memory dropped by 5,007 MB once loaded."
+    },
+    {
+      "device": "oneplus13",
+      "model": "prose-greedy-eagle3",
+      "backend": "npu",
+      "genTps": 9.63,
+      "loadTimeS": 6.0,
+      "notes": "EAGLE-3 helper file, 2026-11-06. Free memory dropped by 4,786 MB once loaded. No second-round figure is recorded.",
+      "promptTps": 222
+    },
+    {
+      "device": "oneplus13",
+      "model": "prose-greedy-eagle3",
+      "backend": "cpu",
+      "genTps": 3.01,
+      "loadTimeS": 9.5,
+      "notes": "EAGLE-3 helper file, 2026-11-06, one round only. Free memory dropped by 3,962 MB once loaded."
+    },
+    {
+      "device": "oneplus13",
+      "model": "prose-greedy-dspark",
+      "backend": "npu",
+      "genTps": 6.48,
+      "loadTimeS": 6.0,
+      "notes": "DSpark helper file, 2026-11-06. Free memory dropped by 5,436 MB once loaded. No second-round figure is recorded.",
+      "promptTps": 711
+    },
+    {
+      "device": "oneplus13",
+      "model": "prose-greedy-dspark",
+      "backend": "cpu",
+      "genTps": 2.61,
+      "loadTimeS": 15.4,
+      "notes": "DSpark helper file, 2026-11-06, one round only. Free memory dropped by 4,603 MB once loaded."
+    },
+    {
+      "device": "oneplus13",
+      "model": "json-greedy-off",
+      "backend": "npu",
+      "genTps": 14.92,
+      "loadTimeS": 5.4,
+      "notes": "Guessing off, 2026-11-06. Free memory dropped by 3,468 MB once loaded. Round 1 shown; round 2 (order reversed) was 14.84."
+    },
+    {
+      "device": "oneplus13",
+      "model": "json-greedy-off",
+      "backend": "cpu",
+      "genTps": 10.11,
+      "loadTimeS": 13.6,
+      "notes": "Guessing off, 2026-11-06, one round only. Free memory dropped by 3,483 MB once loaded."
+    },
+    {
+      "device": "oneplus13",
+      "model": "json-greedy-mtp",
+      "backend": "npu",
+      "genTps": 22.21,
+      "loadTimeS": 4.2,
+      "notes": "Built-in guesser (MTP), 4 ahead, 2026-11-06. Free memory dropped by 3,737 MB once loaded. Round 1 shown; round 2 (order reversed) was 22.06."
+    },
+    {
+      "device": "oneplus13",
+      "model": "json-greedy-mtp",
+      "backend": "cpu",
+      "genTps": 11.12,
+      "loadTimeS": 8.3,
+      "notes": "Built-in guesser (MTP), 4 ahead, 2026-11-06, one round only. Free memory dropped by 3,797 MB once loaded."
+    },
+    {
+      "device": "oneplus13",
+      "model": "json-greedy-dflash",
+      "backend": "npu",
+      "genTps": 32.64,
+      "loadTimeS": 6.6,
+      "notes": "DFlash helper file, 2026-11-06. Free memory dropped by 6,365 MB once loaded (6,287 MB in round 2). Round 1 shown; round 2 (order reversed) was 33.15."
+    },
+    {
+      "device": "oneplus13",
+      "model": "json-greedy-dflash",
+      "backend": "cpu",
+      "genTps": 8.16,
+      "loadTimeS": 17.1,
+      "notes": "DFlash helper file, 2026-11-06, one round only. Free memory dropped by 5,007 MB once loaded."
+    },
+    {
+      "device": "oneplus13",
+      "model": "json-greedy-eagle3",
+      "backend": "npu",
+      "genTps": 11.81,
+      "loadTimeS": 6.0,
+      "notes": "EAGLE-3 helper file, 2026-11-06. Free memory dropped by 4,786 MB once loaded. No second-round figure is recorded."
+    },
+    {
+      "device": "oneplus13",
+      "model": "json-greedy-eagle3",
+      "backend": "cpu",
+      "genTps": 3.85,
+      "loadTimeS": 9.5,
+      "notes": "EAGLE-3 helper file, 2026-11-06, one round only. Free memory dropped by 3,962 MB once loaded."
+    },
+    {
+      "device": "oneplus13",
+      "model": "json-greedy-dspark",
+      "backend": "npu",
+      "genTps": 9.24,
+      "loadTimeS": 6.0,
+      "notes": "DSpark helper file, 2026-11-06. Free memory dropped by 5,436 MB once loaded. No second-round figure is recorded."
+    },
+    {
+      "device": "oneplus13",
+      "model": "json-greedy-dspark",
+      "backend": "cpu",
+      "genTps": 3.62,
+      "loadTimeS": 15.4,
+      "notes": "DSpark helper file, 2026-11-06, one round only. Free memory dropped by 4,603 MB once loaded."
+    },
+    {
+      "device": "oneplus13",
+      "model": "json-agent-off",
+      "backend": "npu",
+      "genTps": 14.74,
+      "loadTimeS": 5.4,
+      "notes": "Guessing off, 2026-11-06. Free memory dropped by 3,468 MB once loaded. Round 1 shown; round 2 (order reversed) was 14.55."
+    },
+    {
+      "device": "oneplus13",
+      "model": "json-agent-off",
+      "backend": "cpu",
+      "genTps": 9.96,
+      "loadTimeS": 13.6,
+      "notes": "Guessing off, 2026-11-06, one round only. Free memory dropped by 3,483 MB once loaded."
+    },
+    {
+      "device": "oneplus13",
+      "model": "json-agent-mtp",
+      "backend": "npu",
+      "genTps": 22.34,
+      "loadTimeS": 4.2,
+      "notes": "Built-in guesser (MTP), 4 ahead, 2026-11-06. Free memory dropped by 3,737 MB once loaded. Round 1 shown; round 2 (order reversed) was 21.93."
+    },
+    {
+      "device": "oneplus13",
+      "model": "json-agent-mtp",
+      "backend": "cpu",
+      "genTps": 10.53,
+      "loadTimeS": 8.3,
+      "notes": "Built-in guesser (MTP), 4 ahead, 2026-11-06, one round only. Free memory dropped by 3,797 MB once loaded."
+    },
+    {
+      "device": "oneplus13",
+      "model": "json-agent-dflash",
+      "backend": "npu",
+      "genTps": 35.27,
+      "loadTimeS": 6.6,
+      "notes": "DFlash helper file, 2026-11-06. Free memory dropped by 6,365 MB once loaded (6,287 MB in round 2). Round 1 shown; round 2 (order reversed) was 36.02."
+    },
+    {
+      "device": "oneplus13",
+      "model": "json-agent-dflash",
+      "backend": "cpu",
+      "genTps": 8.23,
+      "loadTimeS": 17.1,
+      "notes": "DFlash helper file, 2026-11-06, one round only. Free memory dropped by 5,007 MB once loaded."
+    },
+    {
+      "device": "oneplus13",
+      "model": "json-agent-eagle3",
+      "backend": "npu",
+      "genTps": 11.5,
+      "loadTimeS": 6.0,
+      "notes": "EAGLE-3 helper file, 2026-11-06. Free memory dropped by 4,786 MB once loaded. No second-round figure is recorded."
+    },
+    {
+      "device": "oneplus13",
+      "model": "json-agent-eagle3",
+      "backend": "cpu",
+      "genTps": 2.62,
+      "loadTimeS": 9.5,
+      "notes": "EAGLE-3 helper file, 2026-11-06, one round only. Free memory dropped by 3,962 MB once loaded."
+    },
+    {
+      "device": "oneplus13",
+      "model": "json-agent-dspark",
+      "backend": "npu",
+      "genTps": 9.38,
+      "loadTimeS": 6.0,
+      "notes": "DSpark helper file, 2026-11-06. Free memory dropped by 5,436 MB once loaded. No second-round figure is recorded."
+    },
+    {
+      "device": "oneplus13",
+      "model": "json-agent-dspark",
+      "backend": "cpu",
+      "genTps": 3.59,
+      "loadTimeS": 15.4,
+      "notes": "DSpark helper file, 2026-11-06, one round only. Free memory dropped by 4,603 MB once loaded."
+    }
+  ]
+}

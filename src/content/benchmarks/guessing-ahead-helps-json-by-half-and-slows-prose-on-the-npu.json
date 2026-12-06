@@ -1,0 +1,151 @@
+{
+  "title": "Guessing ahead speeds up fixed-format answers by half on the phone's AI chip, and slows ordinary writing",
+  "description": "One model on one phone, writing ordinary prose and writing in a rigid data format, with a speed-up trick off and then on. On the phone's AI chip it helps the rigid format and hurts prose; on the main chip it gains almost nothing.",
+  "pubDate": "2026-12-06",
+  "tags": [
+    "Llama Bro",
+    "benchmarking",
+    "NPU"
+  ],
+  "harness": {
+    "app": "llama.cpp's llama-server running on the phone (not the Llama Bro SDK)",
+    "runtime": "llama.cpp b12052 plus one small fix (the delta-net patch)",
+    "contextSize": 8192,
+    "promptTokens": 2048,
+    "generatedTokens": 256,
+    "runsPerConfig": 3,
+    "notes": "A prompt of 2,048 tokens and a reply of up to 256 tokens, with the model's thinking turned off, same seed (42) every time. Each figure is the median of three rounds, with the three settings (guessing off, 3 ahead, 4 ahead) rotated between rounds and the phone cooled between them. The speed shown is writing speed. Prose uses the model's default settings; JSON uses greedy decoding, meaning it always picks the likeliest next piece. The figures come from findings F67 and F68 in the Llama Bro repository's research notes."
+  },
+  "devices": [
+    {
+      "id": "oneplus13",
+      "name": "OnePlus 13",
+      "soc": "Snapdragon 8 Elite (Hexagon v79 NPU, Adreno 830 GPU)",
+      "os": "Android"
+    }
+  ],
+  "models": [
+    {
+      "id": "prose-off",
+      "name": "Qwen3.5 4B, writing ordinary prose, guessing off",
+      "params": "4B parameters",
+      "quant": "Q4_K_M"
+    },
+    {
+      "id": "prose-3",
+      "name": "Qwen3.5 4B, writing ordinary prose, guessing 3 ahead",
+      "params": "4B parameters",
+      "quant": "Q4_K_M"
+    },
+    {
+      "id": "prose-4",
+      "name": "Qwen3.5 4B, writing ordinary prose, guessing 4 ahead",
+      "params": "4B parameters",
+      "quant": "Q4_K_M"
+    },
+    {
+      "id": "json-off",
+      "name": "Qwen3.5 4B, writing JSON, guessing off",
+      "params": "4B parameters",
+      "quant": "Q4_K_M"
+    },
+    {
+      "id": "json-3",
+      "name": "Qwen3.5 4B, writing JSON, guessing 3 ahead",
+      "params": "4B parameters",
+      "quant": "Q4_K_M"
+    },
+    {
+      "id": "json-4",
+      "name": "Qwen3.5 4B, writing JSON, guessing 4 ahead",
+      "params": "4B parameters",
+      "quant": "Q4_K_M"
+    }
+  ],
+  "results": [
+    {
+      "device": "oneplus13",
+      "model": "prose-off",
+      "backend": "npu",
+      "genTps": 14.7,
+      "notes": "Guessing off: median of three rounds, 2026-11-06."
+    },
+    {
+      "device": "oneplus13",
+      "model": "prose-3",
+      "backend": "npu",
+      "genTps": 12.5,
+      "notes": "Guessing 3 ahead: median of three rounds, 2026-11-06. 44% of the guesses were right."
+    },
+    {
+      "device": "oneplus13",
+      "model": "prose-4",
+      "backend": "npu",
+      "genTps": 11.6,
+      "notes": "Guessing 4 ahead: median of three rounds, 2026-11-06. 32% of the guesses were right."
+    },
+    {
+      "device": "oneplus13",
+      "model": "json-off",
+      "backend": "npu",
+      "genTps": 14.4,
+      "notes": "Guessing off: median of three rounds, 2026-11-06."
+    },
+    {
+      "device": "oneplus13",
+      "model": "json-3",
+      "backend": "npu",
+      "genTps": 19.3,
+      "notes": "Guessing 3 ahead: median of three rounds, 2026-11-06. 88% of the guesses were right."
+    },
+    {
+      "device": "oneplus13",
+      "model": "json-4",
+      "backend": "npu",
+      "genTps": 21.7,
+      "notes": "Guessing 4 ahead: median of three rounds, 2026-11-06. 84% of the guesses were right."
+    },
+    {
+      "device": "oneplus13",
+      "model": "prose-off",
+      "backend": "cpu",
+      "genTps": 9.6,
+      "notes": "Guessing off: median of three rounds, 2026-11-06."
+    },
+    {
+      "device": "oneplus13",
+      "model": "prose-3",
+      "backend": "cpu",
+      "genTps": 5.8,
+      "notes": "Guessing 3 ahead: median of three rounds, 2026-11-06. 39% of the guesses were right."
+    },
+    {
+      "device": "oneplus13",
+      "model": "prose-4",
+      "backend": "cpu",
+      "genTps": 5.5,
+      "notes": "Guessing 4 ahead: median of three rounds, 2026-11-06. 38% of the guesses were right."
+    },
+    {
+      "device": "oneplus13",
+      "model": "json-off",
+      "backend": "cpu",
+      "genTps": 9.5,
+      "notes": "Guessing off: median of three rounds, 2026-11-06."
+    },
+    {
+      "device": "oneplus13",
+      "model": "json-3",
+      "backend": "cpu",
+      "genTps": 9.6,
+      "notes": "Guessing 3 ahead: median of three rounds, 2026-11-06. 85% of the guesses were right."
+    },
+    {
+      "device": "oneplus13",
+      "model": "json-4",
+      "backend": "cpu",
+      "genTps": 10.2,
+      "notes": "Guessing 4 ahead: median of three rounds, 2026-11-06. 88% of the guesses were right."
+    }
+  ]
+}
