@@ -3,7 +3,7 @@
 		{
 			"id": "i001",
 			"slug": "one-spoken-reply-in-sixty-lost-its-place",
-			"title": "One spoken reply in sixty lost its place",
+			"title": "One spoken reply in sixty turned into noise",
 			"angle": "In 10 of 600 captioned replies LFM3-Omni lost its place after its text ended; 6 of those played on until the context was full and 4 ended by themselves, in plain upstream too. The model's own confidence gave no warning, but the audio did: 3 s of near-silence, or more than 5 frames per text token plus 13. Told in order: the symptom, ruling out the prompt and my patches, the 600 seeded replies, the guard, then what it does on the phone's NPU and in Spanish, German and Japanese.",
 			"format": "breakdown",
 			"audience": "Engineers shipping a voice mode on a speech-to-speech model, who learn how to bound a rare failure they cannot fix in the model; managers judging how a 1.6% defect was measured before it was patched",

@@ -36,10 +36,14 @@ Suhel, so "I" is right for what they did or heard.
    its `alt` says the same thing in words. Remove a picture that only decorates.
 5. **Things that were never written down.** No client, employer, conversation, date or opinion that is not in the
    repo. No promise beyond `ROADMAP.md`. No unkind word about another project.
-6. **A newcomer's read.** Read the post as someone who has never seen the repo and has not run a model. List every
-   term, name and abbreviation they would not know. Each must be explained where it first appears, and every named
-   thing ("the guard", "the sweep", "patch 0008") must be introduced by what it is, what it does and why it exists.
-   If you cannot answer "what is X?" from the post alone, fix it or send it back.
+6. **A newcomer's read.** Read the post as someone who knows nothing about AI: they own a phone and have used a
+   chatbot, and that is all. Go sentence by sentence, up to "The details, for engineers". For each one, could they
+   say it back in their own words? Flag every technical term, and every phrase that only makes sense if you already
+   know what happened ("lost its place", "warm cache", "the check fails"), even when its words are ordinary. Each must
+   be replaced by what a person would see or hear, or explained where it first appears. Every named thing ("the
+   guard") must be introduced by what it is, what it does and why it exists. A breakdown must have "The short
+   version" and "The details, for engineers". If the post fails this read, fix it or send it back: an accurate post
+   that a newcomer cannot follow is not approved.
 7. **Voice.** Read `media-house/voice.md` and then the post. Fix what is small yourself: a hype word, a heading with a
    twist, a closing paragraph that repeats the post, American spelling, an explanation the third reader would not
    follow. Keep his meaning; change as little as will do.

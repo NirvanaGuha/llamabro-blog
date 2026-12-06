@@ -43,9 +43,10 @@ asides: []                 # numbers that claim nothing (a year in a sentence ab
 
 Then the piece, in the shape `voice.md` gives for its format.
 
-- Write for a reader who has never opened the repo: follow "Assume nothing" in `voice.md`. Say what the post is about
-  in its first sentences, explain each term the first time, and introduce every named thing (a guard, a check, a patch)
-  by what it is and what it does before you discuss it.
+- Write for a reader who knows nothing about AI: follow "Plain words, always" in `voice.md`. Say what a person would
+  see or hear, use the everyday word, and introduce every named thing (a guard, a check, a patch) by what it is and
+  what it does. A phrase from the repo's notes ("lost its place", "warm cache") is jargon until you have said what it
+  looks or sounds like. A breakdown has "The short version" near the top and "The details, for engineers" at the end.
 - Then the concrete thing: the symptom, the number, the moment. No introduction about the state of AI.
 - Use the numbers exactly as the source has them, with unit, model and phone. Round only in `derived`, and say "about".
 - Code comes from `sdk/README.md` or the source code, copied exactly. Never write SDK calls from memory.

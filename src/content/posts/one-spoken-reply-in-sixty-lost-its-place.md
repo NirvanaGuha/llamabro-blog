@@ -1,6 +1,6 @@
 ---
-title: One spoken reply in sixty lost its place
-description: Llama Bro can hold a spoken conversation with a model on the phone. In 10 of 600 replies the model finished its sentence and then kept making noise, for minutes. How I counted it, what gave it away, and the small check, the guard, that now ends such a reply.
+title: One spoken reply in sixty turned into noise
+description: Llama Bro lets you talk to an AI model on your phone and hear it answer. About once in sixty answers the voice stopped making sense partway through, and sometimes made noise for minutes. What that sounds like, how I counted it, and the small safety check that now cuts it off.
 pubDate: 2026-12-05
 updatedDate: 2026-12-06
 type: breakdown
@@ -21,136 +21,174 @@ derived:
   - { value: "273", from: "52 * 5 + 13" }
   - { value: "100", from: "600 / 6" }
   - { value: "590", from: "600 - 10" }
+  - { value: "98", from: "0.98 * 100" }
 asides: []
 ---
 
-[Llama Bro](/projects/llama-bro/) runs open AI models on an Android phone, with nothing sent to a server. One of the things it can do is hold a spoken conversation: you talk, and a model on the phone talks back. The model that does this is LFM3-Omni-2B, a small one that can both hear and speak.
+[Llama Bro](/projects/llama-bro/) is my project for running AI models on an Android phone itself, with nothing sent over the internet. One thing it can do is talk. You ask a question out loud, and the phone answers out loud, with the words of the answer shown on screen as a caption.
 
-About one spoken reply in sixty went wrong in the same way. The model said what it had to say and then did not stop. It carried on making sound, sometimes for minutes. This post is how I found that, how I counted it, and what I built to end those replies. I call what I built the guard, and there is a section below on exactly what it is.
+Most of the time that works. About once in every sixty answers, something odd happened. The voice would be partway through its answer and then stop making sense. Instead of the rest of the sentence there was near-silence with bursts of noise, or a babble that sounded like speech and was not words. Often it did not stop. It went on like that for minutes.
 
-## The first time I heard it
+This post is about that fault: what it sounds like, how I measured how often it happens, and the small safety check I built to cut it off. I call that check the guard.
 
-The voice mode's first test was one long spoken reply. I asked LFM3-Omni-2B a spoken question and let it answer with captions, which means the model writes the words of its reply as text while it speaks them. Its text ended after 9 s and its audio never did. About 20 s in, the speech turned into what my notes call "ghastly sounds". The audio kept coming until the model ran out of working memory, at about 300 s.
+## The short version
 
-That working memory is called the context. It is counted in tokens, the small pieces a model reads and writes: a token is roughly a word, or part of one, or a sliver of sound. This context held 4,096 tokens, and a reply ends when it is full, whatever state it is in ([F166](https://github.com/whyisitworking/llama-bro/blob/275ef9382e24d51b82ed3ebeb0863260357df36d/docs/research/findings.md#f166)).
+- The AI model that does the talking decides for itself when an answer is finished. Nothing else tells it to stop.
+- In 10 of 600 test answers, the voice broke off partway and never recovered. In 6 of those it also never stopped, and made noise for minutes.
+- I did not find a way to stop the model doing this. It is how this model behaves, not a mistake in my code.
+- So I added the guard: a check that listens to each answer and ends it when it hears the signs of one that has broken off. It ended all 10 bad answers and none of the 590 good ones.
 
-In that test I had not told the model which voice to use, which language to speak, or that it should answer the question. With all three set, every run stopped by itself. So the noise looked like a setup mistake. It was only partly that.
+## What a broken answer sounds like
 
-## How a spoken reply is supposed to end
+The first time I tested the voice feature, I played the model a spoken question, read out by a computer voice, and let it answer. The model I use for this is a small one that can listen and speak. Its name is LFM3-Omni-2B, and a company called Liquid AI makes it.
 
-Llama Bro is built on llama.cpp, the open-source engine that runs the model. Its voice mode uses the part of llama.cpp that handles a live spoken conversation, which llama.cpp calls `/v1/realtime`.
+The caption finished after 9 s. The sound should have finished soon after. It did not. About 20 s in, the speech turned into what I wrote down at the time as "ghastly sounds". It kept going for about 300 s, until the model ran out of room.
 
-A spoken reply comes out of the model as a stream of small pieces. Some are text tokens, the caption. The rest are audio frames, each 80 ms of sound. A frame is a few numbers, called codes, that stand for that sliver of sound. In the captioned mode the model writes its text ahead of its speech, so the caption finishes first. After that it speaks the rest with audio alone.
+Running out of room needs a line of explanation. A model can only take in and produce so much in one conversation. When that limit is reached, the answer is cut off wherever it happens to be. In this test it was reached after those 300 s ([my note on this test](https://github.com/whyisitworking/llama-bro/blob/275ef9382e24d51b82ed3ebeb0863260357df36d/docs/research/findings.md#f166)).
 
-The reply ends when the model itself decides to end it. One of the codes a frame can contain is a special end-of-audio code, and the reply stops at the first frame that has it. Nothing else ends the reply, unless the app set a maximum length or the context fills up.
+So in the rest of this post, a broken answer means exactly this: partway through, the voice stops saying the words of its answer, and what comes out instead is near-silence with bursts of noise, or garbled speech. Some broken answers end by themselves after a while. Others never do. They play until the room runs out, which took 2 to 6 minutes. I call those runaways.
 
-## The symptom
+## Why an answer can go on forever
 
-Sometimes the model loses its place near the end. The voice stops at the last words it had reached, and the audio turns to near-silence with bursts of noise, or to garbled speech. Some of these replies end by themselves. The others are runaways: the end code never comes, and the audio runs until the context is full, 2 to 6 minutes. Without something to stop it, that is minutes of noise from the phone's speaker.
+It helps to know how a spoken answer ends when all is well.
 
-To look closer I needed to replay a failure exactly. A model picks each next piece partly at random, and a number called the seed fixes those random choices: the same seed gives the same reply every time. So I could name a reply by its seed and run it again.
+The model produces its answer a little at a time, some text and then some sound. It writes the caption slightly ahead of the voice, so the caption finishes first and the voice finishes saying it afterwards.
 
-I traced two seeds frame by frame, one clean reply and one runaway, both taken from the count described below. At every frame the model gives a probability to each code it could produce next, the end code among them. In seed 13, a clean reply, the end code's probability reached 0.98, and the reply ended. In seed 111, a runaway, it stayed under 0.03 for over a thousand frames. The model never came close to deciding it was finished.
+Then the model has to say that it is done. It does that by producing a special end signal, in the same way it produces everything else. When that signal appears, the answer stops.
 
-## What it was not
+Nothing else stops it. There is no clock and nobody watching. If the model never produces the signal, the sound continues until the room runs out, unless whoever built the app set a maximum length for an answer.
 
-It was not the prompt, the instruction the model is given before the conversation starts. I asked the same 7 s question with no prompt at all, and with the one the model's own documentation says it was trained on, "Respond with interleaved text and audio." It failed both ways. The trained prompt is still worth sending, because replies are tighter with it: a median of 25 s against 38 s.
+That is what happens in a runaway. I looked inside one good answer and one runaway, a fraction of a second at a time. At every step the model gives a chance to each thing that could come next, and the end signal is one of them. In the good answer the chance of ending rose to 98 in 100, and the answer ended. In the runaway it stayed under 3 in 100 for over a thousand steps in a row, which is more than a minute of sound. The model never came close to deciding it was finished.
 
-It was not the computer being busy, and it was not my changes. Llama Bro carries some small changes to llama.cpp's code, called patches. The original llama.cpp project, which I will call upstream, does the same thing with none of them applied. I checked on its build b12479.
+## Was it something I did wrong?
 
-It was not upstream's code either. Liquid AI make the model and publish their own reference code for running it, on Hugging Face, the site where open models are published. I read it, partly through a summary. It does what llama.cpp does: audio alone after the text ends, the end code ends it, and no cap but the caller's maximum token count. So I treat this as the model's behaviour, not as a llama.cpp bug.
+That was my first guess. In that first test I had not told the model which voice to use, which language to speak, or that it should answer the question. With all three set, every run stopped by itself. So the noise looked like a setup mistake.
 
-## 600 seeded replies
+It was only partly that. With everything set properly, it still happened now and then. So I ruled out three more things.
 
-One failure does not say how often this happens. To count it I ran the same question again and again, changing only the seed.
+- **The instruction.** A model is given a short instruction before a conversation starts. I asked the same 7 s question with no instruction at all, and with the instruction the model's makers say it learned with, which tells it to answer in text and sound together. Answers broke both ways. That instruction is still worth sending, because answers are shorter with it: typically 25 s against 38 s.
+- **My own code.** Llama Bro is built on llama.cpp, a free, open-source program that does the work of running the model. I have made some changes to it. So I ran the original llama.cpp, with none of my changes. Same fault.
+- **llama.cpp itself.** Liquid AI publish their own code for running the model. I read it, partly through a summary. It works the same way as llama.cpp: the model has to give the end signal itself, and nothing else ends the answer. The two agree, so I treat this as how the model behaves, not as a bug in llama.cpp.
 
-This ran on a Mac's CPU, with upstream's own server program, `llama-server`, and LFM3-Omni-2B at Q4_K_M. That last part names how the model file is compressed, and [another post](/blog/how-big-is-a-q4-k-m-file/) is about it. I ran one question per seed: seeds 13 to 212, each with and without the trained prompt. That is 400 replies. Another 200, seeds 213 to 312 both ways, came later as a check. In all, 10 of 600 lost their place. That is about 1.6%, or one reply in sixty ([F167](https://github.com/whyisitworking/llama-bro/blob/275ef9382e24d51b82ed3ebeb0863260357df36d/docs/research/findings.md#f167)).
+## Counting it: 600 answers
 
-Not all ten played on for minutes. The [table of results from that run](https://github.com/whyisitworking/llama-bro/blob/275ef9382e24d51b82ed3ebeb0863260357df36d/research/voice/tail-guard-sweep.md#result) counts a runaway as a reply with over 80 s of audio, and 6 of the ten were that: one reply in a hundred. The other 4 lost their place and then ended by themselves.
+One bad answer does not say how often this happens. To find out, I asked the same question again and again.
+
+There is a catch. Ask an AI model the same question twice and you get two different answers, because it makes some of its choices at random. Engineers control that with a number called a seed. The same seed gives the same answer, every time. So a seed works like a ticket number for one particular answer: I can come back to it later and play it again exactly.
+
+I collected 400 answers that way first. Later I collected 200 more, as a check. This ran on a Mac, not a phone.
+
+In all, 10 of the 600 answers broke. That is about 1.6%, or one answer in sixty ([the full record](https://github.com/whyisitworking/llama-bro/blob/275ef9382e24d51b82ed3ebeb0863260357df36d/docs/research/findings.md#f167)).
+
+Not all ten played on for minutes. The [table of results](https://github.com/whyisitworking/llama-bro/blob/275ef9382e24d51b82ed3ebeb0863260357df36d/research/voice/tail-guard-sweep.md#result) counts an answer as a runaway if it has over 80 s of sound, and 6 of the ten were that: one answer in a hundred. The other 4 broke and then stopped by themselves.
 
 ```sketch
 kind: stack
-alt: Of 600 captioned replies, 590 were clean, 4 lost their place and then ended by themselves, and 6 ran away.
-caption: LFM3-Omni-2B at Q4_K_M on a Mac's CPU, each seed run with and without the trained prompt. Drawn to scale.
-unit: replies
+alt: Of 600 test answers, 590 were good, 4 broke off and then stopped by themselves, and 6 broke off and never stopped.
+caption: 600 spoken answers to the same question, on a Mac. Drawn to scale, so the bad ones are the thin slice at the end.
+unit: answers
 parts:
-  - { label: Clean, value: 590, tone: soft }
-  - { label: Lost their place then ended, value: 4, tone: cool }
-  - { label: Ran away, value: 6, tone: warm }
+  - { label: Good, value: 590, tone: soft }
+  - { label: Broke then stopped, value: 4, tone: cool }
+  - { label: Never stopped, value: 6, tone: warm }
 ```
 
-## What gives a lost reply away
+## Telling a broken answer from a good one
 
-To stop a lost reply, something has to notice it. The model itself gave no warning: it was no less sure of each sound it picked when it was lost. In the same trace of two seeds, the probability of its top choice of audio code was 0.22 to 0.29 in the clean reply and in the runaway alike.
+To cut a broken answer off, something has to notice that it is broken.
 
-The audio gave it away. Every clean reply had both of these, and every failure lacked at least one:
+The first place I looked was inside the model. Perhaps something inside it would show that it was in trouble when it was producing noise. Nothing did. Inside, the runaway looked the same as the good answer.
 
-- **Quiet.** After its text ended, no clean reply fell quiet for 3 s. Failures fell silent within seconds of losing their place.
-- **Length.** Clean replies used at most 0.37 s of audio for each token of caption, with a median of 0.28. The failures that did not fall silent ran long.
+The sound itself gave it away. Two things were true of every good answer, and every broken one failed at least one of them.
+
+- **A good answer never went quiet for long.** Once its caption had finished, no good answer was quiet for as long as 3 s. Broken answers fell silent within seconds of breaking.
+- **A good answer's sound was never much longer than its words.** A model works in small pieces of text, each roughly a word or part of a word. Good answers used at most 0.37 s of sound for each piece of their caption, and typically 0.28 s. The broken answers that did not fall silent ran long.
 
 ## The guard
 
-The guard is a small check that listens to a spoken reply and ends it if the model has lost its place. It does not change what the model says and it does not touch the caption. It only decides that the sound has gone on past the reply, and stops it there.
+The guard is a small piece of code that listens to every spoken answer and ends it if it hears either of those two signs. It does not change what the model says, and it does not touch the caption. It only decides that the sound has gone on past the end of the answer, and stops it there.
 
-It starts watching when the caption ends, because the failure counted here begins after that. From then on it applies the two signs above as two rules:
+It starts listening once the caption has finished, because that is where this fault shows up. From then on it has two rules.
 
-- **The quiet rule.** End the speech after 3 s of near-silence. Near-silence means audio frames whose average loudness (RMS) is under 0.004.
-- **The length rule.** End the speech when the reply has used more than 5 audio frames for each token of caption, plus 13. Five frames is 0.4 s a token, just above the 0.37 s that was the most any clean reply used.
+- **The quiet rule.** If there are 3 s of near-silence, end the answer.
+- **The length rule.** If the sound has run longer than the caption's words can explain, end the answer. The limit is 0.4 s of sound for each piece of the caption, plus about a second. That is just above the 0.37 s that was the most any good answer used.
 
 Either rule is enough.
 
 ```sketch
 kind: flow
-alt: Once the reply's text has ended, the guard ends the speech if it hears 3 seconds of near-silence, or if the reply has used more than 5 frames per text token plus 13.
+alt: Once the caption has finished, the guard ends the answer if it hears 3 seconds of near-silence, or if the sound has run longer than the caption's words can explain.
 steps:
-  - { label: The text ends, note: Both rules apply only after this }
-  - { label: "Quiet for 3 s, or too long", note: "Too long is over 5 frames per text token, plus 13", tone: warm }
-  - { label: The guard ends the speech }
+  - { label: The caption finishes, note: The guard starts listening here }
+  - { label: "3 s of quiet, or far too long", note: Either sign is enough, tone: warm }
+  - { label: The guard ends the answer }
 ```
 
-A rule tuned on a set of replies will always look good on that same set. So I chose the thresholds on the first 400 replies and tested them on the 200 fresh ones, which the rules had never seen. Across all 600 the guard stops all 10 failures and no clean reply. Seed 111 would have played 145 s of audio. The guard ends it at 34.4 s.
+Did it work? There is a trap here. Rules that are tuned on a set of answers will always look good on that same set. So I set the limits using the first 400 answers and tested them on the other 200, which the rules had never seen.
+
+Across all 600, the guard ended all 10 broken answers and no good one. One runaway, seed 111, would have played 145 s of sound. The guard ends it at 34.4 s.
 
 ```sketch
 kind: bars
-alt: Seed 111 would have played 145 seconds of audio. With the guard it ends at 34.4 seconds.
-caption: One runaway reply, seed 111, on the Mac.
+alt: One runaway would have played 145 seconds of sound. With the guard it ends at 34.4 seconds.
+caption: One runaway answer, seed 111, on the Mac.
 unit: s
 bars:
   - { label: Without the guard, value: 145 }
   - { label: With the guard, value: 34.4, tone: warm }
 ```
 
-## Where the guard lives
+## Trying it on a real phone
 
-The guard could have lived in Llama Bro's own code: in the SDK, the library a developer puts in their own app, in the part that runs a voice conversation. I put it one layer down instead, inside llama.cpp, in the code that produces this model's speech. It is one of Llama Bro's patches to llama.cpp, number 0008. That way everything that asks the engine for speech gets the guard, not only the voice conversation ([D96](https://github.com/whyisitworking/llama-bro/blob/275ef9382e24d51b82ed3ebeb0863260357df36d/docs/decisions.md#d96)). When a rule fires, the guard turns the next frame into the end-of-audio frame, the same signal the model would have given, and ends the reply. The caption is already complete by then. Ending the reply matters: when I only forced the end code and let the model continue, it started a new stretch of text and audio and looped silently until the context was full.
+The limits came from a Mac, and Llama Bro runs on phones. So I repeated a small version of the test on a OnePlus 13: twenty answers, seeds 1 to 20 ([the record](https://github.com/whyisitworking/llama-bro/blob/275ef9382e24d51b82ed3ebeb0863260357df36d/docs/research/findings.md#f171)).
 
-The cost is one more place where Llama Bro's llama.cpp differs from upstream, and I have to carry each of those forward as upstream changes. Clean replies do not pay for it. With the patch, seeds 13 and 50 give the same audio as without it, byte for byte.
+All twenty ended. The guard stepped in once, on seed 4, by the length rule. Its caption was complete. I listened to it: the voice said the whole caption, then went wrong, and the guard cut it off.
 
-## On the phone
-
-The thresholds came from a Mac, and Llama Bro runs on phones. So I repeated a small version of the test on a OnePlus 13, on its NPU, the chip in the phone that is built for running neural networks. I ran twenty captioned replies, seeds 1 to 20, each from a freshly started server ([F171](https://github.com/whyisitworking/llama-bro/blob/275ef9382e24d51b82ed3ebeb0863260357df36d/docs/research/findings.md#f171)). All twenty ended. The guard ended one of them, seed 4, on the length rule: 274 frames for 52 text tokens, where the limit is 273. Its caption was whole. I heard it speak the caption, then lose its place until the guard cut in.
-
-The other nineteen spoke 0.30 to 0.43 s of audio per caption word. A word is often more than one token, so that is not the same measure as the 0.37 s a token above. The longest ran 20.9 s and was clear and steady to its end. One failure in 20 is above the Mac's 1.6%, but with so few seeds that is within chance.
+The other nineteen ended by themselves. I listened to the longest, 20.9 s, and it was clear and steady to its end. One bad answer in 20 is more often than the Mac's 1.6%, but with only twenty tries that can be chance.
 
 ## Other voices and languages
 
-One English question, one female voice and one level of compression (quantisation) is a narrow base. So I replayed the guard over 500 new replies on the Mac, 100 seeds each ([F173](https://github.com/whyisitworking/llama-bro/blob/275ef9382e24d51b82ed3ebeb0863260357df36d/docs/research/findings.md#f173)). I did not listen to these. whisper.cpp, a speech-to-text program, wrote down each stopped reply twice: the whole reply, and the reply up to where the guard stopped it. Comparing the two shows what a stop removed.
+Everything so far was in English, with one female voice and one version of the model file. That is a narrow test. So I ran the guard over 500 more answers on the Mac, 100 each for five other setups ([the record](https://github.com/whyisitworking/llama-bro/blob/275ef9382e24d51b82ed3ebeb0863260357df36d/docs/research/findings.md#f173)).
 
-- **English, male voice:** no runaway and no stop.
-- **English, Q8_0** (a larger, less compressed file of the same model): no runaway. Two replies were stopped, both already going wrong: one was looping, the other was at its garbled last sentence.
-- **Spanish:** 11 of 100 ran away, against 6 of the 600 in English. The guard stopped all 11, ten of them at 16 to 58 s. The last was stopped at 115 s. Its caption itself looped, for 181 words, so the length limit was far away, and its garbled speech stayed loud. The guard stopped 9 more Spanish replies, all on speech that had already gone wrong. The most any of those stops removed was 4 caption words, after a loop.
-- **German:** replies were one sentence, about 10 s, and never ran away. Four were stopped on the quiet rule. Two of those lost a last "bitte", said after a 3 s pause.
-- **Japanese:** every reply read the misheard question back, 49 of 100 ran away, and the guard ended 98 of 100. The speech was unintelligible, stopped or not.
+I did not listen to these. Instead a program called whisper.cpp, which turns speech into text, wrote down each answer the guard had stopped: once in full, and once only up to the stop. Comparing the two shows what the guard cut off.
 
-So the guard cut no clean reply early, beyond the two German replies that lost a last word. I tried a looser length rule. At 6 frames per token it spares 3 of those 9 other Spanish stops, and it misses two of the failures in the English 600. The thresholds stayed.
+With a male English voice, and with a larger copy of the same model, no answer ran away and the guard cut off nothing good. In Spanish the fault was far more common, 11 answers in 100, and the guard stopped every one. In German the guard stopped four answers after long pauses, and two of those lost their last word. In Japanese the model's speech could not be understood at all, with or without the guard. The full results are in the details at the end.
 
-## What is still open
+So the guard cut no good answer short, beyond the two German ones that lost a last word. I also tried a more lenient length rule. It spared 3 of the Spanish answers the guard had stopped, but it missed two of the broken answers in the English 600. I kept the stricter one.
 
-The guard bounds the failure. It does not fix it. The model still loses its place, and a listener still hears some quiet or noise before the reply ends.
+## What the guard does not fix
 
-A reply whose caption loops gets past the length rule, as the Spanish one did: the caption keeps growing, so the audio never looks too long for it. A maximum reply length is the bound for that.
+The guard limits the damage. It does not remove the cause. The model still breaks off about as often, and a listener still hears a little quiet or noise before the guard ends the answer.
 
-If you use the voice mode in your own app, the SDK sets nothing in the conversation for you. Send a voice, a language, an instruction to answer, and a cap on the reply's length. This is the snippet from the SDK's guide:
+An answer whose caption keeps repeating gets past the length rule, as the Spanish one did. The backstop for that is a maximum length for any answer.
+
+The limits are this one model's. Another model needs its own measurements. As measured, the voice feature is fit for English and Spanish only: the model's German, French, Japanese and Chinese speech can barely be understood, whatever the guard does. And the phone test is twenty answers on one phone, in English only.
+
+## The details, for engineers
+
+Everything above is the whole story. This section is the exact figures, for anyone who wants to check the work or build on it.
+
+- **Tokens and context.** The small pieces a model works in are called tokens, and the room it has for one conversation is its context. In the first test the context was 4,096 tokens.
+- **The 600 answers.** Seeds 13 to 212, each with and without the trained instruction, which is "Respond with interleaved text and audio." That is the first 400. Seeds 213 to 312, both ways, are the other 200. The fault did not depend on how busy the computer was.
+- **The conversation.** Llama Bro's voice feature uses llama.cpp's own `/v1/realtime` conversation, with text and audio both on. The model writes its text ahead of its speech. After the text ends it produces audio alone, in frames of 80 ms, until one frame samples the end-of-audio code.
+- **The two answers I traced.** Seed 13 was the good one and seed 111 the runaway. Each step is one 80 ms frame. The end code's probability reached 0.98 in the good answer and stayed under 0.03 in the runaway. Besides that, I checked how sure the model was of each audio code it picked. Its top choice had a probability of 0.22 to 0.29 in both.
+- **The program.** Upstream's `llama-server`, meaning the server from the original llama.cpp project with none of my changes, at build b12479, on a Mac's CPU. The model file was LFM3-Omni-2B at Q4_K_M, which names how the file is compressed ([a post about that](/blog/how-big-is-a-q4-k-m-file/)).
+- **The quiet rule, exactly.** 3 s of frames whose loudness (RMS) is under 0.004.
+- **The length rule, exactly.** More than 5 frames for each text token, plus 13. Five frames is 0.4 s a token.
+- **The lenient rule I rejected.** 6 frames for each token.
+- **The phone.** The NPU of a OnePlus 13, the chip in the phone built for running AI models, with a freshly started server for each answer. Seed 4 used 274 frames for 52 text tokens, where the limit is 273. The other nineteen spoke 0.30 to 0.43 s of audio per caption word. A word is often more than one token, so that is not the same measure as the 0.37 s above.
+- **More on the languages.** In Spanish, ten runaways were stopped at 16 to 58 s, and the last one's caption repeated for 181 words while its garbled speech stayed loud. The four German stops were on the quiet rule.
+- **The five other setups, in full.** The larger copy of the model is the one called Q8_0 below.
+  - **English, male voice:** no runaway, and the guard stopped nothing.
+  - **English, Q8_0** (a larger, less compressed copy of the same model): no runaway. The guard stopped two answers, and both were already going wrong: one was repeating itself, the other was at a garbled last sentence.
+  - **Spanish:** 11 of 100 ran away, against 6 of the 600 in English. The guard stopped all 11, ten of them within a minute. The last took 115 s, because its caption itself kept repeating, so the sound never looked too long for its words. The guard also stopped 9 more Spanish answers, all of which had already gone wrong. The most it cut from any of those was 4 words.
+  - **German:** answers were one sentence, about 10 s, and never ran away. The guard stopped four after a long pause. Two of those lost a last word, "bitte", which the model said after pausing for 3 s.
+  - **Japanese:** the model did not answer the question. It misheard it and repeated it back. 49 of 100 ran away, and the guard ended 98 of 100. The speech could not be understood, stopped or not.
+- **Where the guard lives.** It could have lived in Llama Bro's SDK, the library a developer puts in their own app. I put it inside llama.cpp instead, in the code that produces this model's speech, as one of Llama Bro's changes to llama.cpp (patch 0008). That way everything that asks for speech gets it, not only the voice conversation ([the decision](https://github.com/whyisitworking/llama-bro/blob/275ef9382e24d51b82ed3ebeb0863260357df36d/docs/decisions.md#d96)).
+- **How it ends an answer.** It turns the next frame into the end-of-audio frame and ends the response, whose text is already complete. Forcing the end code alone was not enough: left to continue, the model started a new stretch of text and audio and looped silently until the context was full.
+- **What it costs.** One more place where Llama Bro's llama.cpp differs from the original, to be carried forward as the original changes. Good answers are untouched: with the patch, seeds 13 and 50 give the same audio as without it, byte for byte.
+
+If you use the voice feature in your own app, the SDK sets nothing in the conversation for you. Send a voice, a language, an instruction to answer, and a cap on the answer's length. This is the snippet from the SDK's guide:
 
 ```kotlin
 val voice = model.voiceSession {
@@ -161,8 +199,6 @@ val voice = model.voiceSession {
 }
 ```
 
-That snippet does not send the prompt the model was trained on. Llama Bro's demo app, the ready-made app that comes with the SDK, does: it puts "Respond with interleaved text and audio." on its own line ahead of its answering instruction ([D189](https://github.com/whyisitworking/llama-bro/blob/275ef9382e24d51b82ed3ebeb0863260357df36d/docs/decisions.md#d189)).
+That snippet does not send the instruction the model was trained with. Llama Bro's demo app, the ready-made app that comes with the SDK, does: it puts "Respond with interleaved text and audio." on its own line ahead of its answering instruction ([the decision](https://github.com/whyisitworking/llama-bro/blob/275ef9382e24d51b82ed3ebeb0863260357df36d/docs/decisions.md#d189)).
 
-The thresholds are LFM3-Omni-2B's. Another model needs its own measurement. As measured, the voice mode is fit for English and Spanish only: in this mode the model's German, French, Japanese and Chinese speech is barely intelligible, whatever the guard does. The phone check is twenty replies on one phone, and no language but English has been run on it.
-
-The guard's code (patch 0008) and the scripts that ran these tests are in the [Llama Bro repo](https://github.com/whyisitworking/llama-bro).
+The guard's code and the scripts that ran these tests are in the [Llama Bro repo](https://github.com/whyisitworking/llama-bro).

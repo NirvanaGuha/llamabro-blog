@@ -17,43 +17,56 @@ Say "like LM Studio" as a comparison only: Llama Bro is not made by, or connecte
 
 ## Who is reading
 
-1. **An engineering manager or founder** deciding whether to hire or contract someone for on-device AI. They want to see
-   judgement: what was measured, what broke, what was decided and why.
+In this order. When they pull in different directions, the first reader wins.
+
+1. **Someone curious who knows nothing about AI.** They own a phone and have used a chatbot. They have never heard of a
+   token, a model file or llama.cpp, and they should not need to. If they cannot follow a post, the post has failed,
+   however accurate it is. The whole point of this blog is to be approachable.
 2. **An Android or mobile engineer** who wants to ship a local model and has hit a wall. They want the fix and the reason.
-3. **Someone curious about local LLMs** who has never built for a phone. They should never be lost for more than a
-   sentence.
+3. **An engineering manager or founder** deciding whether to hire or contract someone for on-device AI. They want to see
+   judgement: what was measured, what broke, what was decided and why.
 
-Write for the third reader's vocabulary and the first reader's standards.
+Being clear to the first reader is what impresses the other two. Nobody is impressed by a post they had to decode.
 
-## Assume nothing
+## Plain words, always
 
-The reader has never opened the Llama Bro repo and may never have run a model themselves. A post that only makes sense
-to someone who has read the project's notes has failed, however accurate it is. So:
-
-- **Say what the post is about before anything else happens.** In the first two or three sentences: what Llama Bro is
-  (one clause, with a link to `/projects/llama-bro/`), what part of it this post concerns, and what went wrong or what
-  was found. Then the concrete symptom or number.
-- **Introduce every named thing by what it is.** "The guard", "the fit check", "the sweep", "patch 0008" are names from
-  the repo. The first time one appears, say what it is, what it does and why it exists, in plain words. A reader should
-  be able to answer "what is the guard?" from one paragraph of the post.
-- **Explain a term the first time it is used**, in a clause, not a glossary. Use these explanations, so every post
-  says the same thing:
-  - *llama.cpp*: the open-source engine that runs the model. Llama Bro is built on it.
-  - *token*: the piece of text a model reads and writes, about a word or part of one.
-  - *context*: the model's working memory, counted in tokens: everything it can see at once.
-  - *weights* or *parameters*: the numbers that make up the model. "4B" means four billion of them.
-  - *quantisation* (Q4_K_M, Q8_0): storing each weight in fewer bits, so the file is smaller.
-  - *CPU, GPU, NPU*: three chips in the phone that can run a model. The NPU is the one built for neural networks.
-  - *upstream*: the original llama.cpp project, as opposed to Llama Bro's copy of it.
+- **Say what a person would see or hear.** Not "the model lost its place", but "the voice stops partway through its
+  sentence, and what comes out instead is noise". Not "the app was killed", but "the app closes in the middle of a chat".
+  If a phrase only makes sense to someone who already knows what happened, it is jargon, even when every word in it is
+  ordinary. Phrases coined in the repo's notes ("lost its place", "runaway", "warm cache", "fits") are the usual culprits:
+  define each by what a person would observe, or do not use it.
+- **Use the everyday word.** Answer, not response. Room or memory, not context. Compressed, not quantised. Instruction,
+  not prompt. Original llama.cpp, not upstream. Where the technical word is the one a reader will meet elsewhere, give it
+  once, after the plain one: "the small pieces a model works in, called tokens".
+- **Say what the post is about before anything else happens.** In the first paragraph: what Llama Bro is (one clause,
+  with a link to `/projects/llama-bro/`), what a person does with the part this post concerns, and what went wrong or
+  what was found, as that person would experience it.
+- **Breakdowns have three layers**, so every reader can stop when they have enough:
+  1. The opening and a section called "The short version": three to five bullets a newcomer can repeat to a friend,
+     with no technical term in them.
+  2. The story, in plain words, with the numbers a person can feel: seconds, counts, gigabytes.
+  3. A last section called "The details, for engineers": exact thresholds, build numbers, patch numbers, flags, the
+     snippet. Say at its top that the story is complete without it.
+- **Introduce every named thing by what it is.** The first time "the guard" or "the fit check" appears, say what it is,
+  what it does and why it exists. A reader must be able to answer "what is the guard?" from one paragraph.
+- **One agreed explanation per term**, for when a term is needed:
+  - *llama.cpp*: a free, open-source program that does the work of running the model. Llama Bro is built on it.
+  - *token*: the small piece a model works in, roughly a word or part of one.
+  - *context*: how much of a conversation the model can hold at once, counted in tokens.
+  - *weights* or *parameters*: the numbers a model is made of. "4B" means four billion of them.
+  - *quantisation* (Q4_K_M, Q8_0): compressing a model by storing each of its numbers in fewer bits.
+  - *CPU, GPU, NPU*: three chips in a phone that can run a model. The NPU is the one built for AI.
   - *patch*: a small change Llama Bro makes to llama.cpp's code.
-  - *seed*: the number that fixes a model's random choices, so the same seed gives the same reply again.
+  - *seed*: a number that fixes a model's random choices, so the same seed gives the same answer again.
 - **Give the reason, not only the fact.** Why the number matters to someone holding the phone. Why the obvious fix was
-  not taken. What would have happened otherwise.
-- **Finding and decision numbers (F167, D96) are links for the curious, never part of the sentence's meaning.** The
-  sentence must read complete without them.
+  not taken. If the repo does not say why, say that it does not, and do not invent a reason.
+- **Record numbers (F167, D96) never appear in a sentence.** Link the words: "[the full record](…)".
+- **Titles and descriptions are plain too.** They are the first thing a newcomer reads. "Why a 2.83 GB AI model took
+  5.5 GB of a phone's memory", not "What happens when llama.cpp loads a model". No model names, file formats or
+  project terms in a title unless the post is only for engineers.
 - **Keep the exactness.** Being plain is not being vague. The numbers, the phone and the limits stay.
 
-The test: could someone who has never seen the repo retell this post to a friend, including what each named thing is?
+The test, sentence by sentence: could someone who knows nothing about AI say this sentence back in their own words?
 
 ## What it sounds like
 
