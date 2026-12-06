@@ -13,7 +13,7 @@ and fact-check posts, make a short video for each, and send them out.
 
 | Path | What |
 |---|---|
-| `src/content/posts/`, `benchmarks/`, `benchmark-notes/`, `apps/` | Everything the site publishes. One file each. |
+| `src/content/posts/`, `benchmarks/`, `benchmark-notes/`, `projects/` | Everything the site publishes. One file each. |
 | `src/site.config.ts` | Name, links, services, navigation. |
 | `media-house/config.json` | The source repo, the publishing days, which channels are on. |
 | `media-house/voice.md` | How the blog sounds. Read before writing anything a reader will see. |

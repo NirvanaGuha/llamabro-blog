@@ -4,28 +4,28 @@ import { render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ItemList from '../../components/ItemList.astro';
 import HireCta from '../../components/HireCta.astro';
-import { getAllItems, getApps } from '../../lib/content';
+import { getAllItems, getProjects } from '../../lib/content';
 import { href } from '../../lib/url';
 
 export async function getStaticPaths() {
-	return (await getApps()).map((app) => ({ params: { slug: app.id }, props: { app } }));
+	return (await getProjects()).map((app) => ({ params: { slug: app.id }, props: { app } }));
 }
 
 interface Props {
-	app: CollectionEntry<'apps'>;
+	app: CollectionEntry<'projects'>;
 }
 const { app } = Astro.props;
 const { data } = app;
 const { Content } = await render(app);
 
-// Writing about this app: anything carrying the app's tag.
+// Writing about this project: anything carrying its tag.
 const related = data.tag ? (await getAllItems()).filter((i) => i.tags.includes(data.tag!)).slice(0, 5) : [];
 ---
 
-<Base title={`${data.name}: ${data.tagline}`} description={data.description} og={`apps/${app.id}`} wide>
+<Base title={`${data.name}: ${data.tagline}`} description={data.description} og={`projects/${app.id}`} wide>
 	<section class="hero">
 		<p class="eyebrow">
-			<a href={href('/apps/')}>Apps</a>
+			<a href={href('/projects/')}>Projects</a>
 			<span aria-hidden="true">·</span>
 			{data.status}
 		</p>

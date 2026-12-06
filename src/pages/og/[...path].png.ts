@@ -2,11 +2,11 @@ import { readFile } from 'node:fs/promises';
 import type { APIRoute } from 'astro';
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
-import { getAllItems, getApps } from '../../lib/content';
+import { getAllItems, getProjects } from '../../lib/content';
 import { site } from '../../site.config';
 
 /**
- * Social cards. One PNG per post, benchmark report and app, plus a default,
+ * Social cards. One PNG per post, benchmark report and project, plus a default,
  * drawn at build time from the title. Nothing to design or upload by hand.
  */
 interface Card {
@@ -15,11 +15,11 @@ interface Card {
 }
 
 export async function getStaticPaths() {
-	const [items, apps] = await Promise.all([getAllItems(), getApps()]);
+	const [items, apps] = await Promise.all([getAllItems(), getProjects()]);
 	const cards: { path: string; card: Card }[] = [
 		{ path: 'default', card: { title: site.tagline, label: 'Local LLMs on mobile' } },
 		...items.map((i) => ({ path: i.og, card: { title: i.title, label: i.label } })),
-		...apps.map((a) => ({ path: `apps/${a.id}`, card: { title: `${a.data.name}: ${a.data.tagline}`, label: 'App' } })),
+		...apps.map((a) => ({ path: `projects/${a.id}`, card: { title: `${a.data.name}: ${a.data.tagline}`, label: 'Project' } })),
 	];
 	return cards.map(({ path, card }) => ({ params: { path }, props: card }));
 }

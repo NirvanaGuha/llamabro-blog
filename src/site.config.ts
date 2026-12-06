@@ -11,8 +11,8 @@ export const site = {
 
 	/** Two or three sentences for the home page and search engines. */
 	intro:
-		'I work on mobile-first inference engines: getting open models to run well on the phone in your pocket, on its NPU, ' +
-		'GPU or CPU, with nothing sent to a server. I build Llama Bro on top of llama.cpp, benchmark models on real devices, and write up what I find.',
+		'I work on getting open models to run well on the phone in your pocket, on its NPU, GPU or CPU, with nothing sent ' +
+		'to a server. I build Llama Bro, a Kotlin SDK on top of llama.cpp, benchmark models on a real phone, and write up what I find.',
 
 	/** Shown in search results and link previews for the home page. */
 	description:
@@ -50,7 +50,7 @@ export const site = {
 	nav: [
 		{ label: 'Blog', href: '/blog/' },
 		{ label: 'Benchmarks', href: '/benchmarks/' },
-		{ label: 'Apps', href: '/apps/' },
+		{ label: 'Projects', href: '/projects/' },
 		{ label: 'About', href: '/about/' },
 	],
 } as const;

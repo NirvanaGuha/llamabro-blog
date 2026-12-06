@@ -2,13 +2,13 @@
 import Base from '../layouts/Base.astro';
 import ItemList from '../components/ItemList.astro';
 import HireCta from '../components/HireCta.astro';
-import { getAllItems, getApps, getBenchmarks } from '../lib/content';
+import { getAllItems, getProjects, getBenchmarks } from '../lib/content';
 import { headline, rows } from '../lib/bench';
 import { site } from '../site.config';
 import { href } from '../lib/url';
 
 const items = (await getAllItems()).slice(0, 6);
-const apps = await getApps();
+const projects = await getProjects();
 const [latestReport] = await getBenchmarks();
 const reportStats = latestReport ? headline(rows(latestReport.data, latestReport.id)).slice(0, 3) : [];
 ---
@@ -56,15 +56,15 @@ const reportStats = latestReport ? headline(rows(latestReport.data, latestReport
 	}
 
 	{
-		apps.length > 0 && (
+		projects.length > 0 && (
 			<>
 				<div class="section-head">
-					<h2>Apps</h2>
-					<a href={href('/apps/')}>All apps →</a>
+					<h2>Projects</h2>
+					<a href={href('/projects/')}>All projects →</a>
 				</div>
 				<div class="cards">
-					{apps.map((app) => (
-						<a class="card" href={href(`/apps/${app.id}/`)}>
+					{projects.map((app) => (
+						<a class="card" href={href(`/projects/${app.id}/`)}>
 							<span class="pill accent">{app.data.status}</span>
 							<h3 class="app-name">{app.data.name}</h3>
 							<p>{app.data.tagline}</p>
@@ -87,7 +87,7 @@ const reportStats = latestReport ? headline(rows(latestReport.data, latestReport
 		letter-spacing: -0.025em;
 		line-height: 1.1;
 	}
-	/* A sheet of glass over the logo's two colours, as the app's Glass page shows its sample. */
+	/* A sheet of glass over the logo's two colours, as the demo app's Glass page shows its sample. */
 	.report-stage {
 		position: relative;
 		margin-top: 1.5rem;

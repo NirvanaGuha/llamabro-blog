@@ -106,9 +106,9 @@ const benchmarkNotes = defineCollection({
 	}),
 });
 
-/** App landing pages: Markdown files in src/content/apps/. */
-const apps = defineCollection({
-	loader: glob({ base: './src/content/apps', pattern: '**/*.{md,mdx}' }),
+/** Project landing pages: Markdown files in src/content/projects/. */
+const projects = defineCollection({
+	loader: glob({ base: './src/content/projects', pattern: '**/*.{md,mdx}' }),
 	schema: ({ image }) =>
 		z.object({
 			name: z.string(),
@@ -118,7 +118,7 @@ const apps = defineCollection({
 			platforms: z.array(z.string()).default([]),
 			builtOn: z.array(z.string()).default([]),
 			order: z.number().default(0),
-			/** Posts and benchmark reports carrying this tag are listed on the app's page. */
+			/** Posts and benchmark reports carrying this tag are listed on the project's page. */
 			tag: z.string().optional(),
 			screenshot: image().optional(),
 			links: z
@@ -128,4 +128,4 @@ const apps = defineCollection({
 		}),
 });
 
-export const collections = { posts, benchmarks, benchmarkNotes, apps };
+export const collections = { posts, benchmarks, benchmarkNotes, projects };

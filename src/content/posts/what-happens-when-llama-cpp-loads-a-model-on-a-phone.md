@@ -1,71 +1,95 @@
 ---
 title: What actually happens when llama.cpp loads a model on a phone
-description: Memory mapping, the KV cache and the operating system's opinion of your app. A walk through where the gigabytes go between tapping "load" and seeing the first token.
+description: A 2.83 GB model took 5.5 GB once it was loaded. Where the gigabytes go between tapping "load" and the first token, measured on a OnePlus 13, and what Llama Bro changed.
 pubDate: 2026-12-01
 type: breakdown
 tags: [llama.cpp, memory, Llama Bro]
+sources:
+  - docs/research/findings.md#f50
+  - docs/research/findings.md#f58
+  - docs/decisions.md#d30
+  - docs/research/findings.md#f33
+  - docs/research/findings.md#f66
+  - docs/decisions.md#d33
+  - docs/decisions.md#d34
+  - docs/decisions.md#d57
+  - docs/research/findings.md#f60
+  - sdk/README.md#context-size
+  - README.md#go-faster
+derived: []
+asides: []
 ---
 
-Most "the model won't load" bug reports on mobile are really memory accounting questions. The model is 2 GB, the phone has 8 GB, and the app still gets killed. To see why, it helps to follow the bytes.
+Qwen3.5 4B at Q4_K_M is a 2.83 GB file. Loaded on a OnePlus 13's CPU with a 4,096-token context, it took about 5.5 GB of the phone's memory. Nothing had gone wrong. That is what llama.cpp's defaults do on this phone, and following the bytes shows why.
 
-## The file is the data structure
+## The weights were in memory twice
 
-A GGUF file is laid out so that it can be used in place. There is a header, a block of key-value metadata (architecture, tokenizer, hyperparameters), a table describing each tensor, and then the tensor data itself, padded to an alignment boundary.
+By default llama.cpp does not read a model file into memory. It maps it: the file's pages become part of the process, and the operating system pulls them in from storage as they are touched.
 
-That alignment is the important part. Because tensors start at predictable, aligned offsets, llama.cpp does not need to read the weights into freshly allocated memory. By default it memory-maps the file and points its tensors straight at the mapping.
+On a phone's CPU, the next step undoes the saving. The CPU backend repacks most of the weights into its own buffers, in a layout it can run faster. To do that it reads every mapped page. Those pages then stay resident beside their copy, although nothing reads them again.
 
-```cpp
-llama_model_params params = llama_model_default_params();
-params.use_mmap  = true;   // the default: map the file, don't copy it
-params.use_mlock = false;  // the default: let the OS evict pages if it needs to
+I dumped the process's memory by mapping to see it. Of the 5.5 GB, about 2.6 GB was the mapped file and 2.9 GB was the repacked copy.
+
+The mapped half is clean file cache, and the kernel can drop it. It still counts towards the figure Android's low-memory killer weighs when it picks an app to end.
+
+## Reading the file instead of mapping it
+
+llama.cpp has an option for this, `--load-mode none`. Every tensor is read into its buffer and nothing stays mapped. Its own loader suggests the option when it sees this combination.
+
+I ran the two against each other on the phone, alternating, five rounds for Qwen3.5 4B and four for Llama 3.2 3B:
+
+| | Mapped (the default) | Read (`none`) |
+| --- | --: | --: |
+| Qwen3.5 4B, memory | 5,426 to 5,494 MiB | 3,391 to 3,395 MiB |
+| Qwen3.5 4B, load time | 5.9 to 6.6 s | 7.3 to 8.2 s |
+| Llama 3.2 3B, memory | 4,363 MiB | 2,754 MiB |
+| Llama 3.2 3B, load time | 4.6 to 4.7 s | 5.5 to 5.6 s |
+
+That is 38% less memory for about a second more loading. Reading and writing speeds were the same within noise.
+
+There was a third option: keep the mapping and patch llama.cpp to unmap the copied weights once loading finishes. It kept the mapped load's speed, and it still peaked at 5.4 GB while loading. I chose `none` for Llama Bro: memory never goes above its final value, and no patch is needed.
+
+One limit: every page cache was warm in these runs. Dropping the cache needs root, so I have not measured a cold load.
+
+## The context is the other large number
+
+After the weights, the context's cache is the next large number. It is reserved when the model loads, in full on the GPU and NPU and as it fills on the CPU.
+
+It grows with the context. For a dense 3B model, the cache for a 16,384-token context is about 1.8 GB. Storing it in 8 bits takes about half the memory, so about twice the tokens fit:
+
+```kotlin
+llama.loadModel(source) { kvCacheType = KvCacheType.Q8_0 }
 ```
 
-## What mmap buys you, and what it costs
+## llama.cpp's memory check does not work on a phone
 
-With a memory-mapped model, "loading" is mostly bookkeeping. Pages of the file are pulled in from storage when something first touches them. Two consequences follow.
+llama.cpp can lower the context until the model fits. On a phone its idea of "fits" is wrong in three ways.
 
-**The load-time number can flatter you.** If the weights are not prefetched, some of the real cost moves from "load" into the first prompt evaluation. A benchmark that reports load time and first-token time separately, without saying whether the file was already in the page cache, is hard to interpret. This is why I always record whether a run was cold or warm.
+- **On the CPU**, it compares the model with total RAM, because the CPU backend reports all of it as free. On the 15.5 GB OnePlus 13 that allows about 14.5 GB.
+- **With a GPU**, it counts only the GPU's memory and assumes the rest of the system is unlimited. A phone's chips share one RAM.
+- **The NPU** reports no memory at all, so the check cannot use it.
 
-**The OS is allowed to take pages back.** Mapped weights are clean, file-backed memory: the kernel can drop them under pressure and read them again later, because the file on disk is the backup. On a desktop that is a minor detail. On a phone, where there is little or no swap for app memory, it is the difference between "slower for a moment" and "killed".
+When the check fails, llama-server logs a warning and loads the model's full training context. For Qwen3.5 that is 262K tokens.
 
-Turning on `use_mlock` pins the pages so they cannot be evicted. That gives steadier latency and removes the safety valve at the same time. On mobile I treat it as something to measure before enabling, not a default.
+The measurement underneath the check is sound. Its projection came out 110 to 425 MiB above what the phone really lost after loading and filling an 8,192-token context. So Llama Bro turns the check off, keeps the measurement, and compares it with a budget of its own.
 
-## The part that is not the file: the KV cache
+## What Android says is free
 
-Weights are the big number everyone budgets for. The KV cache is the one people forget, and unlike the weights it is ordinary allocated memory that the OS cannot quietly reclaim.
+The budget needs one number: how much memory is available. Android has an API for it, `ActivityManager.MemoryInfo.availMem`.
 
-Its size is simple arithmetic:
+On this OnePlus build it reported 3,377 MiB when the kernel's own figure, `MemAvailable`, was 8,239. The difference was mostly pools held by the GPU and NPU drivers, which the kernel can take back. I checked that it does: a 64K-context load on the NPU drained them, and Android killed nothing.
 
-```text
-kv_bytes = n_ctx × n_layers × kv_dim × 2 (keys and values) × bytes_per_element
-```
+So Llama Bro reads `MemAvailable` from `/proc/meminfo` and subtracts Android's low-memory threshold, the prompt cache, an image encoder's file if there is one, and a 512 MiB reserve for what grows during a chat. The default context is the largest that fits in what is left, up to 16,384 tokens and never below 4,096.
 
-Take a model with 32 layers and a key/value width of 1,024 per layer, stored as 16-bit floats, with a 4,096-token context:
+The reserve matters because of how this fails. When a chat grows into memory Android needs, the low-memory killer ends the whole app, with no exception to catch.
 
-```text
-4,096 × 32 × 1,024 × 2 × 2 bytes = 536,870,912 bytes = 512 MiB
-```
+## Sizing a model for a phone
 
-Half a gigabyte, before a single weight is counted, and it scales linearly with context length. Halve the context and you get a quarter of a gigabyte back. On a phone, context size is a memory setting first and a capability setting second.
+The order Llama Bro works in:
 
-## What the operating system thinks
+1. Load without mapping, so the weights are counted once.
+2. Take the kernel's available memory, not the total and not what the vendor's build reports.
+3. Subtract what will grow: the prompt cache, an image encoder, a reserve.
+4. Give the context what is left, with a ceiling.
 
-The last piece is that the phone does not let an app use "whatever is free". Both major mobile platforms enforce a per-app budget and terminate apps that exceed it, and that budget is well below the device's total RAM.
-
-How the budget is counted matters. Clean, file-backed pages (the mapped weights) are generally treated more kindly than dirty, anonymous memory (the KV cache, compute buffers, anything copied). So two configurations with the same total footprint on paper can behave very differently:
-
-- weights mapped from the file, small context: mostly reclaimable memory
-- weights copied into buffers for an accelerator, large context: mostly memory that counts in full
-
-This is also why moving layers to the GPU is not automatically a memory win. Depending on the backend, weights may need to live in memory the accelerator can address, which can change how they are counted.
-
-## A budget that works
-
-When I size a model for a device, I work through it in this order:
-
-1. Find the app's realistic memory ceiling on that device, not the RAM on the spec sheet. llama.cpp's own memory check sees all of a phone's RAM as free, which is why Llama Bro sizes the context against the memory Android reports as available.
-2. Subtract the KV cache for the context you actually need.
-3. Subtract compute buffers and the rest of your app.
-4. What is left is the room for weights. Pick the quantization that fits with margin.
-
-If step 4 comes out negative, the fix is nearly always a smaller context or a smaller model. A more aggressive quantization of the same model is usually the last thing to reach for.
+If that leaves less than 4,096 tokens, Llama Bro loads at 4,096 anyway and reports the shortfall. The check cannot see the memory Android frees by closing background apps, so it doubts models that do run. When a model is just short, a smaller prompt cache is the safe trade.

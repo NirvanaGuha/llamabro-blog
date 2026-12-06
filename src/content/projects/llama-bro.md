@@ -1,7 +1,7 @@
 ---
 name: Llama Bro
 tagline: Run open models inside your Android app.
-description: Llama Bro is a Kotlin SDK built on llama.cpp for running GGUF models on Android, on the phone's NPU, GPU or CPU, with Hugging Face downloads, typed output, tools and realtime voice. Nothing leaves the device.
+description: Llama Bro is a Kotlin SDK built on llama.cpp for running GGUF models inside Android apps, on the phone's NPU, GPU or CPU, with Hugging Face downloads, typed output, tools and realtime voice. It comes with a demo app you can install today. Nothing leaves the device.
 status: Alpha
 platforms: [Android 10+, arm64]
 builtOn: [llama.cpp]
@@ -12,7 +12,7 @@ links:
   - label: View on GitHub
     href: https://github.com/whyisitworking/llama-bro
     primary: true
-  - label: Download the demo APK
+  - label: Try the demo app
     href: https://github.com/whyisitworking/llama-bro/releases/latest/download/llama-bro-demo.apk
   - label: Maven Central
     href: https://central.sonatype.com/namespace/io.github.whyisitworking
@@ -24,7 +24,7 @@ features:
   - title: Typed output and tools
     body: Replies shaped by a Kotlin data class, and tool calls that run your functions, with an approval step for the ones that need it.
   - title: See, hear and speak
-    body: Image and audio input, transcription, and spoken conversations that answer in about a third of a second, all on the phone.
+    body: Image and audio input, transcription, and spoken conversations that answer in about a third of a second on a Snapdragon 8 Elite's NPU, all on the phone.
   - title: Your documents
     body: Embeddings, reranking and an on-device document library the model can search during a conversation.
   - title: No server
@@ -33,7 +33,7 @@ features:
 
 ## What it is
 
-Llama Bro is two things. The first is a Kotlin SDK: add it from Maven Central, load any GGUF model, and chat, call tools, read images or hold a voice conversation from your own Android app. The second is a demo chat app built on that SDK, which is the quickest way to see what a model does on your own phone.
+Llama Bro is a Kotlin SDK. Add it to an Android app from Maven Central, load any GGUF model, and the app can chat, call tools, read images, search your documents or hold a spoken conversation, with nothing sent off the phone.
 
 ```kotlin
 val llama = LlamaBro.create(context)
@@ -43,6 +43,14 @@ val chat = model.conversation()
 chat.send("Explain Kotlin coroutines in one paragraph.").collect()
 ```
 
+That is a working chat: the model downloads once from Hugging Face, loads on the NPU, the GPU or the CPU, whichever works first, and streams its reply. The SDK's guide builds [a chat screen around it in five minutes](https://github.com/whyisitworking/llama-bro/blob/main/sdk/README.md#five-minutes-a-chat-screen).
+
+## Try it before you write any code
+
+Llama Bro comes with a demo app, built on the SDK and ready to install. [Download the APK](https://github.com/whyisitworking/llama-bro/releases/latest/download/llama-bro-demo.apk) and you have a full chat app on your phone: it suggests six models that fit, searches Hugging Face, chats with streaming replies, talks, and answers from your own documents.
+
+The demo is the SDK with a full interface on top. Every model feature in it goes through the SDK's public API, so what you see there, your app can do too. Its source is in the same repository.
+
 ## Why I built it
 
 llama.cpp already has fast backends for phone hardware. Getting them to run inside a normal app, signed and shipped the normal way, is a different job, and that is the work Llama Bro does. The NPU backend, for example, ran from a shell. Llama Bro packages it so it loads in a release build with no root and no special signing.
@@ -51,7 +59,7 @@ Most of the interesting engineering has been finding what breaks on the way: a G
 
 ## Measured, with the data attached
 
-Every claim about speed comes from a benchmark run through the SDK's public API. The [benchmark reports](/benchmarks/) on this site are drawn from those runs, and the raw numbers are there to download.
+Every figure in the benchmark reports comes from a run through the SDK's public API. The [benchmark reports](/benchmarks/) on this site are drawn from those runs, and the raw numbers are there to download.
 
 ## Where it is going
 

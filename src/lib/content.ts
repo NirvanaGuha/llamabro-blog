@@ -17,8 +17,8 @@ export const getPosts = async () => (await getCollection('posts', (e) => isLive(
 export const getBenchmarks = async () =>
 	(await getCollection('benchmarks', (e) => isLive(e.data))).sort(newestFirst);
 
-export const getApps = async () =>
-	(await getCollection('apps')).sort((a, b) => a.data.order - b.data.order);
+export const getProjects = async () =>
+	(await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 
 /** One row in any listing: posts and benchmark reports share this shape. */
 export interface Item {

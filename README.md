@@ -4,7 +4,7 @@ A fast, minimal, blog-first personal site built with [Astro](https://astro.build
 
 - **Posts**: technical breakdowns, opinions and short notes
 - **Benchmark reports**: generated from a JSON file, with a chart, a sortable table and the raw data to download
-- **App pages**: a landing page per project (Llama Bro is included)
+- **Project pages**: a landing page per project (Llama Bro is included)
 - **About** and **Work with me** pages aimed at people who might hire you
 
 It also comes with a **media house**: a set of Claude Code agents that read the [Llama Bro](https://github.com/whyisitworking/llama-bro) repo, find things worth writing about, write and fact-check the posts, make a short video for each, and send them out. Run `/media-house` in Claude Code, or put it on a schedule. [How it works and how to set it up](media-house/README.md).
@@ -68,9 +68,9 @@ To add written analysis, create a Markdown file **with the same name** in `src/c
 
 If a file has a mistake (a missing field, a result pointing at a device that is not listed), the build stops and the live site stays as it was. Nothing half-broken is ever published.
 
-### An app page
+### A project page
 
-Add a Markdown file to `src/content/apps/`. See [`llama-bro.md`](src/content/apps/llama-bro.md). Posts and reports that carry the app's `tag` are listed on its page automatically.
+Add a Markdown file to `src/content/projects/`. See [`llama-bro.md`](src/content/projects/llama-bro.md). Posts and reports that carry the project's `tag` are listed on its page automatically.
 
 ### From the command line
 
@@ -85,7 +85,7 @@ npm run new -- benchmark "Small models on mid-range phones"
 ```
 
 ```bash
-npm run new -- app "My Next App"
+npm run new -- project "My Next Project"
 ```
 
 ## What runs by itself
@@ -94,7 +94,7 @@ npm run new -- app "My Next App"
 | --- | --- |
 | Deploys | Every commit to `main` is built and published. |
 | Scheduled posts | The site rebuilds once a day, so future-dated posts appear on their date. |
-| Social preview images | A card is drawn for every post, report and app from its title. |
+| Social preview images | A card is drawn for every post, report and project from its title. |
 | RSS, sitemap, `robots.txt` | Generated on every build. |
 | Dependency updates | Dependabot opens one pull request a week. If the site still builds, it is merged and deployed. Major version updates wait for you. |
 | Safety net | Posts and benchmark files are validated on every build. A broken one fails the build and leaves the live site untouched. |
@@ -126,11 +126,11 @@ src/
     posts/              blog posts (Markdown or MDX)
     benchmarks/         one JSON file per benchmark report
     benchmark-notes/    optional written analysis for a report
-    apps/               one Markdown file per app
+    projects/           one Markdown file per project
   pages/                the routes
   components/           header, footer, lists, benchmark chart and table
   styles/global.css     colours, type, spacing and the glass
-  lib/glass.ts          the glass's lens, ported from the app's shader
+  lib/glass.ts          the glass's lens, ported from the demo app's shader
 media-house/            the agents' voice guide, backlog, config and output
 .claude/                the agents and the /media-house command
 scripts/media-house/    the source feed, backlog, facts check and sender

@@ -3,7 +3,7 @@
 //
 //   npm run new -- post "Why mmap matters" --type breakdown
 //   npm run new -- benchmark "Small models on mid-range phones"
-//   npm run new -- app "My Next App"
+//   npm run new -- project "My Next Project"
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
@@ -13,8 +13,8 @@ const flag = (name, fallback) => {
 	return i >= 0 && rest[i + 1] ? rest[i + 1] : fallback;
 };
 
-if (!['post', 'benchmark', 'app'].includes(kind) || !title) {
-	console.error('Usage: npm run new -- <post|benchmark|app> "Title" [--type breakdown|opinion|note] [--date YYYY-MM-DD]');
+if (!['post', 'benchmark', 'project'].includes(kind) || !title) {
+	console.error('Usage: npm run new -- <post|benchmark|project> "Title" [--type breakdown|opinion|note] [--date YYYY-MM-DD]');
 	process.exit(1);
 }
 
@@ -83,8 +83,8 @@ A pubDate in the future publishes itself on that day.
 				2,
 			) + '\n',
 	},
-	app: {
-		path: `src/content/apps/${slug}.md`,
+	project: {
+		path: `src/content/projects/${slug}.md`,
 		body: `---
 name: ${quoted}
 tagline: What it does, in one line.
