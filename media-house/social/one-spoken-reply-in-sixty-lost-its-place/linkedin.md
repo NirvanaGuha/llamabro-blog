@@ -1,13 +1,15 @@
-One spoken reply in sixty from LFM3-Omni-2B lost its place after its text ended, and one in a hundred then played noise for minutes.
+About one spoken answer in sixty turned into noise.
 
-In its captioned voice mode the model writes its text ahead of its speech, then speaks the rest with audio alone until it samples an end-of-audio code. Sometimes that code never comes, and the audio runs until the context is full, 2 to 6 minutes.
+Llama Bro, my project, lets you talk to an AI model that runs on the phone and hear it answer. Now and then the voice stopped making sense partway through, and what came out was near-silence with bursts of noise, or babble that was not words. Sometimes it went on for 2 to 6 minutes.
 
-I ran 600 seeded replies on a Mac's CPU with upstream llama.cpp. 10 lost their place and 6 of those ran away. It was not the prompt, CPU load or my patches.
+It can last that long because the model decides for itself when an answer is finished. If it never gives that signal, nothing else stops the sound unless the app sets a limit.
 
-The model's own confidence gave no warning. The audio did. Clean replies never fell quiet for 3 s after the text ended, and never used more than 0.37 s of audio per text token. So the guard ends the speech at 3 s of near-silence, or past 5 frames per text token plus 13. Across the 600 it stops all 10 failures and no clean reply.
+I counted it over 600 test answers. 10 went wrong, and 6 of those never stopped by themselves. I fixed my setup and it still happened. The open-source program that runs the model does the same without my changes.
 
-If you are building a voice mode on this model, send a maximum reply length as well. A reply whose caption loops gets past the length rule.
+So I built a guard: a small check that listens to each answer and ends it after 3 s of near-silence, or when the sound has run too long for its words. It ended all 10 bad answers and none of the 590 good ones.
 
-The limit: the guard bounds the failure. It does not fix it. A listener still hears some quiet or noise before the reply ends.
+If you build on this model, set a maximum answer length as well.
+
+One honest limit: the guard cuts the fault short. It does not remove it. A listener still hears a little quiet or noise first.
 
 {{url}}

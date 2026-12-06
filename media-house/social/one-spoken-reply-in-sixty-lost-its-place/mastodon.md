@@ -1,3 +1,3 @@
-In 10 of 600 captioned replies, LFM3-Omni-2B lost its place after its text ended. 6 played noise until the context was full, 2 to 6 minutes. Its confidence gave no warning, but the audio did. My guard ends the speech at 3 s of near-silence, or past 5 frames per text token plus 13. It stops all 10 and no clean reply. It bounds the failure. It does not fix it.
+I built a way to talk to an AI model that runs on your phone. In 10 of 600 test answers the voice stopped making sense partway through and turned into noise. 6 of those never stopped by themselves. I added a check that listens and cuts such an answer off. It ended all 10 and none of the 590 good ones.
 
 #llamacpp #LocalLLM

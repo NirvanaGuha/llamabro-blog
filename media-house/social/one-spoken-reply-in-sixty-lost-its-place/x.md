@@ -1,11 +1,11 @@
-One spoken reply in sixty from LFM3-Omni-2B lost its place after its text ended. I counted 10 in 600 seeded replies. 6 of those played near-silence, noise or garbled speech until the context was full, 2 to 6 minutes.
+Llama Bro lets you talk to an AI model that runs on your phone. About one spoken answer in sixty went wrong: partway through, the voice stopped making sense and turned into noise. I counted 10 in 600 answers. 6 of those went on for 2 to 6 minutes.
 ---
-It was not the prompt, CPU load or my patches. Upstream llama.cpp at b12479 does the same. Liquid's reference implementation ends a reply the same way: on the end-of-audio code, with no cap but the caller's. So I treat it as the model's behaviour.
+Why minutes? The model decides for itself when an answer is finished. If it never gives that signal, nothing else stops the sound unless the app sets a limit. With my setup fixed it still happened. The open-source program underneath does the same without my changes.
 ---
-The model's own confidence gave no warning. Its top-code probability was 0.22 to 0.29 in a clean reply and in a runaway. The audio did. Clean replies never fell quiet for 3 s after the text ended, and never used more than 0.37 s of audio per text token.
+Good answers had two things in common. None went quiet for 3 s once the words shown on screen had finished. And none ran much longer than its words needed: at most 0.37 s of sound for each small piece of that text.
 ---
-So the guard ends the speech at 3 s of near-silence, or past 5 frames per text token plus 13. I chose that on 400 replies and tested it on 200 fresh ones. Across all 600 it stops all 10 failures and no clean reply. Seed 111 would have played 145 s. It ends at 34.4 s.
+So I added a guard: a check that listens to every answer and ends it at 3 s of near-silence, or when the sound has run too long for its words. Across all 600 it ended all 10 broken answers and no good one. One would have played 145 s. It ends at 34.4 s.
 ---
-The guard bounds the failure. It does not fix it. A reply whose caption loops gets past the length rule, so send a maximum reply length too.
+The guard limits the damage. It does not remove the cause, and a listener still hears a little noise before the cut. If you build on this model, set a maximum answer length too.
 
 {{url}}

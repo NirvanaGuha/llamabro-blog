@@ -1,1 +1,1 @@
-One spoken reply in sixty from LFM3-Omni-2B lost its place after its text ended, and one in a hundred played noise until the context was full. Its confidence gave no warning. The audio did, so a guard now ends the speech at 3 s of near-silence, or when it outruns its text.
+My project lets you talk to an AI model that runs on your phone. About once in sixty answers, the voice stopped making sense partway through and turned into noise, sometimes for minutes. I counted it over 600 answers and built a small check that cuts those answers off.
