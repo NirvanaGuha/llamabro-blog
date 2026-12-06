@@ -15,7 +15,8 @@ it publishes. You write in his voice, and you state nothing measured that is not
    `show <path#anchor>` any other section (run `npm run -s mh:source -- sync` first if `.cache/source/` is missing). Then the entries those cite, when they are part of the story. You may add sources you find; you may not
    use a fact you did not read there.
 4. One published post in `src/content/posts/` for the house format.
-5. `media-house/reviews/<slug>.md`, if it exists: the editor sent an earlier draft back. Fix every sentence it lists,
+5. `media-house/illustrations.md`, if the piece has an idea a picture would carry better than a sentence.
+6. `media-house/reviews/<slug>.md`, if it exists: the editor sent an earlier draft back. Fix every sentence it lists,
    from the sources it names. If the title has to change, rename the post's file to match and run
    `npm run -s mh:backlog -- set <id> slug=<new-slug> title="<new title>"`, and move the review file with it.
 
@@ -58,6 +59,9 @@ Then the piece, in the shape `voice.md` gives for its format.
 - Cite the narrowest source that holds a fact: a finding or a section, not a whole file. If a fact sits only in a
   table or file with no anchor of its own, cite the nearest heading above it. Every source you took a sentence, a
   number or a snippet from goes in `sources`, whether or not the check would notice it missing.
+- Where a picture explains it better, add an illustration: a ```` ```sketch ```` block, as `media-house/illustrations.md`
+  describes. One to three in a breakdown, at most one in a note, none where a sentence already does the job. A picture
+  shows only what the post says, and a number in it is held to the same check as a number in a sentence.
 - Do not invent a client, an employer, a conversation, a date, or a feeling. The README's "How it started" is the only
   source for his story.
 
@@ -71,9 +75,18 @@ the existing report there, with every figure copied from `BENCHMARKS.md`, plus o
 npm run -s mh:facts -- src/content/posts/<slug>.md
 ```
 
-It fails on any number in the prose that is in none of the cited sources. Fix the post, not the check: correct the
+It fails on any number in the prose or in an illustration that is in none of the cited sources. Fix the post, not the check: correct the
 number, cite the source that has it, or declare how it was derived. Never add a number to `asides` to make a
 measurement pass. Then run `npm run -s check` to confirm the site still type-checks.
+
+If the post has illustrations, draw them and look at each one:
+
+```bash
+npm run -s sketch -- src/content/posts/<slug>.md
+```
+
+It prints the image it made for each (`.cache/sketches/<slug>-<n>.png`). Read the image. If a label is cramped, cut
+words; if the picture needs explaining, it is the wrong picture.
 
 Read the piece once more as the manager in `voice.md` would. Cut every sentence that is there to sound good.
 

@@ -1,8 +1,10 @@
 // @ts-check
+import { satteri } from '@astrojs/markdown-satteri';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
 import { baseLinks } from './src/lib/base-links.mjs';
+import { SKETCH_LANG, sketchPlugin } from './src/lib/sketch/plugin.mjs';
 
 /**
  * The site URL and base path are worked out from the host's environment, so
@@ -28,6 +30,9 @@ export default defineConfig({
 	trailingSlash: 'always',
 	integrations: [mdx(), sitemap(), baseLinks()],
 	markdown: {
+		// ```sketch blocks in a post are drawn as hand-drawn illustrations, not shown as code
+		processor: satteri({ hastPlugins: [sketchPlugin] }),
+		syntaxHighlight: { type: 'shiki', excludeLangs: ['math', SKETCH_LANG] },
 		shikiConfig: {
 			themes: { light: 'github-light', dark: 'github-dark-dimmed' },
 			defaultColor: false,
@@ -51,6 +56,15 @@ export default defineConfig({
 			styles: ['normal', 'italic'],
 			subsets: ['latin'],
 			fallbacks: ['Georgia', 'serif'],
+		},
+		{
+			provider: fontProviders.fontsource(),
+			name: 'Architects Daughter',
+			cssVariable: '--font-hand',
+			weights: ['400'],
+			styles: ['normal'],
+			subsets: ['latin'],
+			fallbacks: ['Bradley Hand', 'Segoe Print', 'cursive'],
 		},
 		{
 			provider: fontProviders.fontsource(),

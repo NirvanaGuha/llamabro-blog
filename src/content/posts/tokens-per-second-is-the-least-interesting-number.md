@@ -2,6 +2,7 @@
 title: Tokens per second is the least interesting number in a mobile benchmark
 description: Generation speed is easy to measure and easy to brag about. On a phone it can hide a sixfold difference in how long the user actually waits.
 pubDate: 2026-12-04
+updatedDate: 2026-12-06
 type: opinion
 tags: [benchmarking, methodology, NPU]
 sources:
@@ -43,7 +44,27 @@ Now ask what the user experiences: a 2,000-token prompt (a document, or a long c
 | Writing the reply | 10.7 s | 7.4 s |
 | **Total wait** | **52.9 s** | **8.5 s** |
 
+```sketch
+kind: bars
+alt: The whole wait, worked out from the measured speeds, is 52.9 seconds on the CPU and 8.5 seconds on the NPU.
+caption: Qwen3.5 4B on a OnePlus 13. Worked out from the measured speeds, not timed.
+unit: s
+bars:
+  - { label: The wait on the CPU, value: 52.9 }
+  - { label: The wait on the NPU, value: 8.5, tone: warm }
+```
+
 That is a sixfold difference in the wait, from a benchmark whose headline number says 45%. On the CPU, four fifths of the time goes on reading. The figure everyone quotes describes the other fifth.
+
+```sketch
+kind: stack
+alt: Of the 52.9 seconds on the CPU, 42.2 go on reading the prompt and 10.7 on writing the reply.
+caption: Where the CPU's wait goes.
+unit: s
+parts:
+  - { label: Reading the prompt, value: 42.2, tone: warm }
+  - { label: Writing the reply, value: 10.7, tone: soft }
+```
 
 ## Reading speed is the product
 

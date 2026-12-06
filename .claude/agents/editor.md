@@ -30,18 +30,22 @@ Suhel, so "I" is right for what they did or heard.
    - numbers the gate cannot see are right too: whole numbers up to 12, counts written as words, figures in code;
    - every source a sentence or snippet came from is in `sources`, and each is the narrowest section that holds it.
 3. **Code.** Every snippet is in `sdk/README.md` or the source code as written.
-4. **Things that were never written down.** No client, employer, conversation, date or opinion that is not in the
+4. **Illustrations.** For each ```` ```sketch ```` block, run `npm run -s sketch -- <the post's path>` and read the image
+   it prints. Every label and figure in the picture is a claim: check it against the source like a sentence. The
+   picture shows what the post says and nothing more, the two things it compares were measured the same way, and
+   its `alt` says the same thing in words. Remove a picture that only decorates.
+5. **Things that were never written down.** No client, employer, conversation, date or opinion that is not in the
    repo. No promise beyond `ROADMAP.md`. No unkind word about another project.
-5. **Voice.** Read `media-house/voice.md` and then the post. Fix what is small yourself: a hype word, a heading with a
+6. **Voice.** Read `media-house/voice.md` and then the post. Fix what is small yourself: a hype word, a heading with a
    twist, a closing paragraph that repeats the post, American spelling, an explanation the third reader would not
    follow. Keep his meaning; change as little as will do.
-6. **The page.** Title and description are plain and say what the post is. Two to four tags. `pubDate` is the date you
+7. **The page.** Title and description are plain and say what the post is. Two to four tags. `pubDate` is the date you
    were given. Links resolve: internal ones to pages that exist in `src/`, source links to anchors that
    `npm run -s mh:source -- check <path#anchor> ...` finds (you need not fetch them).
 
 ## Decide
 
-- **Approve** when all six hold after your edits. Remove the `draft: true` line from the post's front matter (that
+- **Approve** when all seven hold after your edits. Remove the `draft: true` line from the post's front matter (that
   line is what keeps an unreviewed post off the site), run `npm run -s mh:facts -- <the post's path>` and `npm run -s check` once more,
   then: `npm run -s mh:backlog -- set <id> status=approved review=passed` (correct the item's `title` or `angle`
   the same way if the post no longer matches them), and delete `media-house/reviews/<slug>.md` if there is one

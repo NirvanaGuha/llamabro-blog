@@ -58,6 +58,23 @@ Your post.
 - A `pubDate` in the future **schedules** the post. It goes live by itself on that day.
 - `draft: true` keeps it off the site until you remove the line.
 
+### An illustration in a post
+
+A post can explain an idea with a hand-drawn picture, and can have several. Describe the picture in a `sketch` block and the site draws it when it is built:
+
+``````md
+```sketch
+kind: bars
+alt: Android's API reported 3,377 MiB free when the kernel reported 8,239 MiB.
+unit: MiB
+bars:
+  - { label: What Android's API reported, value: 3377 }
+  - { label: What the kernel reported, value: 8239, tone: warm }
+```
+``````
+
+There are four kinds: `equation` (ideas joined by + and =, with circles, boxes and overlapping circles), `flow` (steps in order), `bars` (amounts, to scale) and `stack` (a whole and its parts). [media-house/illustrations.md](media-house/illustrations.md) has the format for each. `npm run sketch -- src/content/posts/<file>.md` checks a post's pictures and draws them to `.cache/sketches/` so you can look before publishing.
+
 ### A benchmark report
 
 Add a JSON file to `src/content/benchmarks/`. The report page, chart, headline figures, table and download link are all generated from it. Copy [the existing report](src/content/benchmarks/six-models-npu-gpu-cpu-oneplus-13.json) as a starting point.
@@ -131,6 +148,7 @@ src/
   components/           header, footer, lists, benchmark chart and table
   styles/global.css     colours, type, spacing and the glass
   lib/glass.ts          the glass's lens, ported from the demo app's shader
+  lib/sketch/           draws the hand-drawn illustrations in posts
 media-house/            the agents' voice guide, backlog, config and output
 .claude/                the agents and the /media-house command
 scripts/media-house/    the source feed, backlog, facts check and sender

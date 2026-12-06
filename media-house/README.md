@@ -17,7 +17,7 @@ then type `/media-house`.
 | Step | Agent | What happens |
 |---|---|---|
 | 1. Mine | `idea-miner` | Pulls the latest Llama Bro repo, reads what is new (findings, decisions, releases, commits) and your requests in [`inbox.md`](inbox.md), and adds scored ideas to the backlog. |
-| 2. Write | `writer` | Takes the best idea, reads its sources in full, and writes the post in the voice set out in [`voice.md`](voice.md). |
+| 2. Write | `writer` | Takes the best idea, reads its sources in full, and writes the post in the voice set out in [`voice.md`](voice.md), with hand-drawn illustrations where a picture explains it better ([`illustrations.md`](illustrations.md)). |
 | 3. Review | `editor` | A separate agent checks every claim against the repo by hand, fixes small voice problems, and approves, sends back or rejects. |
 | 4. Video | `video-producer` | Makes a 20 to 40 second vertical clip of the post's most surprising fact with HyperFrames, in the app's glass style ([`video-style.md`](video-style.md)). |
 | 5. Distribute | `distributor` | Once the post is live, writes a native version for each channel and sends the ones it can. |
@@ -113,6 +113,7 @@ media-house/
   voice.md         how the blog sounds
   source-map.md    where the material is in the Llama Bro repo
   video-style.md   how the videos look
+  illustrations.md the hand-drawn pictures a post can carry
   inbox.md         your requests
   backlog.json     ideas and their status      (changed by npm run mh:backlog)
   ledger.json      what has been mined and sent (changed by the scripts)

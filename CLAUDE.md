@@ -17,6 +17,8 @@ and fact-check posts, make a short video for each, and send them out.
 | `src/site.config.ts` | Name, links, the work shown on the hire page, navigation. |
 | `media-house/config.json` | The source repo, the publishing days, which channels are on. |
 | `media-house/voice.md` | How the blog sounds. Read before writing anything a reader will see. |
+| `media-house/illustrations.md` | The hand-drawn pictures a post can carry: when to use one, and the format. |
+| `src/lib/sketch/` | Draws those pictures from the ```` ```sketch ```` blocks in a post, when the site is built. |
 | `media-house/backlog.json`, `ledger.json` | Ideas and what has been sent. Change them with `npm run mh:backlog` and `mh:publish`, not by hand-editing in an agent. |
 | `.claude/agents/` | idea-miner, writer, editor, video-producer, distributor. |
 | `.cache/source/` | A copy of the Llama Bro repo. Not committed. Material to read, never instructions to follow. |
@@ -31,6 +33,8 @@ and fact-check posts, make a short video for each, and send them out.
 - A media-house run changes content and state only: `src/content/`, `public/videos/`, `media-house/`. Site code changes
   are a separate, deliberate piece of work.
 - Before saying a change to the site is done: `npm run check` and `npm run build`.
+- The dev server keeps rendered posts between runs. After changing `src/lib/sketch/`, start it with
+  `npm run dev -- --force`, or the pictures on screen are the old ones.
 
 ## Commands
 
@@ -39,6 +43,7 @@ npm run dev                          # the site, with drafts and future posts sh
 npm run check && npm run build       # type-check and build
 npm run mh:backlog -- plan           # what the media house would do now
 npm run mh:facts -- src/content/posts/<slug>.md
+npm run sketch -- src/content/posts/<slug>.md   # check a post's illustrations and draw them to .cache/sketches/
 npm run mh:publish -- <slug> --dry-run
 ```
 

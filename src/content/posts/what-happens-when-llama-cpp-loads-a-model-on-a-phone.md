@@ -2,6 +2,7 @@
 title: What actually happens when llama.cpp loads a model on a phone
 description: A 2.83 GB model took 5.5 GB once it was loaded. Where the gigabytes go between tapping "load" and the first token, measured on a OnePlus 13, and what Llama Bro changed.
 pubDate: 2026-12-01
+updatedDate: 2026-12-06
 type: breakdown
 tags: [llama.cpp, memory, Llama Bro]
 sources:
@@ -29,6 +30,16 @@ By default llama.cpp does not read a model file into memory. It maps it: the fil
 On a phone's CPU, the next step undoes the saving. The CPU backend repacks most of the weights into its own buffers, in a layout it can run faster. To do that it reads every mapped page. Those pages then stay resident beside their copy, although nothing reads them again.
 
 I dumped the process's memory by mapping to see it. Of the 5.5 GB, about 2.6 GB was the mapped file and 2.9 GB was the repacked copy.
+
+```sketch
+kind: stack
+alt: Of the 5.5 GB the loaded model took, about 2.6 GB was the mapped file and about 2.9 GB was the repacked copy of the same weights.
+caption: Qwen3.5 4B loaded on a OnePlus 13's CPU. The same weights, held twice.
+unit: GB
+parts:
+  - { label: The mapped file, value: 2.6, tone: soft }
+  - { label: The repacked copy, value: 2.9, tone: warm }
+```
 
 The mapped half is clean file cache, and the kernel can drop it. It still counts towards the figure Android's low-memory killer weighs when it picks an app to end.
 
@@ -77,9 +88,37 @@ The measurement underneath the check is sound. Its projection came out 110 to 42
 
 The budget needs one number: how much memory is available. Android has an API for it, `ActivityManager.MemoryInfo.availMem`.
 
-On this OnePlus build it reported 3,377 MiB when the kernel's own figure, `MemAvailable`, was 8,239. The difference was mostly pools held by the GPU and NPU drivers, which the kernel can take back. I checked that it does: a 64K-context load on the NPU drained them, and Android killed nothing.
+On this OnePlus build it reported 3,377 MiB when the kernel's own figure, `MemAvailable`, was 8,239.
+
+```sketch
+kind: bars
+alt: Android's availMem reported 3,377 MiB when the kernel's MemAvailable was 8,239 MiB, on the same phone.
+caption: Two answers to "how much memory is free", on one OnePlus 13.
+unit: MiB
+bars:
+  - { label: What Android's API reported, value: 3377 }
+  - { label: What the kernel reported, value: 8239, tone: warm }
+```
+
+ The difference was mostly pools held by the GPU and NPU drivers, which the kernel can take back. I checked that it does: a 64K-context load on the NPU drained them, and Android killed nothing.
 
 So Llama Bro reads `MemAvailable` from `/proc/meminfo` and subtracts Android's low-memory threshold, the prompt cache, an image encoder's file if there is one, and a 512 MiB reserve for what grows during a chat. The default context is the largest that fits in what is left, up to 16,384 tokens and never below 4,096.
+
+```sketch
+kind: equation
+alt: The memory the kernel says is available, minus Android's low-memory threshold, minus the prompt cache, minus a 512 MiB reserve, is what the context may use.
+caption: An image encoder's file comes off as well, when the model has one.
+parts:
+  - { shape: box, inside: Available, label: What the kernel says is available }
+  - "-"
+  - { shape: box, inside: Threshold, label: Android's low-memory threshold, labelAt: bottom, tone: soft }
+  - "-"
+  - { shape: box, inside: Prompt cache, tone: soft }
+  - "-"
+  - { shape: box, inside: 512 MiB, label: A reserve for what grows during a chat, labelAt: bottom, tone: soft }
+  - "="
+  - { shape: box, inside: Context, label: "The largest that fits, up to 16,384 tokens", tone: cool }
+```
 
 The reserve matters because of how this fails. When a chat grows into memory Android needs, the low-memory killer ends the whole app, with no exception to catch.
 

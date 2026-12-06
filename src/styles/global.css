@@ -27,6 +27,8 @@
 	--sans: var(--font-figtree), system-ui, sans-serif;
 	--serif: var(--font-source-serif), Georgia, serif;
 	--mono: var(--font-geist-mono), ui-monospace, monospace;
+	--hand: var(--font-hand), 'Bradley Hand', 'Segoe Print', cursive;
+	--sk-wash: 0.5;
 	--measure: 44rem;
 	--bar-height: 4.5rem;
 	color-scheme: light;
@@ -47,6 +49,7 @@
 	--rim: 0.22;
 	--glass-edge: rgb(255 255 255 / 0.1);
 	--glass-shadow: rgb(0 0 0 / 0.5);
+	--sk-wash: 0.45;
 	color-scheme: dark;
 }
 
@@ -477,6 +480,77 @@ a.card:active {
 	font-size: 0.8rem;
 	font-weight: 500;
 	color: var(--muted);
+}
+
+/*
+ * Hand-drawn illustrations in posts: a ```sketch block, drawn by src/lib/sketch when the site is built.
+ * Each piece of a picture is its own <svg>, so a wide one wraps on a narrow screen.
+ */
+.sketch {
+	margin: 2.2em 0;
+}
+.sketch-art {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	/* a unit's baseline is the centre line of its shapes, so every row lines up on it */
+	align-items: baseline;
+	row-gap: 0.6rem;
+}
+.sketch-unit {
+	flex: none;
+	max-width: 100%;
+	font-size: 0;
+	line-height: 0;
+	white-space: nowrap;
+}
+.sketch-art svg {
+	max-width: 100%;
+	height: auto;
+	overflow: visible;
+}
+.sketch figcaption {
+	margin-top: 0.7rem;
+	text-align: center;
+	font-family: var(--sans);
+	font-size: 0.9rem;
+	line-height: 1.5;
+	color: var(--muted);
+}
+.sk-ink {
+	fill: none;
+	stroke: var(--fg);
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.sk-fill {
+	stroke: none;
+}
+.sk-warm {
+	fill: var(--brand-orange);
+	fill-opacity: var(--sk-wash);
+}
+.sk-cool {
+	fill: var(--brand-violet);
+	fill-opacity: var(--sk-wash);
+}
+.sk-soft {
+	fill: var(--fg);
+	fill-opacity: 0.1;
+}
+.sk-dim {
+	fill-opacity: 0.22;
+}
+.sk-text {
+	font-family: var(--hand);
+	font-size: 15px;
+	line-height: 1;
+	fill: var(--fg);
+}
+.sk-note {
+	font-size: 13px;
+	fill: var(--muted);
 }
 
 /* Syntax highlighting: two Shiki themes, switched by the page theme. */

@@ -22,9 +22,13 @@ if (!existsSync(join(sourceDir, '.git'))) fail('No local copy of the source yet.
 
 const NUMBER = /\d[\d,]*(?:\.\d+)?/g;
 const plain = (n) => n.replace(/,/g, '').replace(/\.$/, '');
-/** Prose only: no code, links' addresses, HTML or front matter. */
+/**
+ * Prose only: no code, links' addresses, HTML or front matter. An illustration (a ```sketch block)
+ * is kept, because the words and figures in it are shown to the reader like any sentence.
+ */
 const prose = (body) =>
 	body
+		.replace(/^```sketch[^\n]*\n([\s\S]*?)^```[ \t]*$/gm, '\n$1')
 		.replace(/```[\s\S]*?```/g, ' ')
 		.replace(/`[^`\n]*`/g, ' ')
 		.replace(/\]\([^)]*\)/g, ']')
