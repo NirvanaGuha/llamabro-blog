@@ -212,10 +212,11 @@
 				"docs/research/findings.md#f49"
 			],
 			"score": 7.5,
-			"status": "idea",
+			"status": "approved",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"review": "passed"
 		},
 		{
 			"id": "i012",
@@ -495,7 +496,7 @@
 		{
 			"id": "i027",
 			"slug": "a-library-s-request-types-should-be-built-to-grow",
-			"title": "A library's request types should be built to grow",
+			"title": "Adding one option to a software kit should not break every app that uses it",
 			"angle": "A request had 11 sampling settings while the server accepts 70 fields, and as plain data classes every added field breaks apps compiled against the old version. Builders, an API dump that fails on any change, and the two Gradle plugins that did not work with the new Android build until wired by hand.",
 			"format": "opinion",
 			"audience": "SDK authors; managers judging API discipline",
@@ -506,10 +507,11 @@
 				"docs/research/findings.md#f46"
 			],
 			"score": 7.5,
-			"status": "idea",
+			"status": "approved",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"review": "passed"
 		},
 		{
 			"id": "i028",
@@ -1336,7 +1338,7 @@
 		{
 			"id": "i072",
 			"slug": "a-one-line-change-made-prompts-60-faster-on-the-phone-s-ai-chip-and-did-as-well-",
-			"title": "A one-line change made prompts 60% faster on the phone's AI chip and did as well as a bigger patch",
+			"title": "A one-line change let the phone's AI chip read a long instruction 61% faster, as well as a bigger fix did",
 			"angle": "Three builds on the same phone, same day, 2,071-token prompt, thinking-ahead mode on, three rotating rounds: 406 tokens a second with no patch, 651 with the bigger split patch, 654 with one line. With the mode off, 907 and 899. Replies drift no more than upstream's own switch. Later at a newer version: 388 to 648 (+67%). Distinct from the 8-bit report: it compares builds, not maths.",
 			"format": "note",
 			"audience": "Engineers on Qualcomm phones; managers judging engineering taste",
@@ -1347,10 +1349,11 @@
 				"docs/decisions.md#d80"
 			],
 			"score": 8,
-			"status": "drafted",
+			"status": "approved",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"review": "passed"
 		},
 		{
 			"id": "i073",
@@ -1759,7 +1762,7 @@
 				"docs/decisions.md#d220"
 			],
 			"score": 7.5,
-			"status": "idea",
+			"status": "drafted",
 			"hold": false,
 			"added": "2026-12-06",
 			"from": "miner"

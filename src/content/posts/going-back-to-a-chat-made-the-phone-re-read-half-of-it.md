@@ -4,7 +4,6 @@ description: In Llama Bro, which runs an AI model on your phone, two chats that 
 pubDate: 2026-12-06
 type: breakdown
 tags: [llama.cpp, memory, Llama Bro]
-draft: true
 sources:
   - docs/research/findings.md#f5
   - research/p0/results/session1.md
