@@ -2,6 +2,7 @@
 title: How big is a Q4_K_M file? About 5.2 bits per weight
 description: The name says four bits. Six files say 5.2, and that one number sizes a model for a phone from its parameter count alone.
 pubDate: 2026-11-21
+updatedDate: 2026-12-06
 type: note
 tags: [quantisation, GGUF, memory, Llama Bro]
 sources:
@@ -13,6 +14,16 @@ asides: []
 ---
 
 `Q4_K_M` reads like four bits per weight. I checked it against the six Q4_K_M files in the Llama Bro demo's model list, dividing each file's bits by the model's parameter count. They average 5.2 bits per weight, from 5.03 to 5.66.
+
+```sketch
+kind: bars
+alt: The name Q4_K_M suggests 4 bits per weight. The six files average 5.2 bits per weight.
+caption: The first bar is what the name suggests, not a measurement. The second is the six Q4_K_M files in the Llama Bro demo's model list.
+unit: bits per weight
+bars:
+  - { label: What the name says, value: 4 }
+  - { label: What six files average, value: 5.2, tone: warm }
+```
 
 So a quick size for any Q4_K_M file is:
 

@@ -39,6 +39,8 @@ parts:
   things in one picture that share a unit and were measured the same way: the same phone, the same model, the same test.
 - **`alt` is required.** One sentence that says what the picture shows, for a reader who cannot see it. Write it so the
   post still makes sense with the picture removed.
+- **Quote a label that has a comma or a colon** (`label: "Quiet for 3 s, or too long"`), or YAML reads it as two keys
+  and the block is refused.
 - **Look at it.** `npm run sketch -- src/content/posts/<slug>.md` checks every block and draws each to
   `.cache/sketches/<slug>-<n>.png`. Open the image. A mistake in a block (an unknown key, a missing `alt`, a label that
   is too long) also stops the site's build, with the reason.

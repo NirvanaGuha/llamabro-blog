@@ -2,6 +2,7 @@
 title: One spoken reply in sixty lost its place
 description: In 10 of 600 captioned replies LFM3-Omni lost its place after its text ended, and 6 of those played on until the context was full. How I counted it, what gave it away, and the guard that now ends it.
 pubDate: 2026-12-05
+updatedDate: 2026-12-06
 type: breakdown
 tags: [voice, llama.cpp, methodology]
 video: /videos/one-spoken-reply-in-sixty-lost-its-place.mp4
@@ -19,6 +20,7 @@ derived:
   - { value: "0.4", from: "5 * 80 / 1000" }
   - { value: "273", from: "52 * 5 + 13" }
   - { value: "100", from: "600 / 6" }
+  - { value: "590", from: "600 - 10" }
 asides: []
 ---
 
@@ -48,6 +50,17 @@ On a Mac's CPU, with upstream's `llama-server` and LFM3-Omni-2B at Q4_K_M, I ran
 
 Not all ten played on for minutes. The [sweep's own table](https://github.com/whyisitworking/llama-bro/blob/275ef9382e24d51b82ed3ebeb0863260357df36d/research/voice/tail-guard-sweep.md#result) counts a runaway as a reply with over 80 s of audio, and 6 of the ten were that: one reply in a hundred. The other 4 lost their place and then ended by themselves.
 
+```sketch
+kind: stack
+alt: Of 600 captioned replies, 590 were clean, 4 lost their place and then ended by themselves, and 6 ran away.
+caption: LFM3-Omni-2B at Q4_K_M on a Mac's CPU, each seed run with and without the trained prompt. Drawn to scale.
+unit: replies
+parts:
+  - { label: Clean, value: 590, tone: soft }
+  - { label: Lost their place then ended, value: 4, tone: cool }
+  - { label: Ran away, value: 6, tone: warm }
+```
+
 The model's own confidence, in the part that samples the audio codes, gave no warning. In the same trace of two seeds its top-code probability was 0.22 to 0.29 in the clean reply and in the runaway.
 
 The audio did. Clean replies used at most 0.37 s of audio per text token, with a median of 0.28, and never fell quiet for 3 s after the text ended. Failures fell silent within seconds of losing their place, or ran long.
@@ -56,7 +69,26 @@ The audio did. Clean replies used at most 0.37 s of audio per text token, with a
 
 So the guard has two rules, and both apply only after the text has ended. It ends the speech at 3 s of near-silence, counted in 80 ms frames under an RMS of 0.004. Or it ends it when the reply has used more than 5 frames per text token plus 13. Five frames is 0.4 s a token, just above the 0.37 s that was the most any clean reply used.
 
+```sketch
+kind: flow
+alt: Once the reply's text has ended, the guard ends the speech if it hears 3 seconds of near-silence, or if the reply has used more than 5 frames per text token plus 13.
+steps:
+  - { label: The text ends, note: Both rules apply only after this }
+  - { label: "Quiet for 3 s, or too long", note: "Too long is over 5 frames per text token, plus 13", tone: warm }
+  - { label: The guard ends the speech }
+```
+
 I chose the thresholds on the first 400 replies and tested them on the 200 fresh ones. Across all 600 the guard stops all 10 failures and no clean reply. Seed 111 would have played 145 s of audio. The guard ends it at 34.4 s.
+
+```sketch
+kind: bars
+alt: Seed 111 would have played 145 seconds of audio. With the guard it ends at 34.4 seconds.
+caption: One runaway reply, seed 111, on the Mac.
+unit: s
+bars:
+  - { label: Without the guard, value: 145 }
+  - { label: With the guard, value: 34.4, tone: warm }
+```
 
 The guard could have lived in the SDK's voice session. I put it in llama.cpp's LFM3 speech helper instead, as patch 0008, so that every client of the server's speech routes gets it ([D96](https://github.com/whyisitworking/llama-bro/blob/275ef9382e24d51b82ed3ebeb0863260357df36d/docs/decisions.md#d96)). It turns the next frame into the end-of-audio frame and ends the response, whose text is already complete. Left to continue after a forced end, the model reopened its text-and-audio mode and looped silently until the context was full.
 
