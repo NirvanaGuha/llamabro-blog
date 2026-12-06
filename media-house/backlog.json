@@ -376,10 +376,11 @@
 				"docs/decisions.md#d17"
 			],
 			"score": 7.5,
-			"status": "idea",
+			"status": "approved",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"review": "passed"
 		},
 		{
 			"id": "i021",
@@ -402,7 +403,7 @@
 		{
 			"id": "i022",
 			"slug": "with-the-npu-and-gpu-both-installed-one-model-would-be-split-across-them",
-			"title": "With the NPU and GPU both installed, one model would be split across them",
+			"title": "Left to choose for itself, the software would have split one AI model across two chips",
 			"angle": "llama.cpp treats the NPU and the GPU as the same kind of device, so by default it would split one model across both, and its own scan also loaded a second CPU when an environment variable was set. Why the SDK now always names the device itself.",
 			"format": "breakdown",
 			"audience": "Engineers shipping more than one backend",
@@ -413,10 +414,11 @@
 				"docs/decisions.md#d24"
 			],
 			"score": 7,
-			"status": "idea",
+			"status": "approved",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"review": "passed"
 		},
 		{
 			"id": "i023",
@@ -617,19 +619,20 @@
 		{
 			"id": "i033",
 			"slug": "three-small-models-one-phone-the-same-five-checks",
-			"title": "Three small models, one phone, the same five checks",
+			"title": "Three small AI models on one phone, given the same four checks",
 			"angle": "Benchmark report: Qwen3.5 4B, Gemma 3 4B and Llama 3.2 3B on the OnePlus 13 CPU: loads of 6.9, 5.8 and 6.0 s, writing speeds of 11.7-13.1, 13.4-16.3 and 7.3-18.1 tokens a second, and which passed streaming, tool use, a fast stop and the too-long error. Short replies only, and the page says what that cannot show.",
-			"format": "benchmark",
+			"format": "note",
 			"audience": "Developers picking a first local model",
 			"thread": "Choosing models on a phone",
 			"sources": [
 				"docs/research/findings.md#f27"
 			],
 			"score": 7,
-			"status": "idea",
+			"status": "approved",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"review": "passed"
 		},
 		{
 			"id": "i034",
@@ -692,7 +695,7 @@
 		{
 			"id": "i037",
 			"slug": "one-reply-in-thirty-four-differed-by-a-single-word-and-i-could-not-make-it-happe",
-			"title": "One reply in thirty-four differed by a single word, and I could not make it happen again",
+			"title": "One reply in six came out different, and in 28 more runs I could not make it happen again",
 			"angle": "A faster mode on the NPU once returned a different word at one point in 1 of 6 runs. Then 24 of 24 replies from the original program matched, and 4 of 4 fresh installs of the app matched. How the search went, what was ruled out, why it stayed open rather than closed with a guess, and how a team should handle a bug it cannot reproduce.",
 			"format": "breakdown",
 			"audience": "Engineers chasing rare, non-repeatable differences; managers who want to see honesty about an open question",
@@ -703,10 +706,11 @@
 				"docs/research/findings.md#f99"
 			],
 			"score": 7.5,
-			"status": "idea",
+			"status": "approved",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"review": "passed"
 		},
 		{
 			"id": "i038",
@@ -758,7 +762,7 @@
 				"docs/research/findings.md#f101"
 			],
 			"score": 7,
-			"status": "idea",
+			"status": "drafted",
 			"hold": false,
 			"added": "2026-12-06",
 			"from": "miner"
@@ -805,7 +809,7 @@
 		{
 			"id": "i043",
 			"slug": "a-faster-mode-that-needs-2-9-gb-more-memory-is-not-free",
-			"title": "A faster mode that needs 2.9 GB more memory is not free",
+			"title": "A helper model that guesses the next words sped up one kind of answer and needed 2.9 GB more memory",
 			"angle": "On the NPU, the 'guess ahead with a second model' mode (DFlash) decoded JSON 2.3 times faster than off, but needed about 2.9 GB more memory and lost on ordinary prose and on the CPU. When the app tried it with 3,984 MiB free it refused, because it needed 6,060 MiB. The claim: a speed feature must be priced in memory and offered only to apps that can spare it.",
 			"format": "opinion",
 			"audience": "Engineers choosing speed features for on-device models; managers weighing hardware requirements",
@@ -816,10 +820,11 @@
 				"docs/decisions.md#d36"
 			],
 			"score": 7.5,
-			"status": "drafted",
+			"status": "approved",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"review": "passed"
 		},
 		{
 			"id": "i044",
@@ -859,7 +864,7 @@
 		{
 			"id": "i046",
 			"slug": "downloaded-model-files-should-be-checked-and-the-tool-i-started-from-does-not",
-			"title": "Downloaded model files should be checked, and the tool I started from does not",
+			"title": "Downloaded AI model files should be checked, and the downloader I started from does not check them",
 			"angle": "llama.cpp's own downloader names each file by its fingerprint but never computes it, and resumes a half-finished file by size alone. The SDK hashes every file as it is written and again when resuming, at about 0.75 s per GB on the test phone, and deletes a file that does not match. The claim, argued from reading the code, with the cost as the objection. Names the work fairly and compares only what each does.",
 			"format": "opinion",
 			"audience": "Engineers building model download features; managers weighing security for files of several gigabytes",
@@ -869,10 +874,11 @@
 				"docs/decisions.md#d40"
 			],
 			"score": 7,
-			"status": "idea",
+			"status": "approved",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"review": "passed"
 		},
 		{
 			"id": "i047",
@@ -887,7 +893,7 @@
 				"docs/decisions.md#d34"
 			],
 			"score": 7,
-			"status": "idea",
+			"status": "drafted",
 			"hold": false,
 			"added": "2026-12-06",
 			"from": "miner"
@@ -923,7 +929,7 @@
 				"docs/decisions.md#d44"
 			],
 			"score": 7,
-			"status": "idea",
+			"status": "drafted",
 			"hold": false,
 			"added": "2026-12-06",
 			"from": "miner"
@@ -1011,7 +1017,7 @@
 				"docs/research/findings.md#f78"
 			],
 			"score": 7,
-			"status": "idea",
+			"status": "drafted",
 			"hold": false,
 			"added": "2026-12-06",
 			"from": "miner"
@@ -1169,7 +1175,7 @@
 		{
 			"id": "i063",
 			"slug": "saving-a-chat-to-disk-is-only-worth-it-for-long-chats-3-5-seconds-became-0-3-at-",
-			"title": "Saving a chat to disk is only worth it for long chats: 3.5 seconds became 0.3, at 97 KB a token",
+			"title": "Saving a chat to the phone's storage is only worth it for long chats",
 			"angle": "For a 3,074-token chat on Qwen3.5 4B, re-reading took 3.5 s and restoring from a file 0.3 s; the file was 297 MB (about 97 KB a token, 800 MB at an 8k chat). Whole wait 8.4 s to 5.3 s. Claim: do it only for long chats, since for short ones the saving is under a second and the disk is real. Decision D59.",
 			"format": "opinion",
 			"audience": "Engineers weighing caching a conversation; managers weighing disk against wait",
@@ -1179,10 +1185,11 @@
 				"docs/decisions.md#d59"
 			],
 			"score": 7.5,
-			"status": "idea",
+			"status": "approved",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"review": "passed"
 		},
 		{
 			"id": "i064",
@@ -1378,7 +1385,7 @@
 		{
 			"id": "i074",
 			"slug": "a-compiler-flag-made-picture-reading-3-5-times-faster-and-i-did-not-turn-it-on",
-			"title": "A compiler flag made picture reading 3.5 times faster, and I did not turn it on",
+			"title": "A build setting made picture reading 3.5 times faster, and I left it off",
 			"angle": "-ffp-model=fast cut the CPU picture reader from 18 s to 5 s, but gave no gain on text (prefill 63.2 vs 61.2 tokens a second, decode 14.7 vs 14.3) and changed three of five greedy replies. Claim: a speed gain on one path is not worth different answers everywhere. The plain fix was a narrow upstream patch instead.",
 			"format": "opinion",
 			"audience": "Engineers tempted by fast-math flags; managers judging restraint",
@@ -1389,15 +1396,16 @@
 				"docs/research/findings.md#f127"
 			],
 			"score": 7.5,
-			"status": "idea",
+			"status": "approved",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"review": "passed"
 		},
 		{
 			"id": "i075",
 			"slug": "asking-for-json-the-model-first-thought-for-two-minutes",
-			"title": "Asking for JSON, the model first thought for two minutes",
+			"title": "I asked a phone's AI to fill in a form and it thought for nearly two minutes first",
 			"angle": "On the phone Qwen3.5 4B and 0.8B returned clean data with thinking off and with a 256-token thinking limit. With thinking on and no limit the 4B thought about how to chat, re-drafted a reply in a loop and wrote correct JSON after 114 s; the 0.8B ran past 3,072 tokens in 58 s with none. The cause: the format rule applies only after the thinking. Advice: thinking off or a limit. A phone is not told the format beforehand; that needs an A/B first.",
 			"format": "breakdown",
 			"audience": "App developers who need structured replies from a small model",
@@ -1408,10 +1416,11 @@
 				"docs/decisions.md#d63"
 			],
 			"score": 7.5,
-			"status": "idea",
+			"status": "approved",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"review": "passed"
 		},
 		{
 			"id": "i076",
@@ -1535,15 +1544,16 @@
 				"docs/research/findings.md#f132"
 			],
 			"score": 7.5,
-			"status": "idea",
+			"status": "approved",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"review": "passed"
 		},
 		{
 			"id": "i083",
 			"slug": "the-app-stayed-on-its-splash-screen-for-three-hours-because-the-test-could-not-d",
-			"title": "The app stayed on its splash screen for three hours, because the test could not draw a frame",
+			"title": "The app stayed on its logo screen for three hours, because it and its test were each waiting for the other",
 			"angle": "Every instrumented test hung at launch: the splash waited for the first composition; under a test clock composition waits for the test, which waits for launch, which waits for the splash. Real launch took about 1 s. The fix: readiness comes from data, with a 2 s cap, and a time limit per run.",
 			"format": "breakdown",
 			"audience": "Android engineers using Compose tests",
@@ -1552,10 +1562,11 @@
 				"docs/research/findings.md#f129"
 			],
 			"score": 7.5,
-			"status": "idea",
+			"status": "approved",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"review": "passed"
 		},
 		{
 			"id": "i084",
@@ -1626,10 +1637,11 @@
 				"docs/research/findings.md#f202"
 			],
 			"score": 7.5,
-			"status": "idea",
+			"status": "approved",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"review": "passed"
 		},
 		{
 			"id": "i088",
@@ -1645,10 +1657,11 @@
 				"docs/research/findings.md#f118"
 			],
 			"score": 7.5,
-			"status": "idea",
+			"status": "approved",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"review": "passed"
 		},
 		{
 			"id": "i089",
@@ -1678,7 +1691,7 @@
 		{
 			"id": "i090",
 			"slug": "the-test-that-checks-the-whole-app-had-been-broken-for-weeks-and-never-said-so",
-			"title": "The test that checks the whole app had been broken for weeks and never said so",
+			"title": "The test that uses my app like a person had fallen behind the app, and its last step had never run",
 			"angle": "Run again after weeks of app changes, the real-model test failed fifteen times in a row, one step at a time, and never because of the app: eight stale lookups, five checks that held by luck, and a last step that used two names it never defined and so had never run. The fix is a host-side check that every label the test looks for still exists in the app. Then the same drift turned up in the benchmarks.",
 			"format": "breakdown",
 			"audience": "Engineers who run end-to-end tests on a phone; managers asking what a green run proves",
@@ -1688,10 +1701,11 @@
 				"docs/research/findings.md#f217"
 			],
 			"score": 7.5,
-			"status": "idea",
+			"status": "approved",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"review": "passed"
 		},
 		{
 			"id": "i091",
@@ -1705,10 +1719,11 @@
 				"docs/research/findings.md#f195"
 			],
 			"score": 7.5,
-			"status": "idea",
+			"status": "approved",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"review": "passed"
 		},
 		{
 			"id": "i092",
@@ -1744,7 +1759,7 @@
 				"docs/decisions.md#d256"
 			],
 			"score": 7.5,
-			"status": "idea",
+			"status": "drafted",
 			"hold": false,
 			"added": "2026-12-06",
 			"from": "miner"
@@ -1752,7 +1767,7 @@
 		{
 			"id": "i094",
 			"slug": "a-chat-s-title-barely-slows-the-next-reply-unless-you-send-your-message-while-th",
-			"title": "A chat's title barely slows the next reply, unless you send your message while the title is being written",
+			"title": "When the AI names a chat, the next answer barely waits, unless you interrupt it",
 			"angle": "The app asks the model to name each chat. On Qwen3.5 a finished title moved the next reply's first words by -13 to 71 ms. A message sent 0.3 s into a title waited 2,280 ms against 917 ms on the 4B after a long question. A 0.8B model wrote about three useful titles in eight, so models under 1B write none.",
 			"format": "note",
 			"audience": "Android and app engineers who add small helper jobs; managers",
@@ -1762,15 +1777,16 @@
 				"docs/decisions.md#d220"
 			],
 			"score": 7.5,
-			"status": "drafted",
+			"status": "approved",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"review": "passed"
 		},
 		{
 			"id": "i095",
 			"slug": "counting-how-much-room-a-photo-takes-in-a-chat-930-pieces-10-milliseconds-no-gue",
-			"title": "Counting how much room a photo takes in a chat: 930 pieces, 10 milliseconds, no guessing",
+			"title": "How much of an AI's memory does a photo use? I stopped guessing",
 			"angle": "A 929 by 1,024 picture took 930 pieces of a model's room, and three took 2,790; the app had guessed 1,536 for any picture. llama.cpp's own count route returned the exact number each time, in 9 to 10 ms for a picture and 2 to 4 ms for words alone, because it reads the picture's size and never runs the image reader.",
 			"format": "note",
 			"audience": "Engineers who budget a model's room; curious readers asking what a photo costs",
@@ -1780,10 +1796,11 @@
 				"docs/decisions.md#d232"
 			],
 			"score": 7.5,
-			"status": "idea",
+			"status": "approved",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"review": "passed"
 		},
 		{
 			"id": "i096",
@@ -1806,7 +1823,7 @@
 		{
 			"id": "i097",
 			"slug": "asked-for-a-filled-in-form-one-model-wrote-an-essay-first",
-			"title": "Asked for a filled-in form, one model wrote an essay first",
+			"title": "Asked for a filled-in form, one AI model wrote an essay first",
 			"angle": "With Gemma 4 E2B, a form to fill in (a JSON schema) and thinking switched off, 7 of 8 answers still began with reasoning and 4 ran out of room before any valid form. With upstream's open fix: no reasoning, 8 of 8 valid in 72 to 234 pieces. The fix is carried as patch 0009 until upstream merges it; its twin fix does not reach the server and is not carried.",
 			"format": "note",
 			"audience": "Engineers using typed output; curious readers asking why an AI answer is cut off",
@@ -1816,10 +1833,11 @@
 				"docs/decisions.md#d262"
 			],
 			"score": 7.5,
-			"status": "idea",
+			"status": "approved",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"review": "passed"
 		},
 		{
 			"id": "i098",
@@ -1965,7 +1983,8 @@
 			"status": "idea",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"review": "sent-back"
 		},
 		{
 			"id": "i106",
@@ -1988,7 +2007,7 @@
 		{
 			"id": "i107",
 			"slug": "a-server-that-answers-exactly-like-the-original-is-worth-more-than-one-that-impr",
-			"title": "A server that answers exactly like the original is worth more than one that improves on it",
+			"title": "Why my phone answers other devices exactly as the original program would, not better",
 			"angle": "27 of 27 requests to llamabro-server matched upstream llama-server in status and body, embeddings 5 of 5, and the official OpenAI and Anthropic Python libraries worked. The one deliberate difference, a bad body, is written down and kept out of the set. Argues that an exact copy lets the engine upgrade carry over, and what it costs.",
 			"format": "opinion",
 			"audience": "Engineers who point OpenAI or Anthropic clients at a local server; managers weighing compatibility",
@@ -1999,10 +2018,11 @@
 				"docs/decisions.md#d165"
 			],
 			"score": 7.5,
-			"status": "idea",
+			"status": "approved",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"review": "passed"
 		},
 		{
 			"id": "i108",
@@ -2028,7 +2048,7 @@
 			"slug": "graphics-chip-or-processor-three-ways-to-run-one-model-on-a-oneplus-13",
 			"title": "Graphics chip or processor? Three ways to run one model on a OnePlus 13",
 			"angle": "Llama 3.2 3B Q4_K_M, three rounds each: the processor (82-84 read, 18.1-18.5 write, 5.9-6.2 s ready), the OpenCL graphics route (269-271, 19.7-20.0, 12.9-14.8 s; 68 s the first time) and Vulkan with four patches (19.5-19.6, 16.6-16.8, 3.9-4.5 s). A comparison of runs, not a release; notes say that phone heat was status 1-2.",
-			"format": "benchmark",
+			"format": "note",
 			"audience": "Engineers choosing a GPU route",
 			"thread": "Benchmarks",
 			"sources": [
@@ -2036,10 +2056,11 @@
 				"research/vulkan-adreno/README.md"
 			],
 			"score": 7.5,
-			"status": "idea",
+			"status": "rejected",
 			"hold": false,
 			"added": "2026-12-06",
-			"from": "miner"
+			"from": "miner",
+			"note": "Repeats the published breakdown on the second graphics route: same table, same comparisons"
 		},
 		{
 			"id": "i110",

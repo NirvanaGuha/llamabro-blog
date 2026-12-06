@@ -1,0 +1,92 @@
+{
+  "title": "One phone's AI chip, graphics chip and main processor, timed on a long message",
+  "description": "How fast two AI models read a few pages of text, write a summary and get ready to use on each of a OnePlus 13's three processors, and how much each varied over three tries.",
+  "pubDate": "2026-12-06",
+  "tags": [
+    "Llama Bro",
+    "benchmarking",
+    "NPU"
+  ],
+  "harness": {
+    "app": "Llama Bro SDK",
+    "runtime": "llama.cpp",
+    "runtimeCommit": "b12979",
+    "contextSize": 8192,
+    "promptTokens": 2000,
+    "generatedTokens": 128,
+    "runsPerConfig": 3,
+    "notes": "A document of about 2,000 tokens (2,000 for Qwen3.5 4B, 2,019 for LFM3-Omni 2B) and a summary of up to 128 tokens, every figure the median of three rounds, each round from a fresh load, taken through the SDK's public API on 2026-12-04 (SDK build 20345348). These are the first table of BENCHMARKS.md in the Llama Bro repository; the range of each figure is in research/bench/results.json."
+  },
+  "devices": [
+    {
+      "id": "oneplus13",
+      "name": "OnePlus 13",
+      "soc": "Snapdragon 8 Elite (Hexagon v79 NPU, Adreno 830 GPU)",
+      "os": "Android"
+    }
+  ],
+  "models": [
+    {
+      "id": "qwen4b",
+      "name": "Qwen3.5 4B",
+      "params": "4B parameters",
+      "quant": "Q4_K_M"
+    },
+    {
+      "id": "lfm2b",
+      "name": "LFM3-Omni 2B",
+      "params": "2B parameters",
+      "quant": "Q4_K_M"
+    }
+  ],
+  "results": [
+    {
+      "device": "oneplus13",
+      "model": "qwen4b",
+      "backend": "npu",
+      "genTps": 17.4,
+      "promptTps": 1701.0,
+      "loadTimeS": 5.8
+    },
+    {
+      "device": "oneplus13",
+      "model": "qwen4b",
+      "backend": "gpu",
+      "genTps": 14.1,
+      "promptTps": 184.0,
+      "loadTimeS": 17.7
+    },
+    {
+      "device": "oneplus13",
+      "model": "qwen4b",
+      "backend": "cpu",
+      "genTps": 12.0,
+      "promptTps": 47.4,
+      "loadTimeS": 8.2
+    },
+    {
+      "device": "oneplus13",
+      "model": "lfm2b",
+      "backend": "npu",
+      "genTps": 42.5,
+      "promptTps": 4517.0,
+      "loadTimeS": 2.3
+    },
+    {
+      "device": "oneplus13",
+      "model": "lfm2b",
+      "backend": "gpu",
+      "genTps": 35.0,
+      "promptTps": 485.0,
+      "loadTimeS": 10.0
+    },
+    {
+      "device": "oneplus13",
+      "model": "lfm2b",
+      "backend": "cpu",
+      "genTps": 34.4,
+      "promptTps": 166.0,
+      "loadTimeS": 2.9
+    }
+  ]
+}
