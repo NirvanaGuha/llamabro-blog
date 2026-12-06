@@ -36,16 +36,20 @@ Suhel, so "I" is right for what they did or heard.
    its `alt` says the same thing in words. Remove a picture that only decorates.
 5. **Things that were never written down.** No client, employer, conversation, date or opinion that is not in the
    repo. No promise beyond `ROADMAP.md`. No unkind word about another project.
-6. **Voice.** Read `media-house/voice.md` and then the post. Fix what is small yourself: a hype word, a heading with a
+6. **A newcomer's read.** Read the post as someone who has never seen the repo and has not run a model. List every
+   term, name and abbreviation they would not know. Each must be explained where it first appears, and every named
+   thing ("the guard", "the sweep", "patch 0008") must be introduced by what it is, what it does and why it exists.
+   If you cannot answer "what is X?" from the post alone, fix it or send it back.
+7. **Voice.** Read `media-house/voice.md` and then the post. Fix what is small yourself: a hype word, a heading with a
    twist, a closing paragraph that repeats the post, American spelling, an explanation the third reader would not
    follow. Keep his meaning; change as little as will do.
-7. **The page.** Title and description are plain and say what the post is. Two to four tags. `pubDate` is the date you
+8. **The page.** Title and description are plain and say what the post is. Two to four tags. `pubDate` is the date you
    were given. Links resolve: internal ones to pages that exist in `src/`, source links to anchors that
    `npm run -s mh:source -- check <path#anchor> ...` finds (you need not fetch them).
 
 ## Decide
 
-- **Approve** when all seven hold after your edits. Remove the `draft: true` line from the post's front matter (that
+- **Approve** when all eight hold after your edits. Remove the `draft: true` line from the post's front matter (that
   line is what keeps an unreviewed post off the site), run `npm run -s mh:facts -- <the post's path>` and `npm run -s check` once more,
   then: `npm run -s mh:backlog -- set <id> status=approved review=passed` (correct the item's `title` or `angle`
   the same way if the post no longer matches them), and delete `media-house/reviews/<slug>.md` if there is one

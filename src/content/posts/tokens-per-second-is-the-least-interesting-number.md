@@ -21,13 +21,17 @@ derived:
 asides: []
 ---
 
-Every local-LLM benchmark leads with tokens per second, meaning how fast the model writes. I understand why: it is one number, bigger is better, and it fits in a post.
+When people test how fast an AI model runs on their own device, they report one number above all: tokens per second. A token is the piece of text a model works in, about a word or part of one, and the number says how fast the model writes its reply. I understand why it leads: it is one number, bigger is better, and it fits in a post. I measure it too, with [Llama Bro](/projects/llama-bro/), my project for running open models on Android.
 
 It is also the number that moves least when you change the thing that matters most on a phone.
 
 ## Same model, same phone, two chips
 
-Here is Qwen3.5 4B on a OnePlus 13, measured with Llama Bro, on the CPU and on the NPU. The prompt was about 2,000 tokens and the reply up to 128, and each figure is the median of three rounds:
+A model does two things with tokens. First it reads: it takes in the prompt, which is everything it is given, your question and any document or earlier conversation with it. Then it writes its reply. The two have very different speeds, and only the second is the famous one.
+
+A phone also has up to three chips that can run a model: the CPU, the general-purpose one; the GPU, built for graphics; and the NPU, built for neural networks, which not every phone has.
+
+Here is one model, Qwen3.5 4B (four billion weights, the numbers a model is made of), on one phone, a OnePlus 13, measured with Llama Bro. It ran on the CPU and on the NPU. The prompt was about 2,000 tokens, which is a few pages of text, and the reply up to 128, a short paragraph. Each figure is the middle one of three rounds:
 
 | | CPU | NPU |
 | --- | --: | --: |
@@ -68,9 +72,9 @@ parts:
 
 ## Reading speed is the product
 
-People do not experience throughput. They experience the gap between sending a message and seeing something happen, and that gap is prompt processing.
+People do not experience a rate of tokens. They experience the gap between sending a message and seeing something happen, and that gap is the model reading the prompt.
 
-It matters more as apps get more capable. Tool definitions, retrieved documents, conversation history and system prompts are all input. A feature that "just adds some context" is a feature that adds reading time, and on the wrong chip that is the difference between usable and abandoned.
+It matters more as apps get more capable, because a capable app sends the model more to read. The instructions that tell it how to behave, the descriptions of the tools it may use, the documents an app looks up for it and the conversation so far are all input, and whatever the model has not already read is read before the first word of a reply. A feature that "just adds some context" is a feature that adds reading time, and on the wrong chip that is the difference between usable and abandoned.
 
 ## What a report should carry
 
@@ -81,7 +85,7 @@ At minimum, a benchmark row I would trust has:
 - **which chip it ran on**, since "on this phone" is three different answers
 - enough about the setup that someone else could repeat it
 
-There are numbers I think belong there that most reports, mine included, do not have yet: speed over a long reply as the phone warms, peak memory, and energy per token. A phone has no fan. Mine wears a cooler on its back for every run, and each measurement waits until the phone has cooled. That makes the numbers repeatable, and it also makes them the flattering ones.
+There are numbers I think belong there that most reports, mine included, do not have yet: speed over a long reply as the phone warms, the most memory used, and the energy each token costs. A phone has no fan, and it slows itself down as it gets hot. Mine wears a cooler on its back for every run, and each measurement waits until the phone has cooled. That makes the numbers repeatable, and it also makes them the flattering ones.
 
 ## The honest version of "fast"
 

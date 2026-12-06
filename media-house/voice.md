@@ -25,6 +25,36 @@ Say "like LM Studio" as a comparison only: Llama Bro is not made by, or connecte
 
 Write for the third reader's vocabulary and the first reader's standards.
 
+## Assume nothing
+
+The reader has never opened the Llama Bro repo and may never have run a model themselves. A post that only makes sense
+to someone who has read the project's notes has failed, however accurate it is. So:
+
+- **Say what the post is about before anything else happens.** In the first two or three sentences: what Llama Bro is
+  (one clause, with a link to `/projects/llama-bro/`), what part of it this post concerns, and what went wrong or what
+  was found. Then the concrete symptom or number.
+- **Introduce every named thing by what it is.** "The guard", "the fit check", "the sweep", "patch 0008" are names from
+  the repo. The first time one appears, say what it is, what it does and why it exists, in plain words. A reader should
+  be able to answer "what is the guard?" from one paragraph of the post.
+- **Explain a term the first time it is used**, in a clause, not a glossary. Use these explanations, so every post
+  says the same thing:
+  - *llama.cpp*: the open-source engine that runs the model. Llama Bro is built on it.
+  - *token*: the piece of text a model reads and writes, about a word or part of one.
+  - *context*: the model's working memory, counted in tokens: everything it can see at once.
+  - *weights* or *parameters*: the numbers that make up the model. "4B" means four billion of them.
+  - *quantisation* (Q4_K_M, Q8_0): storing each weight in fewer bits, so the file is smaller.
+  - *CPU, GPU, NPU*: three chips in the phone that can run a model. The NPU is the one built for neural networks.
+  - *upstream*: the original llama.cpp project, as opposed to Llama Bro's copy of it.
+  - *patch*: a small change Llama Bro makes to llama.cpp's code.
+  - *seed*: the number that fixes a model's random choices, so the same seed gives the same reply again.
+- **Give the reason, not only the fact.** Why the number matters to someone holding the phone. Why the obvious fix was
+  not taken. What would have happened otherwise.
+- **Finding and decision numbers (F167, D96) are links for the curious, never part of the sentence's meaning.** The
+  sentence must read complete without them.
+- **Keep the exactness.** Being plain is not being vague. The numbers, the phone and the limits stay.
+
+The test: could someone who has never seen the repo retell this post to a friend, including what each named thing is?
+
 ## What it sounds like
 
 Technically exact, and easy to talk to. The way an engineer explains something to a colleague they like, across a table.
@@ -72,11 +102,12 @@ What they have in common:
 
 ## Shapes
 
-- **Breakdown** (800 to 1,400 words): one problem, told in the order it was lived. Symptom, what was tried, what the
+- **Breakdown** (1,000 to 2,500 words): one problem, told in the order it was lived. Symptom, what was tried, what the
   cause was, the fix, what it cost, what is still open.
-- **Opinion** (500 to 900 words): one claim a reader could disagree with, argued from measurements. State the claim in
+- **Opinion** (600 to 1,100 words): one claim a reader could disagree with, argued from measurements. State the claim in
   the first two sentences. Give the strongest objection a fair paragraph.
-- **Note** (200 to 500 words): one useful fact, with the number and the snippet. No introduction.
+- **Note** (300 to 700 words): one useful fact, with the number and the snippet. Two or three sentences of grounding
+  (what the thing is, why anyone would want the number), then the fact.
 - **Benchmark report**: the data file is the report. Notes of 300 to 600 words say what to look at and what not to
   conclude.
 
